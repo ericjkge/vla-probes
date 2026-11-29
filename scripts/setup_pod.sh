@@ -58,6 +58,11 @@ openvla)
   # the repo's own `prismatic` package (OFT modeling + projectors); --no-deps: its pyproject also pulls tensorflow / dlimp, which extraction does not need.
   # TRI-ML's prismatic-vlms has a package with the same name (`load`); the OpenVLA fork is a superset, so it is used for prismatic_vlm too (VERIFY: `from prismatic import load`)
   VIRTUAL_ENV=$OPENVLA_VENV uv pip install -q --no-deps -e cache/openvla-oft
+  # `import prismatic` (even just the projectors / load) runs prismatic/vla/datasets -> dlimp + tensorflow, so those are needed after all.
+  # tensorflow-cpu keeps TF off the GPU; tensorflow-metadata<1.16 / protobuf<5 because TF 2.15 needs protobuf 4.
+  VIRTUAL_ENV=$OPENVLA_VENV uv pip install -q "numpy<2" torch==2.2.0 torchvision==0.17.0 transformers==4.40.1 tokenizers==0.19.1 timm==0.9.10 \
+      draccus==0.8.0 json-numpy jsonlines protobuf rich wandb diffusers==0.30.3 tensorflow-cpu==2.15.0 tensorflow_datasets==4.9.3 tensorflow_graphics==2021.12.3 \
+      "tensorflow-metadata<1.16" "protobuf<5" "dlimp @ git+https://github.com/moojink/dlimp_openvla"
   "$OPENVLA_VENV"/bin/python -c "import transformers, timm, tokenizers, torch; print('openvla env', torch.__version__, transformers.__version__, tokenizers.__version__, timm.__version__)"
   ;;
 *) echo "usage: $0 render|openpi|convert <name>|openvla"; exit 1 ;;

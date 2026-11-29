@@ -25,12 +25,17 @@ def interpreter(family):
     return os.environ.get("LLAMA_PYTHON") or f"{os.environ.get('OPENVLA_VENV', '/root/openvla-venv')}/bin/python"
 
 
-def sh(cmd, log, dry):
+# The probe fits are tiny (~500 x 500) matrix-vector products: multi-threaded BLAS makes them ~100x SLOWER (measured: 14 s vs 0.13 s per fit),
+# so training runs one BLAS thread per process and several files in parallel instead.
+ONE_THREAD = {k: "1" for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")}
+
+
+def sh(cmd, log, dry, env=None):
     print("$", " ".join(cmd), "  >", log.relative_to(ROOT) if log else "", flush=True)
     if dry: return 0
     log.parent.mkdir(exist_ok=True)
     with open(log, "w") as f:
-        p = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.run(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **(env or {})})
     tail = log.read_text().splitlines()[-6:]
     print("   ", "\n    ".join(tail), flush=True)
     return p.returncode
@@ -64,6 +69,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--train-python", default=sys.executable)
     ap.add_argument("--boot", type=int, default=300)
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="train: files trained in parallel (1 BLAS thread each)")
     a = ap.parse_args()
     models = [m for m in CFG["models"] if not a.models or m["id"] in a.models.split(",")]
     conds = a.conditions.split(",")
@@ -89,8 +95,12 @@ def main():
     if "train" in stages:
         acts = sorted(p for p in (ROOT / "cache/acts").glob("*__*.npz") if not p.name.startswith("smoke__") and not p.name.endswith(".tmp.npz") and any(f"{m['id']}__" in p.name for m in models)) if not a.dry_run else ["cache/acts/<model>__<condition>.npz"]
         acts = [str(p) for p in acts]
-        rc = sh([a.train_python, "scripts/train_probes.py", "--acts", *acts, "--boot", str(a.boot)], ROOT / "logs/train_probes.log", a.dry_run)
-        if rc: failed.append(("train", "all"))
+        from concurrent.futures import ThreadPoolExecutor
+        train = lambda f: (f, sh([a.train_python, "scripts/train_probes.py", "--acts", f, "--boot", str(a.boot)],
+                                 ROOT / f"logs/train__{Path(f).stem}.log", a.dry_run, ONE_THREAD))
+        with ThreadPoolExecutor(a.jobs) as ex:
+            for f, rc in ex.map(train, acts):
+                if rc: failed.append(("train", Path(f).stem))
         rc = sh([a.train_python, "scripts/summarize_probes.py"], ROOT / "logs/summarize.log", a.dry_run)
         if rc: failed.append(("summarize", "all"))
     print(f"\ndone in {time.time() - t0:.0f}s; failures: {failed or 'none'}")

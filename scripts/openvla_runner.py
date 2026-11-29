@@ -12,8 +12,13 @@ NOT YET RUN ON A GPU. What is verified from the OpenVLA / OpenVLA-OFT / Prismati
 Every shape assumption is asserted, and --check compares the captured last block (+ final norm) against HF's own final hidden state. Run
 `--check 3 --limit 3` per model first and read the output before the full run.
 
-OFT constants: proprio is one fixed vector (zeros in normalised space) for every row, so it carries no label; no action placeholder tokens are
-appended (they come after the prompt and the model is causal, so earlier positions are unaffected); images get OFT's eval 90% centre crop.
+OFT constants: proprio is one fixed vector (zeros in normalised space) for every row, so it carries no label; images get OFT's eval 90% centre crop.
+OFT attention: OFT is trained and deployed with moojink/transformers-openvla-oft, which is transformers 4.40.1 with ONE change: LlamaSdpaAttention
+uses a fully bidirectional mask (pad columns still masked). We apply exactly that change at runtime (bidirectional_sdpa(), OFT process only, so
+openvla_7b stays causal) and build the input exactly as OFT's predict_action does: prompt + 29871, then ACTION_DIM * NUM_ACTIONS_CHUNK placeholder
+tokens + the stop token, with predict_action's labels (action embeddings zeroed). Every position sees the placeholders, so they are required.
+Positions are pooled over the prefix only (same definitions as openvla_7b; last_tok = the last prompt token); placeholder states are not stored.
+--check also runs OFT's own predict_action and compares its action-position hidden states with ours.
 """
 import math
 import os
@@ -30,6 +35,7 @@ DEFAULT_CKPT = {"openvla_7b": "openvla/openvla-7b",
                 "openvla_oft_libero": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
                 "prismatic_vlm": "prism-dinosiglip-224px+7b"}
 OFT_PROPRIO_DIM = 8          # LIBERO state: eef pos 3 + axis-angle 3 + gripper 2 (OFT's LIBERO proprio projector)
+OFT_IGNORE_INDEX = -100     # prismatic.vla.constants.IGNORE_INDEX
 OFT_PROPRIO_FILE = "proprio_projector--300000_checkpoint.pt"   # combined LIBERO checkpoint (150000 for the suite-specific ones, 50000 for goal)
 
 
@@ -40,6 +46,31 @@ def center_crop(img, scale=0.9):
     cw, ch = w * r, h * r
     box = ((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2)
     return img.crop(tuple(int(round(b)) for b in box)).resize((w, h))
+
+
+def bidirectional_sdpa():
+    """Patch LlamaSdpaAttention.forward to OFT's fork behaviour (moojink/transformers-openvla-oft, its only change to 4.40.1): every row of the
+    mask is the causal mask's LAST row (0 everywhere except pad columns) and is_causal=False. A None mask (no padding) becomes all zeros, which the
+    fork's is_causal=False also gives. Returns a dict whose 'calls' counter proves the patch ran."""
+    import torch
+    from transformers.models.llama import modeling_llama as ML
+    orig = ML.LlamaSdpaAttention.forward
+    stat = {"calls": 0}
+
+    def forward(self, hidden_states, attention_mask=None, *args, **kw):
+        pkv = kw.get("past_key_value")   # predict_action runs with use_cache on: an EMPTY cache is fine (single full forward), a filled one is not
+        assert pkv is None or pkv.get_seq_length(self.layer_idx) == 0, "bidirectional patch is for single full forwards only"
+        B, T = hidden_states.shape[:2]
+        if attention_mask is None:
+            attention_mask = torch.zeros(B, 1, T, T, dtype=hidden_states.dtype, device=hidden_states.device)
+        else:
+            m = attention_mask[:, :, :, :T]
+            attention_mask = m[:, :, -1:, :].expand(-1, -1, T, -1).contiguous()
+        stat["calls"] += 1
+        return orig(self, hidden_states, attention_mask, *args, **kw)   # mask not None -> orig uses is_causal=False
+
+    ML.LlamaSdpaAttention.forward = forward
+    return stat
 
 
 def make_runner(model, ckpt, device, views):
@@ -64,6 +95,13 @@ def make_runner(model, ckpt, device, views):
         sd = torch.load(f, map_location="cpu")
         proprio_projector.load_state_dict({k.replace("module.", ""): v for k, v in sd.items()})
         proprio_projector = proprio_projector.to(device, dtype=torch.bfloat16).eval()
+        impl = vla.language_model.config._attn_implementation
+        assert impl == "sdpa", f"OFT's bidirectional attention exists only in the SDPA path (fork); got {impl}"
+        sdpa_stat = bidirectional_sdpa()
+        import json   # as OFT's get_vla: the checkpoint's dataset_statistics.json replaces norm_stats (only used by the --check predict_action call)
+        st = Path(ckpt) / "dataset_statistics.json" if Path(ckpt).exists() else Path(hf_hub_download(ckpt, "dataset_statistics.json"))
+        vla.norm_stats = json.load(open(st))
+        unnorm_key = next(k for k in vla.norm_stats if "libero" in k)
     tok = processor.tokenizer
     lm = vla.language_model
     lname, layers = find_decoder_layers(lm)
@@ -90,23 +128,43 @@ def make_runner(model, ckpt, device, views):
             input_ids = torch.cat([input_ids, torch.tensor([[OPENVLA_EXTRA_TOKEN]], device=device)], dim=1)
         pixel_values = torch.cat(pix, dim=1).to(device, dtype=torch.bfloat16)   # [1, 6 * n_views, 224, 224]
         attn = torch.ones_like(input_ids)
-        kw = {}
-        if oft:
-            kw = dict(proprio=torch.zeros(1, OFT_PROPRIO_DIM, device=device, dtype=torch.bfloat16), proprio_projector=proprio_projector)
+        n_text, n_tail, kw = input_ids.shape[1], 0, {}
+        if oft:   # exactly predict_action's input: + placeholder action tokens + stop token, fake labels -> action mask
+            labels = torch.full_like(input_ids, OFT_IGNORE_INDEX)
+            ids_full, attn = vla._prepare_input_for_action_prediction(input_ids, attn)
+            labels = vla._prepare_labels_for_action_prediction(labels, ids_full)
+            n_tail = ids_full.shape[1] - n_text
+            calls0 = sdpa_stat["calls"]
+            kw = dict(labels=labels, proprio=torch.zeros(1, OFT_PROPRIO_DIM, device=device, dtype=torch.bfloat16), proprio_projector=proprio_projector)
+            fwd_ids = ids_full
+        else:
+            fwd_ids = input_ids
         with HiddenCapture(layers) as cap:
-            out = vla(input_ids=input_ids, attention_mask=attn, pixel_values=pixel_values, use_cache=False,
+            out = vla(input_ids=fwd_ids, attention_mask=attn, pixel_values=pixel_values, use_cache=False,
                       output_hidden_states=check, return_dict=True, **kw)
-        H = torch.stack([h[0] for h in cap.states()]).float()   # [L+1, T, d]
-        spans = llama_spans(H.shape[1], input_ids.shape[1], views, (a, b), n_proprio=1 if oft else 0)
+        if oft:
+            assert sdpa_stat["calls"] - calls0 == nL, f"bidirectional patch ran {sdpa_stat['calls'] - calls0} times, expected {nL}"
+        H_all = torch.stack([h[0] for h in cap.states()]).float()   # [L+1, T, d]
+        H = H_all[:, :H_all.shape[1] - n_tail]                      # prefix: BOS, patches, proprio, prompt (OFT tail removed)
+        spans = llama_spans(H.shape[1], n_text, views, (a, b), n_proprio=1 if oft else 0)
         final = norm(cap.states()[-1][0, -1:].to(norm.weight.dtype))[0].float()
         if check:   # our hooks + the final norm must equal HF's own last hidden state
             ref = out.hidden_states[-1][0, -1].float()
             cos = float(torch.nn.functional.cosine_similarity(final, ref, dim=0)); rel = float((final - ref).norm() / ref.norm())
             print(f"  llama check: hooks+norm vs HF hidden_states[-1]: cos={cos:.5f} rel_err={rel:.4f}  T={H.shape[1]} spans={spans.img} instr={spans.instr}", flush=True)
             assert cos > 0.999, "hooked states do not reproduce the model's own last hidden state"
+            if oft:   # our input construction must equal OFT's own predict_action (same action-position final hidden states)
+                _, act_h = vla.predict_action(input_ids=input_ids, unnorm_key=unnorm_key, proprio=np.zeros(OFT_PROPRIO_DIM, np.float32),
+                                              proprio_projector=proprio_projector, pixel_values=pixel_values, attention_mask=torch.ones_like(input_ids))
+                s0 = H.shape[1] - 1   # predict_action slices from NUM_PATCHES + NUM_PROMPT_TOKENS = prefix - 1 (OFT's own off-by-one, kept as is)
+                ours = out.hidden_states[-1][0, s0:s0 + act_h.shape[1]].float()
+                c = float(torch.nn.functional.cosine_similarity(ours.flatten(), act_h[0].float().flatten(), dim=0))
+                print(f"  oft check: our forward vs predict_action action hidden states: cos={c:.5f}  tail={n_tail} prefix={s0}", flush=True)
+                assert c > 0.999, "our OFT input does not reproduce predict_action"
         return {k: v.cpu().numpy() for k, v in pool(H, spans).items()}, final.cpu().numpy(), ids
 
-    return run, None, dict(layers=nL, width=d, layer_path=lname, ckpt=ckpt, oft=oft)
+    return run, None, dict(layers=nL, width=d, layer_path=lname, ckpt=ckpt, oft=oft, oft_attention="bidirectional (fork mask)" if oft else None,
+                           oft_action_placeholders=True if oft else None)
 
 
 def _prismatic_runner(model_id, device, views, token):

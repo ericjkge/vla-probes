@@ -82,7 +82,7 @@ def sweep_grid(feats, y, tr, va, cs=CS, positions=None, layers=None, log=None):
         grid[pos] = {}
         for l in (layers if layers is not None else range(X.shape[1])):
             x = X[:, l]
-            if x[tr].std(0).max() < 1e-6: grid[pos][l] = None; continue   # constant on the training rows (e.g. image tokens when the image is constant)
+            if x[tr].astype(np.float32).std(0).max() < 1e-6: grid[pos][l] = None; continue   # constant on the training rows (e.g. image tokens when the image is constant)
             K = gram(standardize(x, tr))
             Ktt = K[np.ix_(tr, tr)]; Kvt = K[np.ix_(va, tr)]
             best = None

@@ -19,7 +19,7 @@ object / word lookups and survives the role-flip set.
 | `pi05_libero` | LIBERO VLA | same, fine-tuned | 18 (+1) | 2048 | same | agentview, wrist |
 | `prismatic_vlm` | base VLM | Llama-2-7B + DINOv2/SigLIP (`prism-dinosiglip-224px+7b`) | 32 (+1)* | 4096* | **causal**: image tokens cannot see the prompt | agentview |
 | `openvla_7b` | base VLA | same, OpenVLA fine-tune | 32 (+1)* | 4096* | causal | agentview |
-| `openvla_oft_libero` | LIBERO VLA | same, OFT LIBERO fine-tune | 32 (+1)* | 4096* | causal | agentview, wrist |
+| `openvla_oft_libero` | LIBERO VLA | same, OFT LIBERO fine-tune | 32 (+1) | 4096 | **fully bidirectional** (OFT's transformers fork), incl. 56 action placeholders + stop | agentview, wrist |
 
 \* standard Llama-2-7B values, **not** confirmed from the OpenVLA configs (they hold no `hidden_size` / `num_hidden_layers`, only the backbone
 name `meta-llama/Llama-2-7b-hf`): assert from the loaded model. **Verified** (model card + `get_vla_action` in the OpenVLA and OpenVLA-OFT repos):
@@ -46,12 +46,18 @@ small subset with an empty instruction and a second constant ("what should the r
 the existing `--no-text` flag, which removes the text tokens entirely (off-distribution for every VLA).
 
 OpenVLA family notes (to implement in the extractor; these differ from the openpi path):
-- **Causal attention.** Image tokens come first and cannot see the prompt, so image-token positions are pure vision features in all
-  conditions, and only prompt positions integrate both. In the Gemma family image tokens do see the prompt (bidirectional): an image-token hit
+- **Causal attention (`prismatic_vlm`, `openvla_7b` only).** Image tokens come first and cannot see the prompt, so image-token positions are pure vision features in all
+  conditions, and only prompt positions integrate both. OFT is NOT causal (next bullet). In the Gemma family image tokens do see the prompt (bidirectional): an image-token hit
   in `prompt_only` there is text information, not vision. Position results are therefore not directly comparable across the two families.
 - **OFT.** Takes agentview + wrist + proprio. Proprio is injected through a projector (one token after the patches); use one fixed vector (zeros in normalised space) in
-  every row so it carries no label. Do not append the action placeholder tokens (they come after the prompt; causal, so earlier positions are
-  unaffected). `openvla_7b` and `prismatic_vlm` use agentview only (their training format).
+  every row so it carries no label. **Attention (decided 2026-11-29, replaces "causal, no placeholders"):** OFT is trained and deployed with
+  `moojink/transformers-openvla-oft` = transformers 4.40.1 whose only change is a fully bidirectional `LlamaSdpaAttention` mask (pad columns still
+  masked). The runner applies that change at runtime in the OFT process only (verified equal to the fork's own forward on a random Llama, max diff
+  7e-7; causal differs by 3.1) and builds the input exactly as `predict_action`: prompt + 29871, then 7x8 = 56 placeholder action tokens + the stop
+  token, with predict_action's labels (action embeddings zeroed). Every position sees the placeholders, the prompt and both views, so OFT's image
+  positions DO see the prompt (as in the Gemma family). Positions are pooled over the prefix only, with the openvla_7b definitions (`last_tok` = the
+  last prompt token, 29871); placeholder states are not stored. `--check` asserts our forward reproduces predict_action's action-position hidden
+  states (cos 1.00000 on the smoke rows; note predict_action slices from one position before the first placeholder, kept as is). `openvla_7b` and `prismatic_vlm` use agentview only (their training format).
 - **LIBERO checkpoint:** default the combined OFT checkpoint (`...-libero-spatial-object-goal-10`, verified to exist; it also needs its separate
   `proprio_projector--300000_checkpoint.pt`). Apply OFT's eval 90% center crop to its images. Decision for you: the four suite-specific OFT checkpoints
   (or the original `openvla/openvla-7b-finetuned-libero-*`) are more models.
@@ -133,7 +139,7 @@ Written and tested without a GPU (`python tests/test_probe_features.py`, `python
 
 **Never run on a model:** the refactored Gemma extraction (needs a GPU; `--check` compares it with openpi's own forward) and the whole Llama runner (OFT forward
 kwargs, Prismatic layer path / pixel dict, tokenizer offsets, the openvla environment script are unverified). The smoke stage exists to find these.
-Other deviations from section 2: OFT proprio is a fixed zero vector in normalised space; selection refits on train + val; no per-token storage.
+Other deviations from section 2: OFT proprio is a fixed zero vector in normalised space; OFT runs bidirectional with action placeholders (see OpenVLA notes); selection refits on train + val; no per-token storage.
 
 **Measured on the real table (model-free baselines):** `test` is saturated by the words + scene-objects lookup (1.00 pairwise); `heldout_objects` is chance for lookups;
 `heldout_verbs` is 0.74 for words (shared words), so not a clean verb test; roleflip implicit pairs invert an object lookup (0.00-0.07). See `configs/RUNBOOK.md` section 6.

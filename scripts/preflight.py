@@ -98,7 +98,7 @@ def llama(a):
     check("from prismatic import load (Prismatic VLM)", lambda: (callable(importlib.import_module("prismatic").load), ""))
     def pid():
         import prismatic
-        ids = prismatic.available_model_ids()
+        ids = prismatic.available_models()
         want = "prism-dinosiglip-224px+7b"
         return want in ids, f"{want!r} " + ("registered" if want in ids else "NOT registered; dinosiglip ids: " + ", ".join(i for i in ids if "dinosiglip" in i))
     check("Prismatic model id", pid)

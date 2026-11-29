@@ -200,10 +200,10 @@ def main():
         tmp = out + ".tmp.npz"   # written whole, then renamed: an interrupted run never leaves a half file that --redo-less reruns would skip
         np.savez_compressed(tmp, **feats, label=np.array([int(r["label"]) for r in rows]),
                             **{k: np.array([str(r.get(k)) for r in rows]) for k in META_FIELDS if k != "label"},
-                            meta=json.dumps(dict(model=a.model, condition=cond, ckpt=a.ckpt, hf_id=a.hf_id, views=views, table=a.table,
+                            meta=json.dumps({**dict(model=a.model, condition=cond, ckpt=a.ckpt, hf_id=a.hf_id, views=views, table=a.table,
                                                  constant_instruction=a.constant_instruction if cond == "image_only" else None,
                                                  empty_dir=a.empty_dir if cond == "prompt_only" else None, lowercase=not a.keep_case,
-                                                 n_rows=len(rows), **info)))
+                                                 n_rows=len(rows)), **info}))   # info (runner) may override ckpt with the resolved id
         Path(tmp).replace(out)
         print("saved", out, {k: v.shape for k, v in feats.items()}, flush=True)
 

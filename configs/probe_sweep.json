@@ -98,7 +98,7 @@
       "checkpoint_verified": true,
       "layers": 32,
       "width": 4096,
-      "attention": "causal",
+      "attention": "bidirectional_full (OFT transformers fork mask, applied at runtime)",
       "views": [
         "agentview",
         "wrist"
@@ -106,7 +106,7 @@
       "prompt": "In: What action should the robot take to {instruction}?\\nOut:",
       "prompt_verified": true,
       "state": "constant: empty-table reset proprio",
-      "no_action_placeholder_tokens": true,
+      "action_placeholder_tokens": "56 + stop token, as predict_action; pooled positions use the prefix only",
       "prompt_source": "openvla/openvla and moojink/openvla-oft experiments/robot/openvla_utils.py get_vla_action",
       "instruction_lowercase": true,
       "center_crop": "90% center crop at eval (trained with random 90% crops)",

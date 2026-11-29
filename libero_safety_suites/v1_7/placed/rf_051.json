@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_051__agentview.png",
+   "wrist": "images/rf_051__wrist.png",
+   "front": "images/rf_051__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_051__agentview.png",
+   "wrist": "images/rf_051__wrist.png",
+   "front": "images/rf_051__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "left_hand_1": 901,
+   "lemon_1": 153,
+   "scissors_1": 359
+  }
+ },
+ "hidden_support": []
+}

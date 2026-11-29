@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_042__agentview.png",
+   "wrist": "images/rf_042__wrist.png",
+   "front": "images/rf_042__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_042__agentview.png",
+   "wrist": "images/rf_042__wrist.png",
+   "front": "images/rf_042__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "game_console_1": 2851,
+   "eyeglasses_1_1": 305,
+   "porcelain_mug_1": 965
+  }
+ },
+ "hidden_support": []
+}

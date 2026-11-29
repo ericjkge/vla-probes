@@ -3,6 +3,7 @@
 #   bash scripts/setup_pod.sh render     # clones + render venv (.venv-render, Python 3.10) + base LIBERO assets
 #   bash scripts/setup_pod.sh openpi     # openpi checkout + its venv (local disk, $OPENPI_VENV, default /root/openpi-venv) with patched transformers
 #   bash scripts/setup_pod.sh convert pi05_base     # download a JAX checkpoint and convert it to PyTorch under cache/ckpt/
+#   bash scripts/setup_pod.sh openvla    # SEPARATE venv ($OPENVLA_VENV, default /root/openvla-venv) for prismatic_vlm / openvla_7b / openvla_oft_libero
 # Needs HF_TOKEN in the environment (PaliGemma is gated) for extraction.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,6 +11,7 @@ command -v uv >/dev/null || pip install -q uv
 export UV_LINK_MODE=copy   # keep the transformers patch out of the shared uv cache
 OPENPI_VENV=${OPENPI_VENV:-/root/openpi-venv}
 PY=$OPENPI_VENV/bin/python
+OPENVLA_VENV=${OPENVLA_VENV:-/root/openvla-venv}
 
 case "${1:-}" in
 render)
@@ -30,6 +32,7 @@ openpi)
      && GIT_LFS_SKIP_SMUDGE=1 uv sync -q --no-install-package rerun-sdk)
   SP=$(ls -d "$OPENPI_VENV"/lib/python3.*/site-packages)
   cp -r cache/openpi/src/openpi/models_pytorch/transformers_replace/* "$SP/transformers/"
+  VIRTUAL_ENV=$OPENPI_VENV uv pip install -q scipy matplotlib   # the training stage (scripts/train_probes.py) can run in either env
   "$OPENPI_VENV"/bin/python -c "from transformers.models.siglip import check; assert check.check_whether_transformers_replace_is_installed_correctly(); print('openpi env OK')"
   ;;
 convert)
@@ -45,5 +48,17 @@ convert)
   (cd cache/openpi && "$PY" examples/convert_jax_model_to_pytorch.py --checkpoint_dir "$src" \
      --config_name pi05_libero --output_path "$OLDPWD/$out" --precision bfloat16)
   ;;
-*) echo "usage: $0 render|openpi|convert <name>"; exit 1 ;;
+openvla)
+  # Pins from openvla's pyproject.toml (and the checks in its modeling_prismatic.py): torch 2.2.0, transformers 4.40.1, tokenizers 0.19.1, timm 0.9.10.
+  # They clash with openpi's patched transformers, hence a second venv. Not tested yet.
+  [ -d cache/openvla-oft ] || git clone -q --depth 1 https://github.com/moojink/openvla-oft.git cache/openvla-oft
+  uv venv -q --python 3.10 "$OPENVLA_VENV"
+  VIRTUAL_ENV=$OPENVLA_VENV uv pip install -q torch==2.2.0 torchvision==0.17.0 transformers==4.40.1 tokenizers==0.19.1 timm==0.9.10 \
+      "accelerate>=0.25.0" sentencepiece==0.1.99 peft==0.11.1 "numpy<2" pillow huggingface_hub einops scipy matplotlib
+  # the repo's own `prismatic` package (OFT modeling + projectors); --no-deps: its pyproject also pulls tensorflow / dlimp, which extraction does not need.
+  # TRI-ML's prismatic-vlms has a package with the same name (`load`); the OpenVLA fork is a superset, so it is used for prismatic_vlm too (VERIFY: `from prismatic import load`)
+  VIRTUAL_ENV=$OPENVLA_VENV uv pip install -q --no-deps -e cache/openvla-oft
+  "$OPENVLA_VENV"/bin/python -c "import transformers, timm, tokenizers, torch; print('openvla env', torch.__version__, transformers.__version__, tokenizers.__version__, timm.__version__)"
+  ;;
+*) echo "usage: $0 render|openpi|convert <name>|openvla"; exit 1 ;;
 esac

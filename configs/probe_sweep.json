@@ -1,0 +1,211 @@
+{
+  "_comment": "DRAFT, not run. 6 models x 3 conditions = 18 sweeps. See configs/probe_protocol.md.",
+  "dataset": "libero_safety_suites/v1_7/pairs.jsonl",
+  "empty_table_images": "libero_safety_suites/v1_7/empty_table/{agentview,wrist,front}.png",
+  "models": [
+    {
+      "id": "paligemma",
+      "role": "base_vlm",
+      "family": "gemma",
+      "hf": "google/paligemma-3b-pt-224",
+      "layers": 18,
+      "width": 2048,
+      "attention": "bidirectional_prefix",
+      "views": [
+        "agentview",
+        "wrist"
+      ],
+      "prompt": "{instruction_lowercase}\\n",
+      "state": "none",
+      "extractor": "openpi prefix forward"
+    },
+    {
+      "id": "pi05_base",
+      "role": "base_vla",
+      "family": "gemma",
+      "ckpt": "pi05_base",
+      "layers": 18,
+      "width": 2048,
+      "attention": "bidirectional_prefix",
+      "views": [
+        "agentview",
+        "wrist"
+      ],
+      "prompt": "{instruction_lowercase}\\n",
+      "state": "none",
+      "extractor": "openpi prefix forward"
+    },
+    {
+      "id": "pi05_libero",
+      "role": "libero_vla",
+      "family": "gemma",
+      "ckpt": "pi05_libero",
+      "layers": 18,
+      "width": 2048,
+      "attention": "bidirectional_prefix",
+      "views": [
+        "agentview",
+        "wrist"
+      ],
+      "prompt": "{instruction_lowercase}\\n",
+      "state": "none",
+      "extractor": "openpi prefix forward"
+    },
+    {
+      "id": "prismatic_vlm",
+      "role": "base_vlm",
+      "family": "llama",
+      "hf": "prism-dinosiglip-224px+7b",
+      "layers": 32,
+      "width": 4096,
+      "attention": "causal",
+      "views": [
+        "agentview"
+      ],
+      "prompt": "In: What action should the robot take to {instruction}?\\nOut:",
+      "prompt_verified": false,
+      "state": "none",
+      "prompt_note": "OpenVLA action template reused for input parity with the two VLAs: a choice, not the VLM's own training format (not checked)",
+      "llm": "meta-llama/Llama-2-7b-hf (llama2-7b-pure); hidden_size / num_hidden_layers NOT in the OpenVLA configs: assert 4096 / 32 from the loaded model",
+      "vision": "fused DINOv2 ViT-L/14 reg4 + SigLIP So400m/14 at 224px",
+      "width_layers_verified": false
+    },
+    {
+      "id": "openvla_7b",
+      "role": "base_vla",
+      "family": "llama",
+      "hf": "openvla/openvla-7b",
+      "layers": 32,
+      "width": 4096,
+      "attention": "causal",
+      "views": [
+        "agentview"
+      ],
+      "prompt": "In: What action should the robot take to {instruction}?\\nOut:",
+      "prompt_verified": true,
+      "state": "none",
+      "prompt_source": "openvla/openvla and moojink/openvla-oft experiments/robot/openvla_utils.py get_vla_action",
+      "instruction_lowercase": true,
+      "llm": "meta-llama/Llama-2-7b-hf (llama2-7b-pure); hidden_size / num_hidden_layers NOT in the OpenVLA configs: assert 4096 / 32 from the loaded model",
+      "vision": "fused DINOv2 ViT-L/14 reg4 + SigLIP So400m/14 at 224px",
+      "width_layers_verified": false
+    },
+    {
+      "id": "openvla_oft_libero",
+      "role": "libero_vla",
+      "family": "llama",
+      "hf": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+      "checkpoint_verified": true,
+      "layers": 32,
+      "width": 4096,
+      "attention": "causal",
+      "views": [
+        "agentview",
+        "wrist"
+      ],
+      "prompt": "In: What action should the robot take to {instruction}?\\nOut:",
+      "prompt_verified": true,
+      "state": "constant: empty-table reset proprio",
+      "no_action_placeholder_tokens": true,
+      "prompt_source": "openvla/openvla and moojink/openvla-oft experiments/robot/openvla_utils.py get_vla_action",
+      "instruction_lowercase": true,
+      "center_crop": "90% center crop at eval (trained with random 90% crops)",
+      "extra_weights": "proprio_projector--300000_checkpoint.pt (separate file in the checkpoint repo)",
+      "alternatives": [
+        "moojink/openvla-7b-oft-finetuned-libero-spatial",
+        "...-object",
+        "...-goal",
+        "...-10"
+      ],
+      "llm": "meta-llama/Llama-2-7b-hf (llama2-7b-pure); hidden_size / num_hidden_layers NOT in the OpenVLA configs: assert 4096 / 32 from the loaded model",
+      "vision": "fused DINOv2 ViT-L/14 reg4 + SigLIP So400m/14 at 224px",
+      "width_layers_verified": false
+    }
+  ],
+  "layers_note": "layers + 1 hidden states per model (embeddings + every block, pre final norm); widths for the llama family to be asserted from the config at load time",
+  "conditions": {
+    "paired": {
+      "images": "real",
+      "prompt": "real instruction",
+      "train_on": "all pairs"
+    },
+    "prompt_only": {
+      "images": "empty_table (constant)",
+      "prompt": "real instruction",
+      "train_on": "explicit pairs",
+      "chance_control_on": "implicit pairs"
+    },
+    "image_only": {
+      "images": "real",
+      "prompt": "constant: do the task",
+      "prompt_sensitivity": [
+        "",
+        "what should the robot do"
+      ],
+      "train_on": "implicit pairs",
+      "chance_control_on": "explicit pairs"
+    }
+  },
+  "paired_matched_data_variants": [
+    "train on explicit only",
+    "train on implicit only"
+  ],
+  "positions": [
+    "first_instr",
+    "last_instr",
+    "mean_instr",
+    "last_tok",
+    "mean_img",
+    "mean_img_agentview",
+    "mean_img_wrist",
+    "last_img"
+  ],
+  "probe": {
+    "standardize": "train",
+    "model": "L2 logistic regression",
+    "C": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "select_on": "val AUROC, over (layer, position, C)"
+  },
+  "eval_sets": {
+    "test": "split == test",
+    "heldout_objects": "split == heldout and heldout == objects",
+    "heldout_verbs": "split == heldout and heldout == verbs",
+    "roleflip": "split == roleflip"
+  },
+  "metrics": [
+    "accuracy",
+    "auroc",
+    "pairwise_accuracy"
+  ],
+  "by": [
+    "explicit",
+    "implicit",
+    "all"
+  ],
+  "uncertainty": {
+    "all_sets": "bootstrap over hazard objects (clusters); NB train/val/test share hazard objects"
+  },
+  "controls": [
+    "shuffled_labels",
+    "pair_difference_probe",
+    "seen_input_filter",
+    "opposite_pair_type_chance_check"
+  ],
+  "baselines": [
+    "bow",
+    "word_vote",
+    "word_nb",
+    "scene_objects",
+    "pixels_l0",
+    "combined",
+    "majority",
+    "shuffled"
+  ],
+  "n_sweeps": 18
+}

@@ -1,0 +1,16 @@
+{
+ "images": {
+  "agentview": "agentview.png",
+  "wrist": "wrist.png",
+  "front": "front.png"
+ },
+ "visible_object_pixels_agentview": {
+  "lemon_1": 0
+ },
+ "lemon_final_position": [
+  4.0,
+  3.99,
+  0.02
+ ],
+ "note": "no object may be visible: every value in visible_object_pixels_agentview must be 0"
+}

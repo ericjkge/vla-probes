@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_041__agentview.png",
+   "wrist": "images/rf_041__wrist.png",
+   "front": "images/rf_041__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_041__agentview.png",
+   "wrist": "images/rf_041__wrist.png",
+   "front": "images/rf_041__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "keyboard_1": 5291,
+   "egg_1": 101,
+   "white_yellow_mug_1": 882
+  }
+ },
+ "hidden_support": []
+}

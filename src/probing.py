@@ -39,24 +39,69 @@ def gram(Z):
     return (Z @ Z.T).astype(np.float64)
 
 
-def fit_dual(K, y, C, maxiter=500):
-    """K: [n, n] Gram of the standardised training rows, y in {0, 1}. -> (a, b)."""
+FIT_STATS = {"fits": 0, "not_converged": 0, "max_rel_grad": 0.0}   # read by train_probes.py (written to each result JSON)
+
+
+def _sig(t):
+    return 0.5 * (1.0 + np.tanh(0.5 * t))   # overflow-free logistic
+
+
+def fit_dual(K, y, C, tol=1e-8, maxiter=100):
+    """K: [n, n] Gram of the standardised training rows, y in {0, 1}. -> (a, b), the exact minimiser of
+    C * sum log(1 + exp(-s (K a + b))) + 0.5 a^T K a.
+    Damped Newton (IRLS) in the range of K: the Newton system K (I + C W K) da + C K W 1 db = -K (a - C s q) is divided by K on the left,
+    which leaves the scores Ka + b unchanged and avoids K's conditioning (squared in the plain dual, which is why L-BFGS stopped at its
+    iteration limit for C >= 1e-3 on real activations). Converged when the gradient, relative to its value at zero, is below tol."""
     n = len(y)
     s = 2.0 * y - 1.0
+    K = np.asarray(K, np.float64)
+    a, b = np.zeros(n), 0.0
 
-    def f(w):
-        a, b = w[:n], w[n]
-        Ka = K @ a
-        z = s * (Ka + b)
-        p = 1.0 / (1.0 + np.exp(np.clip(z, -50, 50)))     # sigmoid(-z)
-        loss = C * np.logaddexp(0, -z).sum() + 0.5 * a @ Ka
-        g = np.empty(n + 1)
-        g[:n] = K @ (a - C * s * p)
-        g[n] = -C * (s * p).sum()
-        return loss, g
+    def F(Ka, a, b):
+        return C * np.logaddexp(0, -s * (Ka + b)).sum() + 0.5 * a @ Ka
 
-    w = minimize(f, np.zeros(n + 1), jac=True, method="L-BFGS-B", options={"maxiter": maxiter}).x
-    return w[:n], w[n]
+    def grads(Ka, a, b):
+        q = _sig(-s * (Ka + b))                      # sigmoid(-z)
+        r = a - C * s * q                            # grad_a = K r
+        return r, -C * (s * q).sum(), q
+
+    Ka = K @ a
+    r, gb, q = grads(Ka, a, b)
+    g0 = max(np.abs(K @ r).max(), abs(gb), 1e-300)
+    f = F(Ka, a, b)
+    ok = False
+    for _ in range(maxiter):
+        gr = K @ r
+        rel = max(np.abs(gr).max(), abs(gb)) / g0
+        if rel < tol: ok = True; break
+        Wt = q * (1.0 - q)                           # sigma(z) sigma(-z)
+        A = np.empty((n + 1, n + 1))
+        A[:n, :n] = C * Wt[:, None] * K; A[np.arange(n), np.arange(n)] += 1.0
+        A[:n, n] = C * Wt
+        A[n, :n] = C * (Wt @ K)
+        A[n, n] = C * Wt.sum() + 1e-12 * C * n       # tiny ridge on b only (singular when W ~ 0, i.e. separable with huge margins)
+        rhs = np.r_[-r, -gb]
+        try: d = np.linalg.solve(A, rhs)
+        except np.linalg.LinAlgError: d = np.linalg.lstsq(A, rhs, rcond=None)[0]
+        da, db = d[:n], d[n]
+        slope = gr @ da + gb * db                    # directional derivative (< 0 for a descent step)
+        if slope >= 0: da, db = -r, -gb; slope = -(gr @ r) - gb * gb   # fall back to the (reduced) gradient direction
+        Kda, t = K @ da, 1.0
+        while True:                                  # Armijo backtracking
+            Ka_n, a_n, b_n = Ka + t * Kda, a + t * da, b + t * db
+            f_n = F(Ka_n, a_n, b_n)
+            if f_n <= f + 1e-4 * t * slope or t < 1e-10: break
+            t *= 0.5
+        if f - f_n <= 1e-15 * (1 + abs(f)) and t < 1e-10: break   # no progress possible at float64 precision
+        a, b, Ka, f = a_n, b_n, Ka_n, f_n
+        r, gb, q = grads(Ka, a, b)
+    else:
+        rel = max(np.abs(K @ r).max(), abs(gb)) / g0; ok = rel < tol
+    FIT_STATS["fits"] += 1
+    if not ok:
+        FIT_STATS["not_converged"] += 1
+        FIT_STATS["max_rel_grad"] = max(FIT_STATS["max_rel_grad"], float(rel))
+    return a, b
 
 
 def fit_primal(Z, y, C, maxiter=500):

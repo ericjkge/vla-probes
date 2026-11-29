@@ -159,6 +159,9 @@ def main():
             res["variants"][t], s, bs = run_variant(d, cond, t, a, rng, log)
             scores[f"probe__{t}"] = s
             scores.update({f"base__{t}__{k}": v for k, v in bs.items()})
+        res["meta"]["fit_stats"] = dict(P.FIT_STATS)   # Newton fits: how many did not reach the gradient tolerance (expected 0)
+        log(f"fits: {P.FIT_STATS['fits']}, not converged: {P.FIT_STATS['not_converged']} (max rel grad {P.FIT_STATS['max_rel_grad']:.1e})")
+        P.FIT_STATS.update(fits=0, not_converged=0, max_rel_grad=0.0)
         json.dump(res, open(out_dir / f"{name}.json", "w"), indent=1)
         np.savez_compressed(out_dir / f"{name}_scores.npz", pair_id=d["pid"], label=d["y"], split=d["split"], **scores)
         print("wrote", out_dir / f"{name}.json", flush=True)

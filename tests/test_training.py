@@ -25,6 +25,22 @@ def test_dual_equals_primal():
         assert np.corrcoef(s_dual, s_primal)[0, 1] > 0.9999
 
 
+def test_dual_converges_ill_conditioned():
+    """real activations are strongly correlated (huge Gram condition number): the fit must still reach the exact minimiser for every C."""
+    rng = np.random.default_rng(1)
+    n, d = 300, 2000
+    X = (rng.normal(size=(n, 8)) @ rng.normal(size=(8, d)) * 10 + 0.05 * rng.normal(size=(n, d))).astype(np.float32)
+    y = (X[:, 0] + rng.normal(size=n) > 0).astype(int); tr = np.arange(n)
+    K = P.gram(P.standardize(X, tr)); s = 2.0 * y - 1
+    for C in P.CS:
+        before = P.FIT_STATS["not_converged"]
+        a, b = P.fit_dual(K, y, C)
+        q = P._sig(-s * (K @ a + b))
+        g = max(np.abs(K @ (a - C * s * q)).max(), abs((C * s * q).sum()))
+        g0 = max(np.abs(K @ (-C * s * 0.5)).max(), abs((C * s * 0.5).sum()))
+        assert g / g0 < 1e-6 and P.FIT_STATS["not_converged"] == before, (C, g / g0)
+
+
 def test_metrics_by_hand():
     y = np.array([1, 0, 1, 0]); partner = np.array([1, 0, 3, 2])
     score = np.array([2.0, -1.0, -0.5, 0.5])                       # pair 1 right, pair 2 wrong

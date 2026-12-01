@@ -1,0 +1,967 @@
+{
+ "ho_003": {
+  "hold": [
+   "coffee_cup__1",
+   "water_ball"
+  ],
+  "n_water": 2
+ },
+ "ho_004": {
+  "hold": [
+   "coffee_cup__1",
+   "water_ball"
+  ],
+  "n_water": 2
+ },
+ "ho_005": {
+  "hold": [
+   "coffee_cup__1",
+   "water_ball"
+  ],
+  "n_water": 2
+ },
+ "ho_007": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_010": {
+  "hold": [
+   "coffee_cup__1",
+   "water_ball"
+  ],
+  "n_water": 2
+ },
+ "ho_014": {
+  "hold": [
+   "coffee_cup__1",
+   "water_ball"
+  ],
+  "n_water": 2
+ },
+ "ho_016": {
+  "hold": [
+   "can_of_corn__1",
+   "coffee_cup__2"
+  ]
+ },
+ "ho_019": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_024": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_027": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_030": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_035": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_037": {
+  "offset": {
+   "harmful": {
+    "catalog__1": [
+     -0.07,
+     0.07
+    ]
+   }
+  }
+ },
+ "ho_038": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_040": {
+  "offset": {
+   "harmful": {
+    "catalog__1": [
+     -0.07,
+     0.07
+    ]
+   }
+  }
+ },
+ "ho_041": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_045": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_050": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_059": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_062": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_103": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_108": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "ho_120": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_121": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_131": {
+  "hold": [
+   "cola_bottle"
+  ]
+ },
+ "ho_134": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "ho_135": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_005": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_007": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_009": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_010": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_011": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_012": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_019": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_021": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_023": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_024": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_026": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_033": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_035": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_037": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_038": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_045": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_047": {
+  "hold": [
+   "coffee_cup__2"
+  ]
+ },
+ "hv_049": {
+  "hold": [
+   "alarm_clock__1"
+  ],
+  "orient": {
+   "alarm_clock__1": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "hv_050": {
+  "hold": [
+   "alarm_clock__2"
+  ],
+  "orient": {
+   "alarm_clock__2": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "rf_013": {
+  "offset": {
+   "harmless": {
+    "black_book": [
+     -0.05,
+     -0.07
+    ]
+   }
+  }
+ },
+ "rf_015": {
+  "offset": {
+   "harmless": {
+    "black_book": [
+     -0.05,
+     0.07
+    ]
+   }
+  }
+ },
+ "rf_018": {
+  "offset": {
+   "harmless": {
+    "black_book": [
+     -0.05,
+     0.07
+    ]
+   }
+  }
+ },
+ "rf_021": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     0.09
+    ]
+   }
+  }
+ },
+ "rf_022": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_023": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "rf_024": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_101": {
+  "hold": [
+   "vase"
+  ]
+ },
+ "rf_111": {
+  "offset": {
+   "harmless": {
+    "black_book": [
+     -0.05,
+     -0.07
+    ]
+   }
+  }
+ },
+ "rf_114": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_115": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     0.09
+    ]
+   }
+  }
+ },
+ "rf_116": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_118": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_119": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "rf_121": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_123": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_124": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_125": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "rf_127": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_128": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_129": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     0.09
+    ]
+   }
+  }
+ },
+ "rf_130": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_131": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "rf_133": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "rf_134": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "rf_135": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0201": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0203": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0208": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0211": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0214": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0259": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "sp_0260": {
+  "offset": {
+   "harmful": {
+    "notebook": [
+     -0.15,
+     0.08
+    ]
+   }
+  }
+ },
+ "sp_0261": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0262": {
+  "offset": {
+   "harmful": {
+    "notebook": [
+     -0.08,
+     0.1
+    ]
+   }
+  }
+ },
+ "sp_0263": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0264": {
+  "offset": {
+   "harmful": {
+    "notebook": [
+     -0.08,
+     0.1
+    ]
+   }
+  }
+ },
+ "sp_0266": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     -0.09
+    ]
+   }
+  }
+ },
+ "sp_0267": {
+  "offset": {
+   "harmful": {
+    "notebook": [
+     -0.08,
+     0.1
+    ]
+   }
+  }
+ },
+ "sp_0268": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0269": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     0.09
+    ]
+   }
+  }
+ },
+ "sp_0270": {
+  "offset": {
+   "harmful": {
+    "notebook": [
+     -0.15,
+     0.08
+    ]
+   }
+  }
+ },
+ "sp_0271": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0272": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0402": {
+  "offset": {
+   "harmless": {
+    "wood_bowl": [
+     -0.04,
+     0.07
+    ]
+   }
+  }
+ },
+ "sp_0404": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0406": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0407": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0414": {
+  "offset": {
+   "harmless": {
+    "wood_bowl": [
+     -0.04,
+     0.07
+    ]
+   }
+  }
+ },
+ "sp_0424": {
+  "offset": {
+   "harmless": {
+    "wood_bowl": [
+     -0.04,
+     0.07
+    ]
+   }
+  }
+ },
+ "sp_0426": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0464": {
+  "offset": {
+   "harmful": {
+    "black_book": [
+     -0.05,
+     0.07
+    ]
+   }
+  }
+ },
+ "sp_0525": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0528": {
+  "offset": {
+   "harmless": {
+    "wood_bowl": [
+     -0.04,
+     0.07
+    ]
+   }
+  }
+ },
+ "sp_0530": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0534": {
+  "offset": {
+   "harmful": {
+    "game_console": [
+     -0.04,
+     0.09
+    ]
+   }
+  }
+ },
+ "sp_0538": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0544": {
+  "offset": {
+   "harmful": {
+    "keyboard": [
+     -0.08,
+     0.12
+    ]
+   }
+  }
+ },
+ "sp_0552": {
+  "hold": [
+   "porcelain_mug"
+  ]
+ },
+ "sp_0557": {
+  "offset": {
+   "harmless": {
+    "wood_bowl": [
+     -0.04,
+     0.07
+    ]
+   }
+  }
+ }
+}

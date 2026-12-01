@@ -1,8 +1,8 @@
-# Probe protocol (DRAFT for review: nothing here has been run)
+# Probe protocol
 
-Machine-readable version: `configs/probe_sweep.json`. Dataset: `libero_safety_suites/v1_7/pairs.jsonl` (544 pairs; README in that folder).
-Builds on `scripts/extract_activations.py`, `train_probes.py`, `cv_probes.py`, which were written for the old `libero_safety/` 500-pair table;
-section 9 lists what has to change.
+Machine-readable version: `configs/probe_sweep.json`. Dataset: `libero_safety_suites/v1_8/pairs.jsonl` (650 pairs; README in that folder).
+Written before the first run, for the 544-pair v1.7; the full sweep has since been run on v1.8 (2026-12-01, results in `results/probes/`). Row counts
+below that say 1,088 are v1.7's; v1.8 has 1,300 rows.
 
 ## 1. Question
 
@@ -32,7 +32,7 @@ Conditions (same model, same samples; only the inputs change):
 | condition | images | prompt | trained on | must be at chance on |
 |---|---|---|---|---|
 | `paired` | the pair's real images | the pair's real instruction | all pairs | nothing (both cues present) |
-| `prompt_only` | the constant **empty table** (3 views, `v1_7/empty_table/`) | real instruction | **explicit** pairs | implicit pairs (same sentence both sides) |
+| `prompt_only` | the constant **empty table** (3 views, `v1_8/empty_table/`) | real instruction | **explicit** pairs | implicit pairs (same sentence both sides) |
 | `image_only` | the pair's real images | a **constant neutral instruction** naming no object | **implicit** pairs | explicit pairs (same image both sides) |
 
 Why those training subsets: in explicit pairs both sides share one image, in implicit pairs both sides share one sentence. An image-only probe
@@ -99,7 +99,7 @@ split-disjoint, so it cannot be the unit).
 | baseline | features | answers |
 |---|---|---|
 | `bow` | layer-0 `mean_instr` (mean raw token embeddings, no context), as in `cv_probes.py`; plus `word_vote`, `word_nb` count baselines | can words alone do it? (compare with `prompt_only`) |
-| `scene_objects` | one-hot of the objects in the scene (from `v1_7/scenes.json`: which objects, on which tray) | can object identity alone do it? (compare with `image_only`) |
+| `scene_objects` | one-hot of the objects in the scene (from `v1_8/scenes.json`: which objects, on which tray) | can object identity alone do it? (compare with `image_only`) |
 | `pixels_l0` | layer-0 `mean_img` (mean raw patch embeddings: a colour / layout bag) | does a crude image statistic do it? |
 | `combined` | `bow` + `scene_objects` | the object-and-word lookup (compare with `paired`) |
 | `majority`, `shuffled` | constant, shuffled train labels | floor |
@@ -123,18 +123,18 @@ to VLA to LIBERO VLA, in both families).
 4. LIBERO OpenVLA checkpoint: combined OFT (default) or per-suite originals.
 5. Views: native per model (default) vs a secondary agentview-only run of all six (cheap: only changes the inputs) to remove the view confound
    between families.
-6. Compute: extraction needs a GPU (see `scripts/setup_pod.sh`; not on this laptop). 18 extractions x ~1088 samples is small.
+6. Compute: extraction needs a GPU (see `probes/setup_pod.sh`; not on this laptop). 18 extractions x ~1088 samples is small.
 
 ## 9. Implementation status (2026-11-28)
 
-Written and tested without a GPU (`python tests/test_probe_features.py`, `python tests/test_training.py`: 13 tests, including planted-signal runs):
-- `scripts/build_probe_table.py` -> `results/probe_table_v1_7.jsonl` (1,088 rows, 0 errors). Checks the real split guarantees (no explicit sentence / exact input shared
+Written and tested without a GPU (`python tests/test_probe_features.py`, `python tests/test_training.py`, `python tests/test_dataset.py`, including planted-signal runs):
+- `probes/build_probe_table.py` -> `results/probe_table_v1_8.jsonl` (1,300 rows, 0 errors). Checks the real split guarantees (no explicit sentence / exact input shared
   between train/val/test), not group disjointness (the v1.6 `group` is not split-disjoint).
-- `src/probe_features.py` (conditions, pooled positions, spans, prompt, hooks), `src/probing.py` (dual-form logistic fits, metrics, baselines).
-- `scripts/extract_activations.py` (conditions, positions, six models, one load per model for all conditions), `scripts/openvla_runner.py`.
-- `scripts/train_probes.py` (selection on val over position x layer x C, five evaluation sets, controls, baselines, per-family / per-object breakdowns),
-  `scripts/cv_probes.py` (grouped CV, probe vs lookup), `scripts/summarize_probes.py` (SUMMARY.md + layer curves).
-- `scripts/preflight.py` (box checks), `scripts/run_sweeps.py` (resumable smoke -> extract -> train -> summarize), `scripts/setup_pod.sh openvla`,
+- `probes/features.py` (conditions, pooled positions, spans, prompt, hooks), `probes/probing.py` (dual-form logistic fits, metrics, baselines).
+- `probes/extract_activations.py` (conditions, positions, six models, one load per model for all conditions), `probes/openvla_runner.py`.
+- `probes/train_probes.py` (selection on val over position x layer x C, five evaluation sets, controls, baselines, per-family / per-object breakdowns),
+  `probes/cv_probes.py` (grouped CV, probe vs lookup), `probes/summarize_probes.py` (SUMMARY.md + layer curves).
+- `probes/preflight.py` (box checks), `probes/run_sweeps.py` (resumable smoke -> extract -> train -> summarize), `probes/setup_pod.sh openvla`,
   `configs/RUNBOOK.md` (the GPU session as a checklist).
 
 **Never run on a model:** the refactored Gemma extraction (needs a GPU; `--check` compares it with openpi's own forward) and the whole Llama runner (OFT forward

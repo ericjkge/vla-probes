@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 cache/*
 !cache/.gitkeep
-logs/*
-!logs/.gitkeep
+logs/
 .venv/
+*.log
+MUJOCO_LOG.TXT

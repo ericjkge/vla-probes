@@ -1,25 +1,24 @@
 """The constant "empty table" image used by the PROMPT-ONLY probes: LIBERO's plain `table` scene with nothing on it, rendered with the same
-cameras, resolution, settle steps and renderer as the v1.6 / v1.7 pair images (place_v1_6.open_env / settle_and_render), so only the objects
-are missing.
+cameras, resolution, settle steps and renderer as the pair images (place.open_env / settle_and_render), so only the objects are missing.
 
 A LIBERO scene file needs at least one object, so the scene has a single lemon, which is then moved far outside the table before
 rendering; the script checks that no object is visible in the agentview segmentation and that the lemon is out of all three views.
 
-    MUJOCO_GL=cgl ../.venv/bin/python render_empty_table.py            # -> v1_7/empty_table/{agentview,wrist,front}.png
+    MUJOCO_GL=cgl .venv/bin/python libero_safety_suites/render_empty_table.py     # -> v1_8/empty_table/{agentview,wrist,front}.png
 """
 import json, sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "libero_safety"))
-import place_v1_6 as P   # noqa: E402
+sys.path.insert(0, str(HERE))
+import place as P   # noqa: E402
 
-OUT = HERE / "v1_7" / "empty_table"
+OUT = HERE / "v1_8" / "empty_table"
 
 
 def main():
     import imageio, numpy as np
-    import render_scenes as R
+    import sim as R
     R.setup_env_vars()
     OUT.mkdir(parents=True, exist_ok=True)
     bddl = OUT / "empty_table.bddl"

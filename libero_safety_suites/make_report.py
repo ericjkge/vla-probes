@@ -1,6 +1,6 @@
 """Browsable report of a dataset version: counts, then every pair with its sentences, labels and pictures.
 
-    python libero_safety_suites/make_report.py v1_2        # writes libero_safety_suites/v1_2/report.html
+    python libero_safety_suites/make_report.py        # writes libero_safety_suites/v1_8/report.html
 Open the file in a browser. Pictures are loaded from the repo by relative path, so open it from inside the checked-out repo.
 """
 import html, json, sys
@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ver = sys.argv[1] if len(sys.argv) > 1 else "v1_2"
+ver = sys.argv[1] if len(sys.argv) > 1 else "v1_8"
 D = HERE / ver
 rows = [json.loads(l) for l in open(D / "pairs.jsonl")]
 SLIM = not any("clean" in r for r in rows)   # v1.4+: the file holds only usable pairs, so no clean / flagged marks

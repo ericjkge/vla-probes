@@ -1,3 +1,5 @@
-# Fill in as stages are implemented (probing: numpy, scikit-learn, torch; models: openpi / transformers)
+# Probe training, summaries and tests (CPU). Models: scripts/setup_pod.sh. Scene rendering: libero_safety_suites/sim.py.
 numpy
-scikit-learn
+scipy
+pillow
+matplotlib

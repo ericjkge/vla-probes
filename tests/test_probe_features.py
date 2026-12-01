@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
-from probe_features import (Spans, build_inputs, pool, openvla_prompt, token_range, llama_spans, CONSTANT_INSTRUCTION, OPENVLA_TEMPLATE)
+sys.path.insert(0, str(ROOT / "probes"))
+from features import (Spans, build_inputs, pool, openvla_prompt, token_range, llama_spans, CONSTANT_INSTRUCTION, OPENVLA_TEMPLATE)
 import extract_activations as EA
 
 ROWS = [json.loads(l) for l in open(ROOT / "results/probe_table_v1_8.jsonl")]
@@ -95,7 +95,7 @@ def test_collect_plumbing():
 def test_hidden_capture():
     try: import torch
     except ImportError: print("  (torch not installed: HiddenCapture test skipped)"); return
-    from probe_features import HiddenCapture, find_decoder_layers
+    from features import HiddenCapture, find_decoder_layers
     class DecoderLayer(torch.nn.Module):
         def __init__(s): super().__init__(); s.l = torch.nn.Linear(4, 4)
         def forward(s, hidden_states, attention_mask=None): return (s.l(hidden_states),)

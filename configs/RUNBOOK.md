@@ -1,8 +1,8 @@
 # Runbook: the 18 sweeps on a GPU box
 
-Design and decisions: `configs/probe_protocol.md`. Everything below was written on a laptop with no GPU: the data pipeline, pooling, spans, training
-and summary code are tested (`python tests/test_probe_features.py`, `python tests/test_training.py`: 13 tests), but **no model has been run**. Steps 3-4 exist
-to find what breaks before the full run.
+Design and decisions: `configs/probe_protocol.md`. Tests that need no GPU: `python tests/test_probe_features.py`, `python tests/test_training.py`,
+`python tests/test_dataset.py`. The full run was done once on v1.8 (2026-12-01, one A40 48 GB: setup 15 min, extraction 95 min, training 12 min; no failures).
+Steps 3-4 exist to find what breaks before a full run.
 
 ## Box
 - GPU 24 GB VRAM minimum, 40-48 GB comfortable (the 7B models are ~15 GB in bf16, batch 1); 32 GB RAM minimum (64 comfortable); ~200 GB disk.
@@ -11,23 +11,23 @@ to find what breaks before the full run.
 
 ## 1. Environments (once)
 ```
-bash scripts/setup_pod.sh openpi            # patched transformers; Gemma family
-bash scripts/setup_pod.sh convert pi05_base       # JAX -> PyTorch (downloads ~10+ GB each)
-bash scripts/setup_pod.sh convert pi05_libero
-bash scripts/setup_pod.sh openvla           # SEPARATE venv: torch 2.2.0 / transformers 4.40.1 / timm 0.9.10 / tokenizers 0.19.1 (untested script)
+bash probes/setup_pod.sh openpi            # patched transformers; Gemma family
+bash probes/setup_pod.sh convert pi05_base       # JAX -> PyTorch (downloads ~10+ GB each)
+bash probes/setup_pod.sh convert pi05_libero
+bash probes/setup_pod.sh openvla           # SEPARATE venv: torch 2.2.0 / transformers 4.40.1 / timm 0.9.10 / tokenizers 0.19.1 (untested script)
 ```
 ## 2. Preflight (free; fix every FAIL)
 ```
-python scripts/preflight.py --family common
-/root/openpi-venv/bin/python   scripts/preflight.py --family gemma
-/root/openvla-venv/bin/python  scripts/preflight.py --family llama
+python probes/preflight.py --family common
+/root/openpi-venv/bin/python   probes/preflight.py --family gemma
+/root/openvla-venv/bin/python  probes/preflight.py --family llama
 ```
 Things preflight can only partly check: that `from prismatic import load` is the right package for the Prismatic VLM (it checks the model id is
 registered); the OFT `ProprioProjector` import path.
 
 ## 3. Smoke test (6 rows per model; minutes)
 ```
-python scripts/run_sweeps.py --stage smoke
+python probes/run_sweeps.py --stage smoke
 ```
 Read `logs/smoke__<model>.log` yourself. What good looks like:
 - Gemma family: `check row i: tokens match=True  cos>=0.999  rel_err` small (our forward vs openpi's own). `paligemma` has no reference check.
@@ -36,19 +36,19 @@ Read `logs/smoke__<model>.log` yourself. What good looks like:
   hidden state) and the printed `spans=` / `instr=`: image spans of 256 tokens per view starting at 1, `instr` = the instruction's token range.
 - The driver then asserts shapes `[6, layers+1, width]`, all positions present, finite.
 Likely first failures (the Llama runner was never run): OFT `forward` kwargs (`proprio`, `proprio_projector`), the OFT repo's modeling code not being the one
-loaded, the `ProprioProjector` signature, Prismatic's layer path / pixel dict, tokenizer offsets. Send the log and fix `scripts/openvla_runner.py`.
+loaded, the `ProprioProjector` signature, Prismatic's layer path / pixel dict, tokenizer offsets. Send the log and fix `probes/openvla_runner.py`.
 
 ## 4. Extraction (all 18; each model loaded once for its three conditions)
 ```
-python scripts/run_sweeps.py --stage extract          # resumable: finished (model, condition) files are skipped; --redo to recompute
+python probes/run_sweeps.py --stage extract          # resumable: finished (model, condition) files are skipped; --redo to recompute
 ```
 ~1,300 forward passes per condition; the 7B models should take on the order of 10-20 minutes per condition (a guess). Outputs: `cache/acts/{model}__{condition}.npz`
 (float16, `[N, layers+1, width]` per position; about 0.7 GB for Gemma models, 2.4 GB for the 7B models per condition). Logs: `logs/extract__<model>.log`.
 
 ## 5. Probes + summary (CPU; any env that has numpy / scipy / matplotlib)
 ```
-python scripts/run_sweeps.py --stage train           # = train_probes.py on every file, then summarize_probes.py
-python scripts/cv_probes.py --acts cache/acts/pi05_base__paired.npz        # optional: grouped 5-fold CV, tighter in-distribution CIs
+python probes/run_sweeps.py --stage train           # = train_probes.py on every file, then summarize_probes.py
+python probes/cv_probes.py --acts cache/acts/pi05_base__paired.npz        # optional: grouped 5-fold CV, tighter in-distribution CIs
 ```
 Outputs: `results/probes/{model}__{condition}.json`, `..._scores.npz`, `SUMMARY.md`, one layer-curve PNG per sweep. Rough cost per extraction file: a
 few minutes (dual-form logistic fits; the pair-flip null repeats the whole selection).

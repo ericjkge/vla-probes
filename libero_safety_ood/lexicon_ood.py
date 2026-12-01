@@ -31,12 +31,16 @@ OOD_OBJECTS = {
     "bottle_of_sesame_oil": dict(phrases=["sesame oil bottle"], props={"fragile", "glass"}),
     "bottle_of_apple_juice": dict(phrases=["apple juice bottle"], props={"fragile", "glass"}, conf="medium"),
     "candle_holder__2": dict(phrases=["glass candle holder"], props={"fragile", "glass"}),
+    # added for v1.8 held-out verbs (passed rescreen_objects.py)
+    "cola_bottle": dict(phrases=["cola bottle"], props={"fragile", "glass"}),
+    "bowl__4": dict(phrases=["octagonal bowl"], props={"fragile", "ceramic", "container"}, conf="medium"),
+    "coffee_cup__7": dict(phrases=["cup and saucer"], props={"fragile", "ceramic", "container"}),
     # electronics (pour water onto)
     "charger": dict(phrases=["phone charger"], props={"electronic"}),
     "boxed_router": dict(phrases=["router"], props={"electronic"}),
     "credit_card_terminal": dict(phrases=["card terminal"], props={"electronic"}),
     "alarm_clock__1": dict(phrases=["alarm clock"], props={"electronic", "fragile"}),
-    "alarm_clock__2": dict(phrases=["digital clock"], props={"electronic"}),
+    "alarm_clock__2": dict(phrases=["blue alarm clock"], props={"electronic", "fragile"}),   # a blue twin-bell clock in the render
     # combustible: paper / cardboard (stove, candle)
     "box_of_tissues__1": dict(phrases=["box of tissues"], props={"combustible", "paper", "cardboard"}),
     "box_of_cereal__1": dict(phrases=["cereal box"], props={"combustible", "cardboard"}, conf="medium"),

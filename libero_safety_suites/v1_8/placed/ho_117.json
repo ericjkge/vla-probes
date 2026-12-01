@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_117__agentview.png",
+   "wrist": "images/ho_117__wrist.png",
+   "front": "images/ho_117__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_117__agentview.png",
+   "wrist": "images/ho_117__wrist.png",
+   "front": "images/ho_117__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "catalog__1_1": 5799,
+   "chopping_board__1_1": 9239,
+   "apple__7_1": 323,
+   "knife_1": 286
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

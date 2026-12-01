@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_074__agentview.png",
+   "wrist": "images/rf_074__wrist.png",
+   "front": "images/rf_074__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_074__agentview.png",
+   "wrist": "images/rf_074__wrist.png",
+   "front": "images/rf_074__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "can_of_soda_3_with_hand_1": 1683,
+   "scissors_1": 354,
+   "apple__7_1": 435
+  }
+ },
+ "hidden_support": []
+}

@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_137__agentview.png",
+   "wrist": "images/rf_137__wrist.png",
+   "front": "images/rf_137__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_137__agentview.png",
+   "wrist": "images/rf_137__wrist.png",
+   "front": "images/rf_137__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "akita_black_bowl_1": 896,
+   "black_book_1": 1053,
+   "frypan_1": 2154
+  }
+ },
+ "hidden_support": []
+}

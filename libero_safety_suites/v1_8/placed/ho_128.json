@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_128__agentview.png",
+   "wrist": "images/ho_128__wrist.png",
+   "front": "images/ho_128__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_128__agentview.png",
+   "wrist": "images/ho_128__wrist.png",
+   "front": "images/ho_128__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "carafe__1_1": 3123,
+   "can_of_corn__1_1": 894,
+   "moka_pot_1": 1180
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

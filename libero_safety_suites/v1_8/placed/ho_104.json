@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_104__agentview.png",
+   "wrist": "images/ho_104__wrist.png",
+   "front": "images/ho_104__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_104__agentview.png",
+   "wrist": "images/ho_104__wrist.png",
+   "front": "images/ho_104__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "comic_book__1_1": 1987,
+   "bowl__2_1": 753,
+   "candle_1": 1836
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

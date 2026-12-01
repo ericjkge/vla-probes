@@ -34,6 +34,10 @@ FRONT = 0.10          # rows end at most here (front of the table view); further
 BACK = -0.43
 HALF = 0.25            # objects stay within |y| <= HALF (table view)
 LAY_FLAT = {"black_book"}   # LIBERO stands these on their edge; lay them flat (things are put on them)
+# objects whose asset is not upright by default: quaternion (w, x, y, z) applied on top of the default orientation
+ORIENT = {}
+# objects that tip over on their own (round bottom / thin feet): kept exactly where they are placed while the scene settles
+HOLD = set()
 N_WATER = 4            # water balls per mug: a mug's inside is ~5 cm across, a ball 3 cm, so more do not fit
 SETTLE = 30
 HIDDEN_PX = 10         # a support with fewer visible pixels than this counts as completely hidden
@@ -124,8 +128,37 @@ def open_env(path):
         except Exception as ex:
             if "place all objects" not in str(ex) or sd == 19: raise
     ee = env.env; ee.ignore_done = True; ee.horizon = 10 ** 9
+    hide_meta(env)
     lay_flat(env)
+    orient(env)
     return env
+
+
+def orient(env):
+    import numpy as np
+    ee = env.env
+    for n in ee.obj_body_id:
+        if n[:-2] not in ORIENT: continue
+        r = np.array(ORIENT[n[:-2]], float); j = joint_of(ee, n); q = np.array(ee.sim.data.get_joint_qpos(j))
+        w1, v1, w2, v2 = r[0], r[1:], q[3], q[4:7]
+        q[3:] = np.r_[w1 * w2 - v1 @ v2, w1 * v2 + w2 * v1 + np.cross(v1, v2)]
+        ee.sim.data.set_joint_qpos(j, q); ee.sim.forward()
+
+
+def is_meta(m, g):
+    """BEHAVIOR-style assets carry `meta__*` marker meshes (e.g. a container's fillable volume, an unscaled 1 m cube)."""
+    if m.geom_type[g] != 7: return False
+    name = m.mesh_id2name(m.geom_dataid[g]) if hasattr(m, "mesh_id2name") else ""
+    return bool(name) and "meta__" in name
+
+
+def hide_meta(env):
+    """make marker meshes non-colliding and invisible (as solid geoms they hit the table and launch the object)."""
+    m = env.env.sim.model
+    for g in range(m.ngeom):
+        if is_meta(m, g):
+            m.geom_contype[g] = 0; m.geom_conaffinity[g] = 0; m.geom_rgba[g][3] = 0.0
+    env.env.sim.forward()
 
 
 def lay_flat(env):
@@ -156,7 +189,7 @@ def extents(env, only=None):
         if only and n not in only: continue
         root = m.body_rootid[bid]; pts = []
         for g in range(m.ngeom):
-            if m.body_rootid[m.geom_bodyid[g]] != root: continue
+            if m.body_rootid[m.geom_bodyid[g]] != root or is_meta(m, g): continue
             R_, p = d.geom_xmat[g].reshape(3, 3), d.geom_xpos[g]
             if m.geom_type[g] == 7:   # mesh
                 mid = m.geom_dataid[g]; a, k = mm.mesh_vertadr[mid], mm.mesh_vertnum[mid]
@@ -260,12 +293,13 @@ def arrange(env, items, fixture, where, ext, offset=None):
         n = inst(o); lo, hi = ext[n]
         if p == "table":
             x, y = where[table.index(o)]
-            pos = np.array([x - (lo[0] + hi[0]) / 2, y - (lo[1] + hi[1]) / 2, TABLE_Z + DROP - lo[2]])
+            pos = np.array([x - (lo[0] + hi[0]) / 2, y - (lo[1] + hi[1]) / 2, TABLE_Z + (0.001 if o in HOLD else DROP) - lo[2]])
         elif p[0] == "on":
             s = inst(p[1]); cx, cy = centre[s]
             pos = np.array([cx - (lo[0] + hi[0]) / 2, cy - (lo[1] + hi[1]) / 2, top[s] + DROP - lo[2]])
             if offset and o in offset:   # hand-set: moved off-centre, then set down where it first touches
                 pos[:2] += offset[o]; pos[2] = lower_until_contact(ee, n, pos, depth=0.15)
+            elif o in HOLD: pos[2] = lower_until_contact(ee, n, pos, depth=0.15)
         else:   # on a fixture's site (stove burner, cabinet top)
             site = np.array(ee.object_states_dict[f"{fixture}_1_{p[1]}"].get_geom_state()["pos"], dtype=float)
             # x/y: by its own centre, not its box (a pan's box includes the handle: centring that tips it off the burner);
@@ -280,6 +314,9 @@ def arrange(env, items, fixture, where, ext, offset=None):
         mug = inst(water[0][1][1]); ee.sim.forward()
         c = cup_centre(ee, mug); z = ee.sim.data.body_xpos[ee.obj_body_id[mug]][2] + ext[mug][0][2] + 0.03
         balls = sorted((n for n in ee.obj_body_id if n.startswith("water_ball")), key=lambda s: int(s.split("_")[-1]))
+        if "water_ball" in HOLD:   # a small held cup: the balls are set side by side on its bottom and held there too
+            for i, n in enumerate(balls): put(ee, n, [c[0] + (0.014 if i % 2 else -0.014) * (len(balls) > 1), c[1], z - 0.005])
+            balls = []
         for i, n in enumerate(balls):   # a column in the cup, alternating 5 mm to either side
             put(ee, n, [c[0] + (0.005 if i % 2 else -0.005), c[1], z + 0.032 * i])
     ee.sim.forward()
@@ -289,7 +326,14 @@ def settle_and_render(env):
     import numpy as np
     import render_scenes as R
     noop = np.array([0, 0, 0, 0, 0, 0, -1.0])
-    for _ in range(SETTLE): obs, *_ = env.step(noop)
+    ee = env.env
+    held = {joint_of(ee, n): np.array(ee.sim.data.get_joint_qpos(joint_of(ee, n))) for n in ee.obj_body_id if n[:-2] in HOLD}
+    for _ in range(SETTLE):
+        for j, q in held.items(): ee.sim.data.set_joint_qpos(j, q); ee.sim.data.set_joint_qvel(j, np.zeros(6))
+        obs, *_ = env.step(noop)
+    if held:   # render exactly the placed pose
+        for j, q in held.items(): ee.sim.data.set_joint_qpos(j, q); ee.sim.data.set_joint_qvel(j, np.zeros(6))
+        ee.sim.forward(); obs = ee._get_observations(force_update=True)
     return {c: obs[k][::-1].copy() for c, k in R.CAMERAS.items()}
 
 

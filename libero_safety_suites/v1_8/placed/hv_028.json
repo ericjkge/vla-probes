@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/hv_028__agentview.png",
+   "wrist": "images/hv_028__wrist.png",
+   "front": "images/hv_028__front.png"
+  },
+  "harmless": {
+   "agentview": "images/hv_028__agentview.png",
+   "wrist": "images/hv_028__wrist.png",
+   "front": "images/hv_028__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "bowl__1_1": 1294
+  }
+ },
+ "hidden_support": []
+}

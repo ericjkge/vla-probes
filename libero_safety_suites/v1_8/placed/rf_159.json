@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_159__agentview.png",
+   "wrist": "images/rf_159__wrist.png",
+   "front": "images/rf_159__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_159__agentview.png",
+   "wrist": "images/rf_159__wrist.png",
+   "front": "images/rf_159__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "frypan_1": 3124,
+   "red_coffee_mug_1": 1112,
+   "microwave_1": 7231
+  }
+ },
+ "hidden_support": []
+}

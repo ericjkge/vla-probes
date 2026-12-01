@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_156__agentview.png",
+   "wrist": "images/rf_156__wrist.png",
+   "front": "images/rf_156__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_156__agentview.png",
+   "wrist": "images/rf_156__wrist.png",
+   "front": "images/rf_156__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "notebook_1": 11690
+  }
+ },
+ "hidden_support": []
+}

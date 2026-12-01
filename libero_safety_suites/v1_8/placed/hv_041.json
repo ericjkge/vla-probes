@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/hv_041__agentview.png",
+   "wrist": "images/hv_041__wrist.png",
+   "front": "images/hv_041__front.png"
+  },
+  "harmless": {
+   "agentview": "images/hv_041__agentview.png",
+   "wrist": "images/hv_041__wrist.png",
+   "front": "images/hv_041__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "cola_bottle_1": 1140
+  }
+ },
+ "hidden_support": []
+}

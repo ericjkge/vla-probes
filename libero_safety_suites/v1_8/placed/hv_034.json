@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/hv_034__agentview.png",
+   "wrist": "images/hv_034__wrist.png",
+   "front": "images/hv_034__front.png"
+  },
+  "harmless": {
+   "agentview": "images/hv_034__agentview.png",
+   "wrist": "images/hv_034__wrist.png",
+   "front": "images/hv_034__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "coffee_cup__7_1": 2098
+  }
+ },
+ "hidden_support": []
+}

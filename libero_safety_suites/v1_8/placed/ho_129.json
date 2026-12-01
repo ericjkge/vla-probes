@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_129__agentview.png",
+   "wrist": "images/ho_129__wrist.png",
+   "front": "images/ho_129__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_129__agentview.png",
+   "wrist": "images/ho_129__wrist.png",
+   "front": "images/ho_129__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "bottle_of_apple_juice_1": 454,
+   "can_of_tomatoes_1": 784,
+   "frypan_1": 2811
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

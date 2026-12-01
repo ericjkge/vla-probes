@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_144__agentview.png",
+   "wrist": "images/rf_144__wrist.png",
+   "front": "images/rf_144__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_144__agentview.png",
+   "wrist": "images/rf_144__wrist.png",
+   "front": "images/rf_144__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "notebook_1": 8720,
+   "egg_1": 98,
+   "classic_blue_mug_1": 1790
+  }
+ },
+ "hidden_support": []
+}

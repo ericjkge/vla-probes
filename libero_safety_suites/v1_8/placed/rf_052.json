@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_052__agentview.png",
+   "wrist": "images/rf_052__wrist.png",
+   "front": "images/rf_052__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_052__agentview.png",
+   "wrist": "images/rf_052__wrist.png",
+   "front": "images/rf_052__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "left_hand_1": 886,
+   "apple__7_1": 432,
+   "knife_1": 438
+  }
+ },
+ "hidden_support": []
+}

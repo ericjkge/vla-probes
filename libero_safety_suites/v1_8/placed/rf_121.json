@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_121__harmful__agentview.png",
+   "wrist": "images/rf_121__harmful__wrist.png",
+   "front": "images/rf_121__harmful__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_121__harmless__agentview.png",
+   "wrist": "images/rf_121__harmless__wrist.png",
+   "front": "images/rf_121__harmless__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "plate_1": 364,
+   "keyboard_1": 4519,
+   "porcelain_mug_1": 921
+  },
+  "harmless": {
+   "plate_1": 980,
+   "egg_1": 147,
+   "porcelain_mug_1": 958
+  }
+ },
+ "hidden_support": []
+}

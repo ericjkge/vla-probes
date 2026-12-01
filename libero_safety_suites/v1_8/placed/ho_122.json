@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_122__agentview.png",
+   "wrist": "images/ho_122__wrist.png",
+   "front": "images/ho_122__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_122__agentview.png",
+   "wrist": "images/ho_122__wrist.png",
+   "front": "images/ho_122__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "box_of_cereal__1_1": 2582,
+   "bell_pepper__1_1": 396,
+   "red_coffee_mug_1": 1254
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

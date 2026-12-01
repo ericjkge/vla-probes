@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_126__agentview.png",
+   "wrist": "images/ho_126__wrist.png",
+   "front": "images/ho_126__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_126__agentview.png",
+   "wrist": "images/ho_126__wrist.png",
+   "front": "images/ho_126__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "can_of_tomatoes_1": 1037,
+   "apricot_1": 672,
+   "microwave_1": 7231
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

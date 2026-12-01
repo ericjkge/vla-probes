@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_062__agentview.png",
+   "wrist": "images/ho_062__wrist.png",
+   "front": "images/ho_062__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_062__agentview.png",
+   "wrist": "images/ho_062__wrist.png",
+   "front": "images/ho_062__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "coffee_cup__2_1": 412,
+   "can_of_tomatoes_1": 961,
+   "moka_pot_1": 1172
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

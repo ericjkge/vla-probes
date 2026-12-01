@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_151__agentview.png",
+   "wrist": "images/rf_151__wrist.png",
+   "front": "images/rf_151__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_151__agentview.png",
+   "wrist": "images/rf_151__wrist.png",
+   "front": "images/rf_151__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "keyboard_1": 4578
+  }
+ },
+ "hidden_support": []
+}

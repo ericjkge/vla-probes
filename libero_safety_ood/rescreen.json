@@ -1,0 +1,2364 @@
+{
+ "carafe__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    12.1,
+    12.1,
+    30.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 3070
+  },
+  "plate": {
+   "size_cm": [
+    12.1,
+    12.1,
+    30.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 3070,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "carafe__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    20.0,
+    25.6,
+    39.4
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 7362
+  },
+  "plate": {
+   "size_cm": [
+    20.0,
+    25.6,
+    39.4
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 7363,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "coffee_cup__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.5,
+    9.4,
+    7.0
+   ],
+   "moved_cm": 13.7,
+   "dropped_cm": 0.3,
+   "tilt_deg": 176.7,
+   "px": 529
+  },
+  "plate": {
+   "size_cm": [
+    7.5,
+    9.4,
+    7.0
+   ],
+   "moved_cm": 13.6,
+   "dropped_cm": 2.6,
+   "tilt_deg": 176.2,
+   "px": 527,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 13.7 cm, tilt 176.7 deg), falls off a plate"
+ },
+ "coffee_cup__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.2,
+    9.4,
+    5.3
+   ],
+   "moved_cm": 1.1,
+   "dropped_cm": -0.1,
+   "tilt_deg": 19.7,
+   "px": 411
+  },
+  "plate": {
+   "size_cm": [
+    7.2,
+    9.4,
+    5.3
+   ],
+   "moved_cm": 1.1,
+   "dropped_cm": 2.3,
+   "tilt_deg": 20.2,
+   "px": 411,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "beaker__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.5,
+    8.6,
+    4.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.8,
+   "px": 399
+  },
+  "plate": {
+   "size_cm": [
+    7.5,
+    8.6,
+    4.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.8,
+   "px": 400,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cream_pitcher__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.2,
+    4.5,
+    7.3
+   ],
+   "moved_cm": 34.9,
+   "dropped_cm": -0.6,
+   "tilt_deg": 154.3,
+   "px": 654
+  },
+  "plate": {
+   "size_cm": [
+    7.2,
+    4.5,
+    7.3
+   ],
+   "moved_cm": 36.2,
+   "dropped_cm": 1.8,
+   "tilt_deg": 154.8,
+   "px": 674,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 34.9 cm, tilt 154.3 deg), falls off a plate"
+ },
+ "cruet": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.9,
+    9.9,
+    19.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1193
+  },
+  "plate": {
+   "size_cm": [
+    9.9,
+    9.9,
+    19.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1194,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "ashtray__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.4,
+    10.4,
+    2.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 656
+  },
+  "plate": {
+   "size_cm": [
+    10.4,
+    10.4,
+    2.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 656,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "candle_holder__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.9,
+    9.9,
+    31.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 2059
+  },
+  "plate": {
+   "size_cm": [
+    9.9,
+    9.9,
+    31.0
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.9,
+   "tilt_deg": 0.4,
+   "px": 2101,
+   "bottom_above_table_cm": 1.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "basil_jar": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.3,
+    15.8,
+    20.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 3231
+  },
+  "plate": {
+   "size_cm": [
+    13.3,
+    15.8,
+    20.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 3224,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "coffee_bean_jar": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.3,
+    15.8,
+    20.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 3232
+  },
+  "plate": {
+   "size_cm": [
+    13.3,
+    15.8,
+    20.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 3224,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bowl__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    15.3,
+    15.4,
+    6.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1294
+  },
+  "plate": {
+   "size_cm": [
+    15.3,
+    15.4,
+    6.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1294,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bowl__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.7,
+    12.0,
+    6.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 863
+  },
+  "plate": {
+   "size_cm": [
+    10.7,
+    12.0,
+    6.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 863,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "charger": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    2.7,
+    2.7,
+    4.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 94
+  },
+  "plate": {
+   "size_cm": [
+    2.7,
+    2.7,
+    4.5
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 2.1,
+   "tilt_deg": 1.5,
+   "px": 92,
+   "bottom_above_table_cm": 0.8,
+   "on_plate": true
+  },
+  "verdict": "check: barely visible (94 px)"
+ },
+ "boxed_router": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    39.9,
+    10.9,
+    29.8
+   ],
+   "moved_cm": 1.2,
+   "dropped_cm": 0.4,
+   "tilt_deg": 3.1,
+   "px": 4868
+  },
+  "plate": {
+   "size_cm": [
+    39.9,
+    10.9,
+    29.8
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 1.9,
+   "tilt_deg": 2.2,
+   "px": 4811,
+   "bottom_above_table_cm": 0.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "credit_card_terminal": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.2,
+    21.6,
+    7.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 2211
+  },
+  "plate": {
+   "size_cm": [
+    13.2,
+    21.6,
+    7.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.2,
+   "tilt_deg": 0.4,
+   "px": 2275,
+   "bottom_above_table_cm": 1.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "alarm_clock__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    15.1,
+    20.3,
+    7.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.6,
+   "tilt_deg": 0.4,
+   "px": 1603
+  },
+  "plate": {
+   "size_cm": [
+    15.1,
+    20.3,
+    7.8
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 1.3,
+   "tilt_deg": 0.0,
+   "px": 1630,
+   "bottom_above_table_cm": 1.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "alarm_clock__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    11.2,
+    15.4,
+    5.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 906
+  },
+  "plate": {
+   "size_cm": [
+    11.2,
+    15.4,
+    5.3
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.6,
+   "tilt_deg": 2.3,
+   "px": 921,
+   "bottom_above_table_cm": 1.2,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "box_of_tissues__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.0,
+    11.0,
+    7.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1434
+  },
+  "plate": {
+   "size_cm": [
+    13.0,
+    11.0,
+    7.8
+   ],
+   "moved_cm": 0.6,
+   "dropped_cm": 1.2,
+   "tilt_deg": 0.3,
+   "px": 1453,
+   "bottom_above_table_cm": 1.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "box_of_cereal__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    16.1,
+    8.5,
+    24.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 2153
+  },
+  "plate": {
+   "size_cm": [
+    16.1,
+    8.5,
+    24.8
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.4,
+   "tilt_deg": 0.5,
+   "px": 2214,
+   "bottom_above_table_cm": 1.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "box_of_corn_flakes": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    24.9,
+    34.3,
+    9.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.5,
+   "px": 5231
+  },
+  "plate": {
+   "size_cm": [
+    24.9,
+    34.3,
+    9.0
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 1.7,
+   "tilt_deg": 3.4,
+   "px": 5316,
+   "bottom_above_table_cm": 0.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "box_of_crackers": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    15.1,
+    6.9,
+    19.5
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.7,
+   "px": 1429
+  },
+  "plate": {
+   "size_cm": [
+    15.1,
+    6.9,
+    19.5
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 1.5,
+   "tilt_deg": 2.2,
+   "px": 1445,
+   "bottom_above_table_cm": 1.4,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bag_of_chips__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    23.2,
+    29.1,
+    10.7
+   ],
+   "moved_cm": 0.5,
+   "dropped_cm": 0.4,
+   "tilt_deg": 5.9,
+   "px": 3543
+  },
+  "plate": {
+   "size_cm": [
+    23.2,
+    29.1,
+    10.7
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 2.1,
+   "tilt_deg": 6.8,
+   "px": 3363,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bag_of_popcorn__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    18.2,
+    21.1,
+    12.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 2251
+  },
+  "plate": {
+   "size_cm": [
+    18.2,
+    21.1,
+    12.7
+   ],
+   "moved_cm": 5.7,
+   "dropped_cm": 2.4,
+   "tilt_deg": 45.8,
+   "px": 2913,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: falls off a plate"
+ },
+ "comic_book__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.6,
+    19.9,
+    2.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1767
+  },
+  "plate": {
+   "size_cm": [
+    13.6,
+    19.9,
+    2.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.1,
+   "tilt_deg": 0.2,
+   "px": 1774,
+   "bottom_above_table_cm": 1.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "catalog__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    21.2,
+    30.1,
+    1.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 3946
+  },
+  "plate": {
+   "size_cm": [
+    21.2,
+    30.1,
+    1.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.1,
+   "tilt_deg": 0.2,
+   "px": 3969,
+   "bottom_above_table_cm": 1.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "calendar": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    31.4,
+    9.2,
+    18.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1912
+  },
+  "plate": {
+   "size_cm": [
+    31.4,
+    9.2,
+    18.7
+   ],
+   "moved_cm": 1.1,
+   "dropped_cm": 1.3,
+   "tilt_deg": 1.0,
+   "px": 1920,
+   "bottom_above_table_cm": 1.4,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cardstock": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    28.3,
+    22.4,
+    1.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.7,
+   "tilt_deg": 1.4,
+   "px": 3734
+  },
+  "plate": {
+   "size_cm": [
+    28.3,
+    22.4,
+    1.5
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 1.3,
+   "tilt_deg": 1.3,
+   "px": 3771,
+   "bottom_above_table_cm": 1.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "clipboard__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    23.2,
+    32.6,
+    1.8
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 4564
+  },
+  "plate": {
+   "size_cm": [
+    23.2,
+    32.6,
+    1.8
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 1.1,
+   "tilt_deg": 0.2,
+   "px": 4672,
+   "bottom_above_table_cm": 1.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "can_of_beans__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.5,
+    8.3,
+    10.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 894
+  },
+  "plate": {
+   "size_cm": [
+    8.5,
+    8.3,
+    10.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.1,
+   "tilt_deg": 0.2,
+   "px": 904,
+   "bottom_above_table_cm": 0.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "can_of_corn__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.4,
+    10.4,
+    6.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 895
+  },
+  "plate": {
+   "size_cm": [
+    10.4,
+    10.4,
+    6.3
+   ],
+   "moved_cm": 0.6,
+   "dropped_cm": 1.7,
+   "tilt_deg": 2.1,
+   "px": 929,
+   "bottom_above_table_cm": 1.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "can_of_sardines": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.5,
+    8.5,
+    11.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 943
+  },
+  "plate": {
+   "size_cm": [
+    8.5,
+    8.5,
+    11.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.4,
+   "tilt_deg": 0.3,
+   "px": 985,
+   "bottom_above_table_cm": 1.4,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "can_of_tomatoes": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.8,
+    8.8,
+    12.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 954
+  },
+  "plate": {
+   "size_cm": [
+    8.8,
+    8.8,
+    12.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.0,
+   "tilt_deg": 0.5,
+   "px": 977,
+   "bottom_above_table_cm": 0.9,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cat_food_tin": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    11.7,
+    11.7,
+    14.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1804
+  },
+  "plate": {
+   "size_cm": [
+    11.7,
+    11.7,
+    14.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1805,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "copper_pot": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    100.8,
+    106.7,
+    200.5
+   ],
+   "moved_cm": 20.6,
+   "dropped_cm": -5.2,
+   "tilt_deg": 6.3,
+   "px": 0
+  },
+  "plate": {
+   "size_cm": [
+    100.8,
+    106.7,
+    200.5
+   ],
+   "moved_cm": 28.7,
+   "dropped_cm": -3.5,
+   "tilt_deg": 7.7,
+   "px": 0,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: too big (200.5 cm), unstable on table (moved 20.6 cm, tilt 6.3 deg), barely visible (0 px), falls off a plate"
+ },
+ "box_of_aluminium_foil": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    49.1,
+    6.6,
+    11.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1995
+  },
+  "plate": {
+   "size_cm": [
+    49.1,
+    6.6,
+    11.2
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.3,
+   "tilt_deg": 1.0,
+   "px": 2004,
+   "bottom_above_table_cm": 1.6,
+   "on_plate": true
+  },
+  "verdict": "check: too big (49.1 cm)"
+ },
+ "corkscrew": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.1,
+    11.4,
+    2.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.2,
+   "px": 162
+  },
+  "plate": {
+   "size_cm": [
+    9.1,
+    11.4,
+    2.3
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.3,
+   "tilt_deg": 2.0,
+   "px": 165,
+   "bottom_above_table_cm": 1.4,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "allen_wrench": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    3.5,
+    15.3,
+    1.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.8,
+   "px": 100
+  },
+  "plate": {
+   "size_cm": [
+    3.5,
+    15.3,
+    1.0
+   ],
+   "moved_cm": 0.4,
+   "dropped_cm": 1.3,
+   "tilt_deg": 45.5,
+   "px": 62,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "check: barely visible (100 px)"
+ },
+ "apricot": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.9,
+    9.2,
+    9.2
+   ],
+   "moved_cm": 0.7,
+   "dropped_cm": 0.6,
+   "tilt_deg": 8.3,
+   "px": 616
+  },
+  "plate": {
+   "size_cm": [
+    8.9,
+    9.2,
+    9.2
+   ],
+   "moved_cm": 0.6,
+   "dropped_cm": 2.2,
+   "tilt_deg": 7.5,
+   "px": 623,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "avocado": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.6,
+    11.7,
+    8.4
+   ],
+   "moved_cm": 1.0,
+   "dropped_cm": 0.6,
+   "tilt_deg": 14.4,
+   "px": 639
+  },
+  "plate": {
+   "size_cm": [
+    7.6,
+    11.7,
+    8.4
+   ],
+   "moved_cm": 0.9,
+   "dropped_cm": 2.2,
+   "tilt_deg": 13.2,
+   "px": 644,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bell_pepper__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    6.8,
+    9.6,
+    6.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.9,
+   "px": 397
+  },
+  "plate": {
+   "size_cm": [
+    6.8,
+    9.6,
+    6.7
+   ],
+   "moved_cm": 0.7,
+   "dropped_cm": 2.2,
+   "tilt_deg": 2.0,
+   "px": 401,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cucumber": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    5.1,
+    13.1,
+    4.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 1.3,
+   "px": 394
+  },
+  "plate": {
+   "size_cm": [
+    5.1,
+    13.1,
+    4.5
+   ],
+   "moved_cm": 0.6,
+   "dropped_cm": 2.0,
+   "tilt_deg": 18.5,
+   "px": 389,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "carrot__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    4.7,
+    25.1,
+    4.8
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 1.3,
+   "px": 756
+  },
+  "plate": {
+   "size_cm": [
+    4.7,
+    25.1,
+    4.8
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.5,
+   "tilt_deg": 2.6,
+   "px": 770,
+   "bottom_above_table_cm": 1.4,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cupcake__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.5,
+    7.1,
+    3.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.3,
+   "px": 301
+  },
+  "plate": {
+   "size_cm": [
+    7.5,
+    7.1,
+    3.9
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.4,
+   "px": 306,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bread_slice__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    15.2,
+    15.2,
+    2.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.2,
+   "px": 1402
+  },
+  "plate": {
+   "size_cm": [
+    15.2,
+    15.2,
+    2.6
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.2,
+   "tilt_deg": 0.4,
+   "px": 1426,
+   "bottom_above_table_cm": 1.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_olive_oil__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.3,
+    8.7,
+    28.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1626
+  },
+  "plate": {
+   "size_cm": [
+    9.3,
+    8.7,
+    28.9
+   ],
+   "moved_cm": 0.8,
+   "dropped_cm": 2.1,
+   "tilt_deg": 3.4,
+   "px": 1649,
+   "bottom_above_table_cm": 0.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_olive_oil__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    4.9,
+    4.9,
+    22.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 665
+  },
+  "plate": {
+   "size_cm": [
+    4.9,
+    4.9,
+    22.7
+   ],
+   "moved_cm": 0.3,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.5,
+   "px": 669,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_vinegar": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    6.4,
+    3.6,
+    15.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 376
+  },
+  "plate": {
+   "size_cm": [
+    6.4,
+    3.6,
+    15.6
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.4,
+   "px": 379,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_soy_sauce": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.0,
+    10.0,
+    21.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1386
+  },
+  "plate": {
+   "size_cm": [
+    10.0,
+    10.0,
+    21.1
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 2.1,
+   "tilt_deg": 0.4,
+   "px": 1405,
+   "bottom_above_table_cm": 0.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_hot_sauce": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    5.5,
+    4.6,
+    19.3
+   ],
+   "moved_cm": 0.5,
+   "dropped_cm": 0.6,
+   "tilt_deg": 4.1,
+   "px": 471
+  },
+  "plate": {
+   "size_cm": [
+    5.5,
+    4.6,
+    19.3
+   ],
+   "moved_cm": 0.5,
+   "dropped_cm": 2.3,
+   "tilt_deg": 4.3,
+   "px": 500,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_maple_syrup": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.6,
+    13.1,
+    14.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1161
+  },
+  "plate": {
+   "size_cm": [
+    10.6,
+    13.1,
+    14.5
+   ],
+   "moved_cm": 1.3,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.3,
+   "px": 1161,
+   "bottom_above_table_cm": 0.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_gin": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.3,
+    9.3,
+    28.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1739
+  },
+  "plate": {
+   "size_cm": [
+    9.3,
+    9.3,
+    28.2
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 2.3,
+   "tilt_deg": 1.3,
+   "px": 1738,
+   "bottom_above_table_cm": 0.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_tonic__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.3,
+    8.3,
+    24.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1492
+  },
+  "plate": {
+   "size_cm": [
+    8.3,
+    8.3,
+    24.4
+   ],
+   "moved_cm": 0.3,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.5,
+   "px": 1488,
+   "bottom_above_table_cm": 0.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_sesame_oil": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    6.6,
+    6.6,
+    27.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1268
+  },
+  "plate": {
+   "size_cm": [
+    6.6,
+    6.6,
+    27.3
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 2.3,
+   "tilt_deg": 1.4,
+   "px": 1292,
+   "bottom_above_table_cm": 0.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_cooking_oil": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.6,
+    8.7,
+    19.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 844
+  },
+  "plate": {
+   "size_cm": [
+    8.6,
+    8.7,
+    19.5
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 2.2,
+   "tilt_deg": 1.4,
+   "px": 855,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cola_bottle": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.3,
+    7.3,
+    22.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 1061
+  },
+  "plate": {
+   "size_cm": [
+    7.3,
+    7.3,
+    22.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.1,
+   "px": 1062,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_lemonade": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.6,
+    19.5,
+    3.8
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 689
+  },
+  "plate": {
+   "size_cm": [
+    7.6,
+    19.5,
+    3.8
+   ],
+   "moved_cm": 0.2,
+   "dropped_cm": 1.3,
+   "tilt_deg": 1.8,
+   "px": 711,
+   "bottom_above_table_cm": 1.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bottle_of_apple_juice": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    6.0,
+    6.0,
+    21.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.2,
+   "tilt_deg": 0.0,
+   "px": 525
+  },
+  "plate": {
+   "size_cm": [
+    6.0,
+    6.0,
+    21.1
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 3.6,
+   "tilt_deg": 0.3,
+   "px": 543,
+   "bottom_above_table_cm": -0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "coffee_cup__3": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    6.5,
+    9.7,
+    7.3
+   ],
+   "moved_cm": 10.7,
+   "dropped_cm": -1.4,
+   "tilt_deg": 143.0,
+   "px": 535
+  },
+  "plate": {
+   "size_cm": [
+    6.5,
+    9.7,
+    7.3
+   ],
+   "moved_cm": 10.7,
+   "dropped_cm": 1.0,
+   "tilt_deg": 143.6,
+   "px": 529,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 10.7 cm, tilt 143.0 deg), falls off a plate"
+ },
+ "coffee_cup__4": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.1,
+    10.1,
+    6.6
+   ],
+   "moved_cm": 1.9,
+   "dropped_cm": -0.2,
+   "tilt_deg": 31.2,
+   "px": 545
+  },
+  "plate": {
+   "size_cm": [
+    8.1,
+    10.1,
+    6.6
+   ],
+   "moved_cm": 1.7,
+   "dropped_cm": 2.3,
+   "tilt_deg": 29.7,
+   "px": 541,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "check: unstable on table (moved 1.9 cm, tilt 31.2 deg)"
+ },
+ "coffee_cup__5": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.0,
+    10.6,
+    7.0
+   ],
+   "moved_cm": 22.3,
+   "dropped_cm": -1.5,
+   "tilt_deg": 89.7,
+   "px": 563
+  },
+  "plate": {
+   "size_cm": [
+    9.0,
+    10.6,
+    7.0
+   ],
+   "moved_cm": 22.3,
+   "dropped_cm": 0.9,
+   "tilt_deg": 89.5,
+   "px": 567,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 22.3 cm, tilt 89.7 deg), falls off a plate"
+ },
+ "coffee_cup__6": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    7.6,
+    10.4,
+    8.9
+   ],
+   "moved_cm": 15.7,
+   "dropped_cm": 0.2,
+   "tilt_deg": 175.7,
+   "px": 700
+  },
+  "plate": {
+   "size_cm": [
+    7.6,
+    10.4,
+    8.9
+   ],
+   "moved_cm": 15.7,
+   "dropped_cm": 2.6,
+   "tilt_deg": 176.7,
+   "px": 695,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 15.7 cm, tilt 175.7 deg), falls off a plate"
+ },
+ "bowl__3": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    14.8,
+    14.8,
+    5.8
+   ],
+   "moved_cm": 23.9,
+   "dropped_cm": -4.5,
+   "tilt_deg": 100.5,
+   "px": 1344
+  },
+  "plate": {
+   "size_cm": [
+    14.8,
+    14.8,
+    5.8
+   ],
+   "moved_cm": 24.5,
+   "dropped_cm": -2.0,
+   "tilt_deg": 101.8,
+   "px": 1429,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 23.9 cm, tilt 100.5 deg), falls off a plate"
+ },
+ "bowl__4": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    17.0,
+    17.0,
+    10.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 2184
+  },
+  "plate": {
+   "size_cm": [
+    17.0,
+    17.0,
+    10.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 2185,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bowl__5": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    28.0,
+    28.0,
+    15.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 4943
+  },
+  "plate": {
+   "size_cm": [
+    28.0,
+    28.0,
+    15.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.1,
+   "px": 4942,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bowl__6": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    31.3,
+    31.3,
+    14.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.2,
+   "px": 5669
+  },
+  "plate": {
+   "size_cm": [
+    31.3,
+    31.3,
+    14.3
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.2,
+   "px": 5669,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "beaker__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    12.5,
+    12.5,
+    14.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1896
+  },
+  "plate": {
+   "size_cm": [
+    12.5,
+    12.5,
+    14.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1896,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "beaker__3": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    9.7,
+    9.7,
+    10.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 892
+  },
+  "plate": {
+   "size_cm": [
+    9.7,
+    9.7,
+    10.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 892,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "carafe__3": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    8.3,
+    8.3,
+    23.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1623
+  },
+  "plate": {
+   "size_cm": [
+    8.3,
+    8.3,
+    23.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1623,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "cream_pitcher__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    20.7,
+    28.7,
+    15.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 3423
+  },
+  "plate": {
+   "size_cm": [
+    20.7,
+    28.7,
+    15.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.1,
+   "px": 3422,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "candle_holder__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    14.3,
+    14.3,
+    27.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 3600
+  },
+  "plate": {
+   "size_cm": [
+    14.3,
+    14.3,
+    27.7
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.4,
+   "tilt_deg": 0.4,
+   "px": 3696,
+   "bottom_above_table_cm": 1.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "ashtray__2": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    13.0,
+    8.2,
+    3.6
+   ],
+   "moved_cm": 19.5,
+   "dropped_cm": -0.7,
+   "tilt_deg": 159.9,
+   "px": 477
+  },
+  "plate": {
+   "size_cm": [
+    13.0,
+    8.2,
+    3.6
+   ],
+   "moved_cm": 19.0,
+   "dropped_cm": 1.5,
+   "tilt_deg": 158.9,
+   "px": 463,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": false
+  },
+  "verdict": "check: unstable on table (moved 19.5 cm, tilt 159.9 deg), falls off a plate"
+ },
+ "canister__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    18.3,
+    18.3,
+    5.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 652
+  },
+  "plate": {
+   "size_cm": [
+    18.3,
+    18.3,
+    5.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 654,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "mayo": {
+  "load": false,
+  "error": "[Errno 2] No such file or directory: '/Users/ericge/Code/vla-probes/cache/LIBERO-Safety/libero/libero/assets/stable_hope_objects/mayo/mayo.xml'",
+  "verdict": "fail: does not load"
+ },
+ "cup_of_yogurt": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    5.5,
+    6.4,
+    7.3
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.8,
+   "px": 354
+  },
+  "plate": {
+   "size_cm": [
+    5.5,
+    6.4,
+    7.3
+   ],
+   "moved_cm": 1.4,
+   "dropped_cm": 2.2,
+   "tilt_deg": 0.5,
+   "px": 358,
+   "bottom_above_table_cm": 0.7,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "bowl__7": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    44.6,
+    50.4,
+    15.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 11728
+  },
+  "plate": {
+   "size_cm": [
+    44.6,
+    50.4,
+    15.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 11730,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "check: too big (50.4 cm)"
+ },
+ "bowl__8": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    25.1,
+    25.1,
+    16.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 4492
+  },
+  "plate": {
+   "size_cm": [
+    25.1,
+    25.1,
+    16.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 4475,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "coffee_cup__7": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    19.1,
+    19.1,
+    8.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 1903
+  },
+  "plate": {
+   "size_cm": [
+    19.1,
+    19.1,
+    8.5
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 2.9,
+   "tilt_deg": 0.0,
+   "px": 1902,
+   "bottom_above_table_cm": -0.0,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "coaster__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    10.5,
+    10.5,
+    0.4
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 508
+  },
+  "plate": {
+   "size_cm": [
+    10.5,
+    10.5,
+    0.4
+   ],
+   "moved_cm": 0.3,
+   "dropped_cm": 1.6,
+   "tilt_deg": 1.4,
+   "px": 516,
+   "bottom_above_table_cm": 1.2,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "chopping_board__1": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    38.4,
+    25.9,
+    2.9
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 6229
+  },
+  "plate": {
+   "size_cm": [
+    38.4,
+    25.9,
+    2.9
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 1.3,
+   "tilt_deg": 0.3,
+   "px": 6284,
+   "bottom_above_table_cm": 1.5,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "short_fridge": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    26.1,
+    23.2,
+    26.1
+   ],
+   "moved_cm": 0.1,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.0,
+   "px": 7621
+  },
+  "plate": {
+   "size_cm": [
+    24.4,
+    21.1,
+    26.1
+   ],
+   "moved_cm": 33.8,
+   "dropped_cm": -8.0,
+   "tilt_deg": 88.0,
+   "px": 7799,
+   "bottom_above_table_cm": -0.6,
+   "on_plate": false
+  },
+  "verdict": "check: falls off a plate"
+ },
+ "short_cabinet": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    22.1,
+    23.1,
+    15.6
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.6,
+   "tilt_deg": 0.1,
+   "px": 5147
+  },
+  "plate": {
+   "size_cm": [
+    20.7,
+    21.4,
+    15.6
+   ],
+   "moved_cm": 1.6,
+   "dropped_cm": 0.0,
+   "tilt_deg": 18.0,
+   "px": 9266,
+   "bottom_above_table_cm": -0.2,
+   "on_plate": false
+  },
+  "verdict": "check: falls off a plate"
+ },
+ "slide_cabinet": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    45.1,
+    50.2,
+    20.0
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.4,
+   "tilt_deg": 0.0,
+   "px": 16755
+  },
+  "plate": {
+   "size_cm": [
+    40.8,
+    47.6,
+    20.0
+   ],
+   "moved_cm": 0.8,
+   "dropped_cm": 1.2,
+   "tilt_deg": 3.6,
+   "px": 17052,
+   "bottom_above_table_cm": 0.1,
+   "on_plate": true
+  },
+  "verdict": "check: too big (50.2 cm)"
+ },
+ "wooden_shelf": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    25.6,
+    19.1,
+    21.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.5,
+   "tilt_deg": 0.1,
+   "px": 6870
+  },
+  "plate": {
+   "size_cm": [
+    25.6,
+    19.1,
+    21.7
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.1,
+   "tilt_deg": 0.2,
+   "px": 7085,
+   "bottom_above_table_cm": 1.8,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "white_storage_box": {
+  "load": true,
+  "table": {
+   "size_cm": [
+    14.1,
+    11.9,
+    14.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 0.8,
+   "tilt_deg": 0.5,
+   "px": 2292
+  },
+  "plate": {
+   "size_cm": [
+    14.1,
+    11.9,
+    14.2
+   ],
+   "moved_cm": 0.0,
+   "dropped_cm": 1.3,
+   "tilt_deg": 0.6,
+   "px": 2359,
+   "bottom_above_table_cm": 1.6,
+   "on_plate": true
+  },
+  "verdict": "ok"
+ },
+ "basin_faucet": {
+  "load": false,
+  "error": "setting an array element with a sequence.",
+  "verdict": "fail: does not load"
+ }
+}

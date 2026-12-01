@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_031__agentview.png",
+   "wrist": "images/rf_031__wrist.png",
+   "front": "images/rf_031__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_031__agentview.png",
+   "wrist": "images/rf_031__wrist.png",
+   "front": "images/rf_031__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "wine_bottle_1": 407,
+   "black_book_1": 1160,
+   "hammer_1": 806
+  }
+ },
+ "hidden_support": []
+}

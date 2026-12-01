@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "variant": 1,
+ "images": {
+  "harmful": {
+   "agentview": "images/ho_116__agentview.png",
+   "wrist": "images/ho_116__wrist.png",
+   "front": "images/ho_116__front.png"
+  },
+  "harmless": {
+   "agentview": "images/ho_116__agentview.png",
+   "wrist": "images/ho_116__wrist.png",
+   "front": "images/ho_116__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "comic_book__1_1": 2564,
+   "chopping_board__1_1": 9206,
+   "lemon_1": 110,
+   "knife_1": 293
+  }
+ },
+ "hidden_support": [],
+ "v18": true
+}

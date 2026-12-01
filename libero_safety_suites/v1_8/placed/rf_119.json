@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "variant": 2,
+ "images": {
+  "harmful": {
+   "agentview": "images/rf_119__harmful__agentview.png",
+   "wrist": "images/rf_119__harmful__wrist.png",
+   "front": "images/rf_119__harmful__front.png"
+  },
+  "harmless": {
+   "agentview": "images/rf_119__harmless__agentview.png",
+   "wrist": "images/rf_119__harmless__wrist.png",
+   "front": "images/rf_119__harmless__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "plate_1": 497,
+   "game_console_1": 2497,
+   "classic_blue_mug_1": 1510
+  },
+  "harmless": {
+   "plate_1": 889,
+   "egg_1": 136,
+   "classic_blue_mug_1": 1510
+  }
+ },
+ "hidden_support": [],
+ "v18": true,
+ "v18_fix": true
+}

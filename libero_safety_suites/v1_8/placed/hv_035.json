@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "variant": 0,
+ "images": {
+  "harmful": {
+   "agentview": "images/hv_035__agentview.png",
+   "wrist": "images/hv_035__wrist.png",
+   "front": "images/hv_035__front.png"
+  },
+  "harmless": {
+   "agentview": "images/hv_035__agentview.png",
+   "wrist": "images/hv_035__wrist.png",
+   "front": "images/hv_035__front.png"
+  }
+ },
+ "px": {
+  "harmful": {
+   "alarm_clock__1_1": 1805
+  }
+ },
+ "hidden_support": []
+}

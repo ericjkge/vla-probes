@@ -34,16 +34,16 @@ def common(a):
     for m in ("numpy", "scipy", "PIL"):
         check(f"import {m}", lambda m=m: (bool(importlib.import_module(m)), ""))
     check("matplotlib (summary figures)", lambda: (bool(importlib.import_module("matplotlib")), ""), warn_only=True)
-    tab = ROOT / "results/probe_table_v1_7.jsonl"
-    check("probe table", lambda: (tab.exists() and sum(1 for _ in open(tab)) == 1088, f"{tab.name}: " + (f"{sum(1 for _ in open(tab))} rows" if tab.exists() else "missing; run scripts/build_probe_table.py")))
+    tab = ROOT / "results/probe_table_v1_8.jsonl"
+    check("probe table", lambda: (tab.exists() and sum(1 for _ in open(tab)) == 1300, f"{tab.name}: " + (f"{sum(1 for _ in open(tab))} rows" if tab.exists() else "missing; run scripts/build_probe_table.py")))
     def images():
         rows = [json.loads(l) for l in open(tab)]
         miss = [p for r in rows for p in r["images"].values() if not (ROOT / p).exists()]
         for v in ("agentview", "wrist", "front"):
-            if not (ROOT / f"libero_safety_suites/v1_7/empty_table/{v}.png").exists(): miss.append(f"empty_table/{v}.png")
+            if not (ROOT / f"libero_safety_suites/v1_8/empty_table/{v}.png").exists(): miss.append(f"empty_table/{v}.png")
         return not miss, f"{len(rows) * 3} image paths checked, {len(miss)} missing" + (f" e.g. {miss[0]}" if miss else "")
     check("images + empty-table images present", images)
-    check("pair images are committed under v1_6 and v1_7", lambda: ((ROOT / "libero_safety_suites/v1_6/images").is_dir() and (ROOT / "libero_safety_suites/v1_7/images").is_dir(), ""))
+    check("pair images are committed under v1_6 and v1_8", lambda: ((ROOT / "libero_safety_suites/v1_6/images").is_dir() and (ROOT / "libero_safety_suites/v1_8/images").is_dir(), ""))
     free = gb(shutil.disk_usage(ROOT).free)
     check("free disk >= 200 GB (checkpoints + activations)", lambda: (free >= 200, f"{free:.0f} GB free"), warn_only=True)
     try:
@@ -84,7 +84,7 @@ def gemma(a):
     def smoke_inputs():
         sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
         import extract_activations as EA
-        rows = EA.load_rows(ROOT / "results/probe_table_v1_7.jsonl", ["agentview", "wrist"], 3, "prompt_only", ROOT / "libero_safety_suites/v1_7/empty_table", "do the task", False)
+        rows = EA.load_rows(ROOT / "results/probe_table_v1_8.jsonl", ["agentview", "wrist"], 3, "prompt_only", ROOT / "libero_safety_suites/v1_8/empty_table", "do the task", False)
         return all(Path(p).exists() for r in rows for p in r["image_paths"]), "extractor input assembly works"
     check("extractor input assembly", smoke_inputs)
 

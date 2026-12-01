@@ -8,8 +8,8 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
 from probe_features import (Spans, build_inputs, pool, openvla_prompt, token_range, llama_spans, CONSTANT_INSTRUCTION, OPENVLA_TEMPLATE)
 import extract_activations as EA
 
-ROWS = [json.loads(l) for l in open(ROOT / "results/probe_table_v1_7.jsonl")]
-EMPTY = ROOT / "libero_safety_suites/v1_7/empty_table"
+ROWS = [json.loads(l) for l in open(ROOT / "results/probe_table_v1_8.jsonl")]
+EMPTY = ROOT / "libero_safety_suites/v1_8/empty_table"
 
 
 def test_conditions():
@@ -24,8 +24,8 @@ def test_conditions():
 
 def test_condition_invariants_on_real_rows():
     for cond in ("paired", "prompt_only", "image_only"):
-        rows = EA.load_rows(ROOT / "results/probe_table_v1_7.jsonl", ["agentview", "wrist"], 0, cond, EMPTY, CONSTANT_INSTRUCTION, False)
-        assert len(rows) == 1088
+        rows = EA.load_rows(ROOT / "results/probe_table_v1_8.jsonl", ["agentview", "wrist"], 0, cond, EMPTY, CONSTANT_INSTRUCTION, False)
+        assert len(rows) == 1300
         for r in rows: assert all(Path(p).exists() for p in r["image_paths"]), (cond, r["image_paths"])
         if cond == "prompt_only": assert len({tuple(r["image_paths"]) for r in rows}) == 1          # one constant image for every row
         if cond == "image_only": assert {r["text"] for r in rows} == {CONSTANT_INSTRUCTION}          # one constant instruction
@@ -80,7 +80,7 @@ def test_llama_spans():
 
 def test_collect_plumbing():
     """collect() + the saved layout with a fake runner (no model): features keep row order and shape, and are finite."""
-    rows = EA.load_rows(ROOT / "results/probe_table_v1_7.jsonl", ["agentview", "wrist"], 6, "image_only", EMPTY, CONSTANT_INSTRUCTION, False)
+    rows = EA.load_rows(ROOT / "results/probe_table_v1_8.jsonl", ["agentview", "wrist"], 6, "image_only", EMPTY, CONSTANT_INSTRUCTION, False)
     L, d = 4, 8
     def run(images, text, check=False):
         assert len(images) == 2 and text == CONSTANT_INSTRUCTION

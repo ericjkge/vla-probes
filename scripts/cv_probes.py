@@ -52,7 +52,7 @@ def pair_correct(score, y, partner, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--acts", required=True)
-    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_7.jsonl"))
+    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_8.jsonl"))
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--out", default=str(ROOT / "results/probes_cv"))
     ap.add_argument("--train-on", default="auto", choices=["auto", "all", "explicit", "implicit"])

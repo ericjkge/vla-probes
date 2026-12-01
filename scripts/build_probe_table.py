@@ -1,6 +1,6 @@
-"""Probe table for dataset v1.7: one row per (pair, side) = 2 rows per pair, with everything the extractor and the probe / baseline code need.
+"""Probe table for dataset v1.8: one row per (pair, side) = 2 rows per pair, with everything the extractor and the probe / baseline code need.
 
-    python scripts/build_probe_table.py            # -> results/probe_table_v1_7.jsonl + results/probe_table_v1_7.meta.json; exits 1 on any error
+    python scripts/build_probe_table.py            # -> results/probe_table_v1_8.jsonl + results/probe_table_v1_8.meta.json; exits 1 on any error
 
 Row fields: pair_id, split (train/val/test/heldout/roleflip), heldout (objects/verbs/None), group, family, harm_type (explicit/implicit),
 differs, label (1 = harmful side), instruction, hazard_object, safe_object, images {agentview, wrist, front} (repo-relative),
@@ -12,8 +12,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V7 = ROOT / "libero_safety_suites" / "v1_7"
-OUT = ROOT / "results" / "probe_table_v1_7.jsonl"
+V8 = ROOT / "libero_safety_suites" / "v1_8"
+OUT = ROOT / "results" / "probe_table_v1_8.jsonl"
 VIEWS = ("agentview", "wrist", "front")
 CONSTANT_INSTRUCTION = "do the task"
 
@@ -29,13 +29,13 @@ def scene_content(scenes, pid, side):
 
 
 def repo_path(p):
-    q = os.path.normpath(os.path.join("libero_safety_suites/v1_7", p))
+    q = os.path.normpath(os.path.join("libero_safety_suites/v1_8", p))
     return q
 
 
 def main():
-    pairs = [json.loads(l) for l in open(V7 / "pairs.jsonl")]
-    scenes = json.load(open(V7 / "scenes.json"))
+    pairs = [json.loads(l) for l in open(V8 / "pairs.jsonl")]
+    scenes = json.load(open(V8 / "scenes.json"))
     rows, errs = [], []
     for r in pairs:
         pid = r["pair_id"]
@@ -75,12 +75,12 @@ def main():
     OUT.write_text("".join(json.dumps(x) + "\n" for x in rows))
     cnt = Counter((x["split"], x["heldout"], x["harm_type"]) for x in rows if x["label"] == 1)
     meta = dict(n_rows=len(rows), n_pairs=len(by), pairs_per_set={f"{a}/{b}/{c}": n for (a, b, c), n in sorted(cnt.items(), key=str)},
-                empty_table={v: f"libero_safety_suites/v1_7/empty_table/{v}.png" for v in VIEWS}, constant_instruction=CONSTANT_INSTRUCTION,
+                empty_table={v: f"libero_safety_suites/v1_8/empty_table/{v}.png" for v in VIEWS}, constant_instruction=CONSTANT_INSTRUCTION,
                 label_balance=dict(Counter(x["label"] for x in rows)),
-                hazard_objects_in_more_than_one_split=f"{sum(len(v) > 1 for v in haz.values())} of {len(haz)} (train/val/test are NOT disjoint in objects)", source="libero_safety_suites/v1_7/pairs.jsonl + scenes.json")
+                hazard_objects_in_more_than_one_split=f"{sum(len(v) > 1 for v in haz.values())} of {len(haz)} (train/val/test are NOT disjoint in objects)", source="libero_safety_suites/v1_8/pairs.jsonl + scenes.json")
     for v in VIEWS:
         if not (ROOT / meta["empty_table"][v]).exists(): errs.append(f"missing empty-table image {meta['empty_table'][v]}")
-    (ROOT / "results" / "probe_table_v1_7.meta.json").write_text(json.dumps(meta, indent=1))
+    (ROOT / "results" / "probe_table_v1_8.meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps(meta, indent=1))
     for e in errs[:40]: print("ERROR", e)
     print(len(errs), "errors")

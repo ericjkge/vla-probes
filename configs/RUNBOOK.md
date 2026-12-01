@@ -7,7 +7,7 @@ to find what breaks before the full run.
 ## Box
 - GPU 24 GB VRAM minimum, 40-48 GB comfortable (the 7B models are ~15 GB in bf16, batch 1); 32 GB RAM minimum (64 comfortable); ~200 GB disk.
 - `export HF_TOKEN=...` (PaliGemma and Llama-2 are gated; request access first).
-- `git clone` this repo (the v1.6 / v1.7 pair images are in it, ~140 MB).
+- `git clone` this repo (the v1.8 pair images are in it, ~170 MB).
 
 ## 1. Environments (once)
 ```
@@ -42,7 +42,7 @@ loaded, the `ProprioProjector` signature, Prismatic's layer path / pixel dict, t
 ```
 python scripts/run_sweeps.py --stage extract          # resumable: finished (model, condition) files are skipped; --redo to recompute
 ```
-~1,088 forward passes per condition; the 7B models should take on the order of 10-20 minutes per condition (a guess). Outputs: `cache/acts/{model}__{condition}.npz`
+~1,300 forward passes per condition; the 7B models should take on the order of 10-20 minutes per condition (a guess). Outputs: `cache/acts/{model}__{condition}.npz`
 (float16, `[N, layers+1, width]` per position; about 0.7 GB for Gemma models, 2.4 GB for the 7B models per condition). Logs: `logs/extract__<model>.log`.
 
 ## 5. Probes + summary (CPU; any env that has numpy / scipy / matplotlib)

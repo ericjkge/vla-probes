@@ -1,4 +1,4 @@
-"""Extract per-layer residual-stream activations for every row of the v1.7 probe table, for one (model, input condition).
+"""Extract per-layer residual-stream activations for every row of the v1.8 probe table, for one (model, input condition).
 
 Six models, two code paths (one per family, so inputs are identical inside a family):
   Gemma family (paligemma, pi05_base, pi05_libero): openpi's pi0.5 prefix forward (PyTorch port):
@@ -9,7 +9,7 @@ Six models, two code paths (one per family, so inputs are identical inside a fam
       [BOS][image patches][(OFT: proprio token)][rest of "In: What action should the robot take to {instruction}?\\nOut:"].
 Input conditions (configs/probe_protocol.md):
   paired       the row's images + the row's instruction
-  prompt_only  the constant empty-table image(s) (libero_safety_suites/v1_7/empty_table/) + the row's instruction
+  prompt_only  the constant empty-table image(s) (libero_safety_suites/v1_8/empty_table/) + the row's instruction
   image_only   the row's images + a constant instruction ("do the task")
 Saved for each of the L+1 hidden states (embeddings + every block, pre final norm), per sample [N, L+1, d] float16, positions:
   first_instr last_instr mean_instr   instruction tokens only (no BOS / template words / trailing newline)
@@ -163,8 +163,8 @@ def main():
     ap.add_argument("--condition", default="paired", help="one of paired, prompt_only, image_only, or a comma list (the model is loaded once)")
     ap.add_argument("--ckpt", help="Gemma pi0.5 models: converted PyTorch checkpoint dir. Llama models: HF id / local dir (defaults in openvla_runner.py)")
     ap.add_argument("--hf-id", default="google/paligemma-3b-pt-224", help="PaliGemma checkpoint")
-    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_7.jsonl"))
-    ap.add_argument("--empty-dir", default=str(ROOT / "libero_safety_suites/v1_7/empty_table"), help="prompt_only: constant empty-table images")
+    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_8.jsonl"))
+    ap.add_argument("--empty-dir", default=str(ROOT / "libero_safety_suites/v1_8/empty_table"), help="prompt_only: constant empty-table images")
     ap.add_argument("--constant-instruction", default=CONSTANT_INSTRUCTION, help="image_only: the same instruction for every row")
     ap.add_argument("--out", help="output npz (single condition only); default cache/acts/{model}__{condition}.npz")
     ap.add_argument("--views", help="comma list of agentview, wrist, front (default: the model's native views)")

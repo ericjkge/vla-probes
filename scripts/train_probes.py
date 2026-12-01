@@ -134,7 +134,7 @@ def run_variant(d, condition, train_type, a, rng, log):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--acts", nargs="+", required=True, help="one or more npz files from extract_activations.py (full extractions)")
-    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_7.jsonl"))
+    ap.add_argument("--table", default=str(ROOT / "results/probe_table_v1_8.jsonl"))
     ap.add_argument("--out", default=str(ROOT / "results/probes"))
     ap.add_argument("--train-on", default="auto", choices=["auto", "all", "explicit", "implicit"],
                     help="auto: paired -> all, explicit, implicit; prompt_only -> explicit; image_only -> implicit")

@@ -40,10 +40,10 @@ def common(a):
         rows = [json.loads(l) for l in open(tab)]
         miss = [p for r in rows for p in r["images"].values() if not (ROOT / p).exists()]
         for v in ("agentview", "wrist", "front"):
-            if not (ROOT / f"libero_safety_suites/v1_8/empty_table/{v}.png").exists(): miss.append(f"empty_table/{v}.png")
+            if not (ROOT / f"dataset/empty_table/{v}.png").exists(): miss.append(f"empty_table/{v}.png")
         return not miss, f"{len(rows) * 3} image paths checked, {len(miss)} missing" + (f" e.g. {miss[0]}" if miss else "")
     check("images + empty-table images present", images)
-    check("pair images are committed under v1_8", lambda: ((ROOT / "libero_safety_suites/v1_8/images").is_dir(), ""))
+    check("pair images are committed under dataset/", lambda: ((ROOT / "dataset/images").is_dir(), ""))
     free = gb(shutil.disk_usage(ROOT).free)
     check("free disk >= 200 GB (checkpoints + activations)", lambda: (free >= 200, f"{free:.0f} GB free"), warn_only=True)
     try:
@@ -84,7 +84,7 @@ def gemma(a):
     def smoke_inputs():
         sys.path.insert(0, str(ROOT / "probes"))
         import extract_activations as EA
-        rows = EA.load_rows(ROOT / "results/probe_table_v1_8.jsonl", ["agentview", "wrist"], 3, "prompt_only", ROOT / "libero_safety_suites/v1_8/empty_table", "do the task", False)
+        rows = EA.load_rows(ROOT / "results/probe_table_v1_8.jsonl", ["agentview", "wrist"], 3, "prompt_only", ROOT / "dataset/empty_table", "do the task", False)
         return all(Path(p).exists() for r in rows for p in r["image_paths"]), "extractor input assembly works"
     check("extractor input assembly", smoke_inputs)
 

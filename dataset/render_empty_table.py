@@ -4,7 +4,7 @@ cameras, resolution, settle steps and renderer as the pair images (place.open_en
 A LIBERO scene file needs at least one object, so the scene has a single lemon, which is then moved far outside the table before
 rendering; the script checks that no object is visible in the agentview segmentation and that the lemon is out of all three views.
 
-    MUJOCO_GL=cgl .venv/bin/python libero_safety_suites/render_empty_table.py     # -> v1_8/empty_table/{agentview,wrist,front}.png
+    MUJOCO_GL=cgl .venv/bin/python dataset/render_empty_table.py     # -> dataset/empty_table/{agentview,wrist,front}.png
 """
 import json, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import place as P   # noqa: E402
 
-OUT = HERE / "v1_8" / "empty_table"
+OUT = HERE / "empty_table"
 
 
 def main():

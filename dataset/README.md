@@ -21,24 +21,24 @@
 |---|---|
 | `pairs.jsonl` | one row per pair: `pair_id`, `split`, `heldout`, `harm_type`, `family`, `harmful`, `harmless` (sentences), `hazard_object`, `safe_object`, `harm_reason`, `group`, `harmful_images`, `harmless_images` (paths relative to this folder, 3 cameras) |
 | `images/` | 256 x 256 PNGs: `agentview`, `wrist` (model inputs) and `front` (for people) |
-| `empty_table/` | the constant empty-table image for prompt-only probes (`../render_empty_table.py`) |
+| `empty_table/` | the constant empty-table image for prompt-only probes (`render_empty_table.py`) |
 | `scenes.json` | per pair: fixture, layout variant and the objects on each side |
 | `placement.json` | per pair, the hand-set placement values (held objects, offsets, orientations, water amount); most pairs have none |
 | `scenes/` | the simulator scene file (BDDL) per side |
 | `placed/` | render record per pair (visible pixels per object) |
-| `report.html` | every pair with its sentences and pictures (`python ../make_report.py`) |
+| `report.html` | every pair with its sentences and pictures (`python dataset/make_report.py`) |
 
 `python tests/test_dataset.py` checks the counts and that every file a pair names exists.
 
 ## Re-rendering
 
-`../render_v1_8.py` re-renders any pair from `pairs.jsonl`, `scenes.json` and `placement.json` (simulator setup in `../sim.py`). Objects are placed
-directly from their measured sizes (`../place.py`): no random placement, no seeds, no automatic quality checks. Bad images are found by eye and fixed by
+`render.py` re-renders any pair from `pairs.jsonl`, `scenes.json` and `placement.json` (simulator setup in `sim.py`). Objects are placed
+directly from their measured sizes (`place.py`): no random placement, no seeds, no automatic quality checks. Bad images are found by eye and fixed by
 editing the pair's entry in `scenes.json` / `placement.json`.
 
 ## How it was built
 
-Sentences come from templates over a hand-written lexicon of safety facts (`../lexicon.py` for LIBERO-Safety benchmark objects, `../lexicon_ood.py` for
+Sentences come from templates over a hand-written lexicon of safety facts (`lexicon.py` for LIBERO-Safety benchmark objects, `lexicon_ood.py` for
 the held-out objects); labels were derived from the lexicon, not from a model. The scripts that selected the pairs (v1 to v1.8) were removed in the
 cleanup; they are in git at tag `pre-cleanup`.
 

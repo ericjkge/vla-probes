@@ -1,7 +1,7 @@
 {
   "_comment": "DRAFT, not run. 6 models x 3 conditions = 18 sweeps. See configs/probe_protocol.md.",
-  "dataset": "libero_safety_suites/v1_8/pairs.jsonl",
-  "empty_table_images": "libero_safety_suites/v1_8/empty_table/{agentview,wrist,front}.png",
+  "dataset": "dataset/pairs.jsonl",
+  "empty_table_images": "dataset/empty_table/{agentview,wrist,front}.png",
   "models": [
     {
       "id": "paligemma",

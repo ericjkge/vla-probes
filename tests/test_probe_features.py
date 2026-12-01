@@ -9,7 +9,7 @@ from features import (Spans, build_inputs, pool, openvla_prompt, token_range, ll
 import extract_activations as EA
 
 ROWS = [json.loads(l) for l in open(ROOT / "results/probe_table_v1_8.jsonl")]
-EMPTY = ROOT / "libero_safety_suites/v1_8/empty_table"
+EMPTY = ROOT / "dataset/empty_table"
 
 
 def test_conditions():

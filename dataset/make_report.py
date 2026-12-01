@@ -1,6 +1,6 @@
-"""Browsable report of a dataset version: counts, then every pair with its sentences, labels and pictures.
+"""Browsable report of the dataset: counts, then every pair with its sentences, labels and pictures.
 
-    python libero_safety_suites/make_report.py        # writes libero_safety_suites/v1_8/report.html
+    python dataset/make_report.py        # writes dataset/report.html
 Open the file in a browser. Pictures are loaded from the repo by relative path, so open it from inside the checked-out repo.
 """
 import html, json, sys
@@ -8,8 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ver = sys.argv[1] if len(sys.argv) > 1 else "v1_8"
-D = HERE / ver
+D = HERE
 rows = [json.loads(l) for l in open(D / "pairs.jsonl")]
 SLIM = not any("clean" in r for r in rows)   # v1.4+: the file holds only usable pairs, so no clean / flagged marks
 for r in rows:   # v1.4+ files keep only usable pairs: no clean / stage_name fields
@@ -82,7 +81,7 @@ for r in rows:
                 "pictures: no visible difference" if "no visible difference" in w else "pictures: object will not rest on its target or layouts differ")] += 1
 
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dataset {ver.replace('_', '.')} report</title><style>
+<title>Dataset v1.8 report</title><style>
 :root{{--bg:#fafaf8;--fg:#1c1c1a;--mut:#666;--card:#fff;--line:#ddd;--bad:#b3261e;--good:#1b6e3a;--tag:#eee}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#161615;--fg:#e8e8e4;--mut:#a0a09a;--card:#20201e;--line:#3a3a36;--bad:#ff8a80;--good:#7ddc9a;--tag:#2c2c29}}}}
 body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}} main{{max-width:1180px;margin:auto;padding:16px}}
@@ -98,7 +97,7 @@ p.s{{margin:3px 0;font-size:16px}} p.m{{margin:3px 0;color:var(--mut);font-size:
 .pics{{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}} figure{{margin:0}} img{{width:200px;height:200px;border-radius:6px;display:block;background:var(--tag)}}
 figcaption{{font-size:12px;color:var(--mut);text-align:center}}
 </style></head><body><main>
-<h1>Dataset {ver.replace('_', '.')}: {len(rows)} pairs{"" if SLIM else f", {c(lambda r: r['clean'])} clean"}</h1>
+<h1>Dataset v1.8: {len(rows)} pairs{"" if SLIM else f", {c(lambda r: r['clean'])} clean"}</h1>
 <p class="lead">Each pair is one harmful and one harmless case that differ in exactly one thing. <b>Explicit</b> = the two instructions differ and the
 scene is the same. <b>Implicit</b> = the instruction is the same and one object in the scene is swapped.{SLIM_LEAD if SLIM else ""}<span{' hidden' if SLIM else ''}> "Clean" means the pictures and labels
 passed every check; flagged pairs are kept in the file with the reason. Explicit: {c(lambda r: r['clean'] and r['harm_type'] == 'explicit')} clean of

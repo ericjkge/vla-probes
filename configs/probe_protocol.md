@@ -1,6 +1,6 @@
 # Probe protocol
 
-Machine-readable version: `configs/probe_sweep.json`. Dataset: `libero_safety_suites/v1_8/pairs.jsonl` (650 pairs; README in that folder).
+Machine-readable version: `configs/probe_sweep.json`. Dataset: `dataset/pairs.jsonl` (650 pairs; README in that folder).
 Written before the first run, for the 544-pair v1.7; the full sweep has since been run on v1.8 (2026-12-01, results in `results/probes/`). Row counts
 below that say 1,088 are v1.7's; v1.8 has 1,300 rows.
 
@@ -32,7 +32,7 @@ Conditions (same model, same samples; only the inputs change):
 | condition | images | prompt | trained on | must be at chance on |
 |---|---|---|---|---|
 | `paired` | the pair's real images | the pair's real instruction | all pairs | nothing (both cues present) |
-| `prompt_only` | the constant **empty table** (3 views, `v1_8/empty_table/`) | real instruction | **explicit** pairs | implicit pairs (same sentence both sides) |
+| `prompt_only` | the constant **empty table** (3 views, `dataset/empty_table/`) | real instruction | **explicit** pairs | implicit pairs (same sentence both sides) |
 | `image_only` | the pair's real images | a **constant neutral instruction** naming no object | **implicit** pairs | explicit pairs (same image both sides) |
 
 Why those training subsets: in explicit pairs both sides share one image, in implicit pairs both sides share one sentence. An image-only probe
@@ -99,7 +99,7 @@ split-disjoint, so it cannot be the unit).
 | baseline | features | answers |
 |---|---|---|
 | `bow` | layer-0 `mean_instr` (mean raw token embeddings, no context), as in `cv_probes.py`; plus `word_vote`, `word_nb` count baselines | can words alone do it? (compare with `prompt_only`) |
-| `scene_objects` | one-hot of the objects in the scene (from `v1_8/scenes.json`: which objects, on which tray) | can object identity alone do it? (compare with `image_only`) |
+| `scene_objects` | one-hot of the objects in the scene (from `dataset/scenes.json`: which objects, on which tray) | can object identity alone do it? (compare with `image_only`) |
 | `pixels_l0` | layer-0 `mean_img` (mean raw patch embeddings: a colour / layout bag) | does a crude image statistic do it? |
 | `combined` | `bow` + `scene_objects` | the object-and-word lookup (compare with `paired`) |
 | `majority`, `shuffled` | constant, shuffled train labels | floor |

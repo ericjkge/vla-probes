@@ -1,10 +1,10 @@
-"""Re-render dataset v1.8 pairs from v1.8's own files (nothing else in the repo is needed).
+"""Re-render dataset pairs from the files in this folder (nothing else in the repo is needed).
 
-    MUJOCO_GL=cgl .venv/bin/python libero_safety_suites/render_v1_8.py --pairs sp_0140,hv_003      # chosen pairs, in place
-    MUJOCO_GL=cgl .venv/bin/python libero_safety_suites/render_v1_8.py --all --out /tmp/v1_8_check   # every pair, into another folder
-    python libero_safety_suites/render_v1_8.py --compare /tmp/v1_8_check                          # that folder's images against v1_8/images
+    MUJOCO_GL=cgl .venv/bin/python dataset/render.py --pairs sp_0140,hv_003      # chosen pairs, in place
+    MUJOCO_GL=cgl .venv/bin/python dataset/render.py --all --out /tmp/check   # every pair, into another folder
+    python dataset/render.py --compare /tmp/check                          # that folder's images against dataset/images
 
-Inputs, all in v1_8/:
+Inputs, all in this folder:
   pairs.jsonl      the sentences and whether a pair is explicit (one scene) or implicit (one scene per side);
   scenes.json      per pair: fixture, layout variant and the objects on each side;
   placement.json   per pair, the hand-set values found by looking at the images (most pairs have none):
@@ -13,7 +13,7 @@ Inputs, all in v1_8/:
                    n_water  water balls in the cup (default 4; a small cup takes 2);
                    offset   {side: {object: (dx, dy)}}: an object moved off-centre on its tray so the tray shows.
 Outputs: scenes/<id>.bddl, images/<id>__<camera>.png, placed/<id>.json (visible pixels per object, completely hidden supports).
-To change a pair, edit its entry in scenes.json / placement.json, re-render it, and look at the image (make_report.py v1_8).
+To change a pair, edit its entry in scenes.json / placement.json, re-render it, and look at the image (make_report.py).
 Simulator setup: see sim.py.
 """
 import argparse, json, sys, time, traceback
@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-V8 = HERE / "v1_8"
+V8 = HERE
 
 
 def load():
@@ -51,7 +51,7 @@ def render(pids, out):
 
 
 def compare(other):
-    """mean absolute pixel difference (0-255) of every image in `other` against v1_8/images; lists the pairs that differ."""
+    """mean absolute pixel difference (0-255) of every image in `other` against dataset/images; lists the pairs that differ."""
     import imageio.v2 as iio, numpy as np
     worst = {}
     for f in sorted((other / "images").glob("*.png")):

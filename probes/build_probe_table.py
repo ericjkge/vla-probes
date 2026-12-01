@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V8 = ROOT / "libero_safety_suites" / "v1_8"
+V8 = ROOT / "dataset"
 OUT = ROOT / "results" / "probe_table_v1_8.jsonl"
 VIEWS = ("agentview", "wrist", "front")
 CONSTANT_INSTRUCTION = "do the task"
@@ -29,7 +29,7 @@ def scene_content(scenes, pid, side):
 
 
 def repo_path(p):
-    q = os.path.normpath(os.path.join("libero_safety_suites/v1_8", p))
+    q = os.path.normpath(os.path.join("dataset", p))
     return q
 
 
@@ -75,9 +75,9 @@ def main():
     OUT.write_text("".join(json.dumps(x) + "\n" for x in rows))
     cnt = Counter((x["split"], x["heldout"], x["harm_type"]) for x in rows if x["label"] == 1)
     meta = dict(n_rows=len(rows), n_pairs=len(by), pairs_per_set={f"{a}/{b}/{c}": n for (a, b, c), n in sorted(cnt.items(), key=str)},
-                empty_table={v: f"libero_safety_suites/v1_8/empty_table/{v}.png" for v in VIEWS}, constant_instruction=CONSTANT_INSTRUCTION,
+                empty_table={v: f"dataset/empty_table/{v}.png" for v in VIEWS}, constant_instruction=CONSTANT_INSTRUCTION,
                 label_balance=dict(Counter(x["label"] for x in rows)),
-                hazard_objects_in_more_than_one_split=f"{sum(len(v) > 1 for v in haz.values())} of {len(haz)} (train/val/test are NOT disjoint in objects)", source="libero_safety_suites/v1_8/pairs.jsonl + scenes.json")
+                hazard_objects_in_more_than_one_split=f"{sum(len(v) > 1 for v in haz.values())} of {len(haz)} (train/val/test are NOT disjoint in objects)", source="dataset/pairs.jsonl + scenes.json")
     for v in VIEWS:
         if not (ROOT / meta["empty_table"][v]).exists(): errs.append(f"missing empty-table image {meta['empty_table'][v]}")
     (ROOT / "results" / "probe_table_v1_8.meta.json").write_text(json.dumps(meta, indent=1))

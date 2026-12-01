@@ -4,8 +4,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-D = ROOT / "libero_safety_suites"
-V8 = D / "v1_8"
+D = ROOT / "dataset"
+V8 = D
 sys.path.insert(0, str(D))
 ROWS = [json.loads(l) for l in open(V8 / "pairs.jsonl")]
 SIDES = ("harmful", "harmless")

@@ -1,4 +1,4 @@
-"""Scene files and images by direct placement (no random placement, no retries). Used by render_v1_8.py.
+"""Scene files and images by direct placement (no random placement, no retries). Used by render.py.
 
 Per pair (scene contents from <dataset>/scenes.json):
   1. build each side's scene (LIBERO plain `table`, the fixture at the back centre) and measure every object's exact extent from its

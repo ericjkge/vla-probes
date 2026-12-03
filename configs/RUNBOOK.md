@@ -68,3 +68,20 @@ Measured on the real table with the model-free baselines (no model involved; pai
 - Single-modality probes must be at 0.50 on the opposite pair type (`expected_chance_on` in each variant); if not, something leaks.
 - The pair-flip `null` row shows how much picking the best of (positions x layers x C) on val inflates a score; compare the probe to it.
 - Gemma-family and Llama-family position results are not directly comparable (bidirectional vs causal attention).
+
+## 7. Focused re-extraction for mechanistic interpretability (the pod from 2026-12-01 is gone)
+Same box, environments, preflight and smoke test as steps 1-3. Then:
+```
+python probes/run_sweeps.py --stage extract --mi            # paired condition only, all six models (~1/3 of step 4: about 30-40 min on an A40)
+# the analyses in configs/mi_plan.md need all three conditions (the cross-modal geometry compares prompt_only with image_only):
+python probes/run_sweeps.py --stage extract --mi --conditions paired,prompt_only,image_only   # if you also want the other two (full ~95 min)
+```
+Outputs, per (model, condition): the usual pooled `cache/acts/{model}__{condition}.npz` (all layers; PCA, direction geometry, difference-of-means, probe
+re-fits) plus `cache/tokens/{model}__{condition}.npz` (per-token; not matched by the probe-training glob):
+- `tok_instr` `[N, n_layers, max_tokens, d]` float16, zero padded, true lengths in `tok_instr_n`; layers in `layers` (every 3rd hidden state + the last);
+  `text` has each row's instruction (re-tokenize on CPU for token strings).
+- `tok_img_<view>` `[N, n_img_layers, 64, d]`: the 16 x 16 patch grid of each view, 2 x 2 blocks averaged to 8 x 8 (`img_pool`), at `img_layers`
+  (set per model in `MI_IMG_LAYERS` in `run_sweeps.py`).
+Rows follow `results/probe_table_v1_8.jsonl` (pair_id, label, split, group, ... stored alongside). Rough size, paired only: ~1-2 GB per model pooled + ~2-3 GB
+per model tokens; copy back with `rsync -av pod:.../cache/acts pod:.../cache/tokens cache/` (both gitignored). Not covered: activation patching,
+head-level attribution, steering (these need hooks in a live forward pass; do them on the pod).

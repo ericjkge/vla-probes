@@ -29,7 +29,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "probes"))
-from features import (HiddenCapture, OPENVLA_EXTRA_TOKEN, find_decoder_layers, llama_spans, openvla_prompt, pool, token_range)  # noqa: E402
+from features import (HiddenCapture, OPENVLA_EXTRA_TOKEN, find_decoder_layers, llama_spans, openvla_prompt, pool_all, token_range)  # noqa: E402
 
 DEFAULT_CKPT = {"openvla_7b": "openvla/openvla-7b",
                 "openvla_oft_libero": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
@@ -161,7 +161,7 @@ def make_runner(model, ckpt, device, views):
                 c = float(torch.nn.functional.cosine_similarity(ours.flatten(), act_h[0].float().flatten(), dim=0))
                 print(f"  oft check: our forward vs predict_action action hidden states: cos={c:.5f}  tail={n_tail} prefix={s0}", flush=True)
                 assert c > 0.999, "our OFT input does not reproduce predict_action"
-        return {k: v.cpu().numpy() for k, v in pool(H, spans).items()}, final.cpu().numpy(), ids
+        return {k: v.cpu().numpy() for k, v in pool_all(H, spans).items()}, final.cpu().numpy(), ids
 
     return run, None, dict(layers=nL, width=d, layer_path=lname, ckpt=ckpt, oft=oft, oft_attention="bidirectional (fork mask)" if oft else None,
                            oft_action_placeholders=True if oft else None)
@@ -207,6 +207,6 @@ def _prismatic_runner(model_id, device, views, token):
             cos = float(torch.nn.functional.cosine_similarity(final, ref, dim=0))
             print(f"  prismatic check: cos={cos:.5f}  T={H.shape[1]} spans={spans.img} instr={spans.instr}", flush=True)
             assert cos > 0.999, "hooked states do not reproduce the model's own last hidden state"
-        return {k: v.cpu().numpy() for k, v in pool(H, spans).items()}, final.cpu().numpy(), enc["input_ids"][0].tolist()
+        return {k: v.cpu().numpy() for k, v in pool_all(H, spans).items()}, final.cpu().numpy(), enc["input_ids"][0].tolist()
 
     return run, None, dict(layers=nL, width=d, layer_path=lname, ckpt=model_id, oft=False)

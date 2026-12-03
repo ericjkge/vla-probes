@@ -30,7 +30,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "probes"))
-from features import CONDITIONS, CONSTANT_INSTRUCTION, Spans, HiddenCapture, build_inputs, pool  # noqa: E402
+from features import CONDITIONS, CONSTANT_INSTRUCTION, Spans, HiddenCapture, build_inputs, pool_all  # noqa: E402
 
 GEMMA_MODELS = ("paligemma", "pi05_base", "pi05_libero", "pi05_libero_safety")
 LLAMA_MODELS = ("prismatic_vlm", "openvla_7b", "openvla_oft_libero")
@@ -109,7 +109,7 @@ def make_gemma_runner(model, ckpt, hf_id, device, views):
         n_img = int(starts[-1])
         k = len(ids) - 2  # instruction tokens = ids minus <bos> and "\n"
         spans = Spans(n_tokens=T, img={v: (int(starts[i]), int(starts[i + 1])) for i, v in enumerate(views)}, instr=(n_img + 1, n_img + 1 + k))
-        feats = pool(H, spans)
+        feats = pool_all(H, spans)
         final = out.last_hidden_state[0, -1].float()
         return {k_: v.cpu().numpy() for k_, v in feats.items()}, final.cpu().numpy(), ids
 
@@ -153,8 +153,17 @@ def collect(rows, run, reference=None, n_check=0, load_image=None, log=print):
             v16 = v.astype(np.float16)
             assert np.isfinite(v16).all(), f"non-finite activation in {k} (row {i}) after the float16 cast (overflow beyond 65504 or NaN)"
             acc.setdefault(k, []).append(v16)
+        if "tok_instr" in f: acc.setdefault("tok_instr_n", []).append(np.int32(f["tok_instr"].shape[1]))
         if i % 50 == 0: log(f"{i}/{len(rows)}  {time.time() - t0:.0f}s")
-    return {k: np.stack(v) for k, v in acc.items()}
+    return {k: (stack_padded(v) if k == "tok_instr" else np.stack(v)) for k, v in acc.items()}   # tok_* keys: see features.token_slices
+
+
+def stack_padded(arrs):
+    """per-row [l, n_i, d] with varying n_i -> [N, l, max n, d] (zero padded). Row lengths are stored separately as `tok_instr_n`."""
+    n = max(a.shape[1] for a in arrs)
+    out = np.zeros((len(arrs), arrs[0].shape[0], n, arrs[0].shape[2]), np.float16)
+    for i, a in enumerate(arrs): out[i, :, :a.shape[1]] = a
+    return out
 
 
 def main():
@@ -171,6 +180,11 @@ def main():
     ap.add_argument("--keep-case", action="store_true", help="do not lowercase instructions")
     ap.add_argument("--check", type=int, default=0, help="first N rows: Gemma pi0 models compare vs openpi's own prefix forward; Llama models compare the final norm vs HF's")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--token-layers", help="per-token instruction states at these hidden-state indexes (comma list, or 'auto' = every 3rd + the last); saved to --token-dir, "
+                                           "separate from the pooled npz")
+    ap.add_argument("--img-token-layers", default="", help="also per-patch image states at these layers (comma list), 2x2-block averaged (--img-pool)")
+    ap.add_argument("--img-pool", type=int, default=2, help="average k x k blocks of the 16 x 16 patch grid (2 -> 8 x 8 = 64 tokens per view)")
+    ap.add_argument("--token-dir", default=str(ROOT / "cache/tokens"))
     ap.add_argument("--redo", action="store_true", help="recompute outputs that already exist (default: skip them)")
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
@@ -180,6 +194,10 @@ def main():
     if bad: ap.error(f"unknown condition {bad}")
     if a.out and len(conds) > 1: ap.error("--out needs a single condition")
     views = (a.views or DEFAULT_VIEWS[a.model]).split(",")
+    tok_cfg = None
+    if a.token_layers:
+        layers = None if a.token_layers == "auto" else [int(x) for x in a.token_layers.split(",")]
+        tok_cfg = dict(layers=layers, img_layers=[int(x) for x in a.img_token_layers.split(",") if x], img_pool=a.img_pool)
     outs = {c: a.out or str(ROOT / f"cache/acts/{a.model}__{c}.npz") for c in conds}
     todo = [c for c in conds if a.redo or not Path(outs[c]).exists()]
     for c in conds:
@@ -191,10 +209,26 @@ def main():
     else:
         from openvla_runner import make_runner
         run, reference, info = make_runner(a.model, a.ckpt, a.device, views)
+    if tok_cfg is not None:
+        import features
+        if tok_cfg["layers"] is None:   # auto: every 3rd hidden state + the last
+            tok_cfg["layers"] = sorted(set(range(0, info["layers"] + 1, 3)) | {info["layers"]})
+        assert all(0 <= l <= info["layers"] for l in tok_cfg["layers"] + tok_cfg["img_layers"]), (tok_cfg, info["layers"])
+        features.TOKEN_CFG = tok_cfg
+        print("token states:", tok_cfg, flush=True)
     for cond in todo:
         rows = load_rows(a.table, views, a.limit, cond, a.empty_dir, a.constant_instruction, a.keep_case)
         print(f"== {a.model} / {cond}: {len(rows)} rows", flush=True)
         feats = collect(rows, run, reference, a.check)
+        tok = {k: feats.pop(k) for k in [k for k in feats if k.startswith("tok_")]}
+        if tok:   # per-token states: own file (not matched by the probe-training glob), same row order + metadata
+            tpath = Path(a.token_dir) / f"{a.model}__{cond}.npz"
+            tpath.parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(str(tpath) + ".tmp.npz", **tok, layers=np.array(tok_cfg["layers"]), img_layers=np.array(tok_cfg["img_layers"]),
+                                img_pool=a.img_pool, text=np.array([r["text"] for r in rows]),
+                                **{k: np.array([str(r.get(k)) for r in rows]) for k in META_FIELDS})
+            Path(str(tpath) + ".tmp.npz").replace(tpath)
+            print("saved", tpath, {k: v.shape for k, v in tok.items()}, flush=True)
         out = outs[cond]
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         tmp = out + ".tmp.npz"   # written whole, then renamed: an interrupted run never leaves a half file that --redo-less reruns would skip

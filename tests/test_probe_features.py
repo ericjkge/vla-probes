@@ -92,6 +92,27 @@ def test_collect_plumbing():
     assert all(v.shape == (6, L + 1, d) and v.dtype == np.float16 for v in feats.values())
 
 
+def test_token_states():
+    """per-token states: shapes, 2x2 patch pooling is a true block mean, padded stacking keeps row lengths, pooled outputs are unchanged."""
+    import features
+    L, d, T = 4, 8, 2 + 256 + 256 + 9
+    H = np.random.RandomState(0).randn(L + 1, T, d).astype(np.float32)
+    sp = Spans(n_tokens=T, img={"agentview": (0, 256), "wrist": (256, 512)}, instr=(513, 513 + 6))
+    t = features.token_slices(H, sp, [0, 2, 4], [1, 3], 2)
+    assert t["tok_instr"].shape == (3, 6, d) and np.array_equal(t["tok_instr"], H[[0, 2, 4], 513:519])
+    assert t["tok_img_agentview"].shape == (2, 64, d) and t["tok_img_wrist"].shape == (2, 64, d)
+    g = H[1, 0:256].reshape(16, 16, d)   # patch (0,0) of the pooled grid = mean of the 2x2 block in the top-left corner
+    assert np.allclose(t["tok_img_agentview"][0, 0], g[:2, :2].mean((0, 1)), atol=1e-6)
+    assert np.allclose(t["tok_img_agentview"][0, 9], g[2:4, 2:4].mean((0, 1)), atol=1e-6)   # row 1, col 1 of the 8 x 8 grid
+    features.TOKEN_CFG = None
+    assert set(features.pool_all(H, sp)) == set(pool(H, sp))
+    features.TOKEN_CFG = dict(layers=[0, 4], img_layers=[], img_pool=2)
+    try: assert set(features.pool_all(H, sp)) == set(pool(H, sp)) | {"tok_instr"}
+    finally: features.TOKEN_CFG = None
+    a = [np.ones((2, n, d), np.float16) * n for n in (3, 5)]
+    S = EA.stack_padded(a); assert S.shape == (2, 2, 5, d) and S[0, :, 3:].sum() == 0 and (S[1] == 5).all()
+
+
 def test_hidden_capture():
     try: import torch
     except ImportError: print("  (torch not installed: HiddenCapture test skipped)"); return

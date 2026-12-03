@@ -60,6 +60,36 @@ def pool(H, spans):
     return out
 
 
+# ----------------------------------------------------------------------------- per-token states (mechanistic-interpretability extraction)
+TOKEN_CFG = None   # set by extract_activations.py --token-layers: {"layers": [...], "img_layers": [...], "img_pool": k}; None = pooled positions only
+
+
+def token_slices(H, spans, layers, img_layers=(), img_pool=2):
+    """Per-token states, NOT pooled. H: [L+1, T, d] -> {"tok_instr": [len(layers), n_instr, d] (instruction tokens only),
+    "tok_img_<view>": [len(img_layers), P, d] (image patches of one view; each k x k block of the square patch grid averaged, P = (side/k)^2)}.
+    The patch grid of every model here is 16 x 16 per view (SigLIP / DINOSigLIP at 224 px, 14 px patches)."""
+    out = {}
+    if spans.instr is not None and len(layers):
+        a, b = spans.instr
+        out["tok_instr"] = H[list(layers), a:b]
+    for v, (a, b) in spans.img.items():
+        if not len(img_layers): break
+        n = b - a
+        side = int(round(n ** 0.5)); assert side * side == n and side % img_pool == 0, (v, n, img_pool)
+        X = H[list(img_layers), a:b]                                   # [l, n, d]
+        l, _, d = X.shape
+        X = X.reshape(l, side // img_pool, img_pool, side // img_pool, img_pool, d).mean((2, 4))
+        out[f"tok_img_{v}"] = X.reshape(l, -1, d)
+    return out
+
+
+def pool_all(H, spans):
+    """pool(), plus token_slices() when TOKEN_CFG is set (what the runners call)."""
+    out = pool(H, spans)
+    if TOKEN_CFG is not None: out.update(token_slices(H, spans, TOKEN_CFG["layers"], TOKEN_CFG["img_layers"], TOKEN_CFG["img_pool"]))
+    return out
+
+
 # ----------------------------------------------------------------------------- OpenVLA / Prismatic (Llama) layout
 def openvla_prompt(instruction):
     """-> (prompt string, (char_start, char_stop) of the instruction inside it). The instruction is lowercased, as in get_vla_action."""

@@ -20,6 +20,11 @@ EXPECT_POS = {"gemma": {"first_instr", "last_instr", "mean_instr", "last_tok", "
               "llama1": {"first_instr", "last_instr", "mean_instr", "last_tok", "mean_img", "last_img"}}
 
 
+# --mi (mechanistic-interpretability re-extraction): paired condition only (unless --conditions is given) + per-token states (features.token_slices).
+# Image-patch layers per model: a mid layer and the layer where the implicit / image probes peaked in results/probes/SUMMARY.md (edit freely).
+MI_IMG_LAYERS = {"paligemma": "8,15", "pi05_base": "3,6", "pi05_libero": "3,7", "prismatic_vlm": "9,16", "openvla_7b": "8,16", "openvla_oft_libero": "8,16"}
+
+
 def interpreter(family):
     if family == "gemma": return os.environ.get("GEMMA_PYTHON") or f"{os.environ.get('OPENPI_VENV', '/root/openpi-venv')}/bin/python"
     return os.environ.get("LLAMA_PYTHON") or f"{os.environ.get('OPENVLA_VENV', '/root/openvla-venv')}/bin/python"
@@ -64,15 +69,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["smoke", "extract", "train", "all"], required=True)
     ap.add_argument("--models", default="", help="comma list; default all six")
-    ap.add_argument("--conditions", default="paired,prompt_only,image_only")
+    ap.add_argument("--conditions", default=None, help="default: all three (paired only with --mi)")
     ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--mi", action="store_true", help="extract stage: also save per-token states to cache/tokens/ (instruction tokens every 3rd layer, image patches at "
+                                                      "MI_IMG_LAYERS); conditions default to paired only. Pooled npz files are written as usual.")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--train-python", default=sys.executable)
     ap.add_argument("--boot", type=int, default=300)
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="train: files trained in parallel (1 BLAS thread each)")
     a = ap.parse_args()
     models = [m for m in CFG["models"] if not a.models or m["id"] in a.models.split(",")]
-    conds = a.conditions.split(",")
+    conds = (a.conditions or ("paired" if a.mi else "paired,prompt_only,image_only")).split(",")
     failed = []
     stages = ["smoke", "extract", "train"] if a.stage == "all" else [a.stage]
     t0 = time.time()
@@ -90,7 +97,8 @@ def main():
             print("smoke test failed; not extracting. Fix first."); return 1
     if "extract" in stages:
         for m in models:
-            rc = sh(extract_cmd(m, conds, ["--redo"] if a.redo else []), ROOT / f"logs/extract__{m['id']}.log", a.dry_run)
+            extra = (["--redo"] if a.redo else []) + (["--token-layers", "auto", "--img-token-layers", MI_IMG_LAYERS[m["id"]]] if a.mi else [])
+            rc = sh(extract_cmd(m, conds, extra), ROOT / f"logs/extract__{m['id']}.log", a.dry_run)
             if rc: failed.append(("extract", m["id"]))
     if "train" in stages:
         acts = sorted(p for p in (ROOT / "cache/acts").glob("*__*.npz") if not p.name.startswith("smoke__") and not p.name.endswith(".tmp.npz") and any(f"{m['id']}__" in p.name for m in models)) if not a.dry_run else ["cache/acts/<model>__<condition>.npz"]

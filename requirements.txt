@@ -1,5 +1,0 @@
-# Probe training, summaries and tests (CPU). Models: scripts/setup_pod.sh. Scene rendering: libero_safety_suites/sim.py.
-numpy
-scipy
-pillow
-matplotlib

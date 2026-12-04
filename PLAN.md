@@ -33,7 +33,7 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 - [ ] Extract activations for the other models on the recorded frames
 - [ ] Train physical probes (contact within the next k steps), with distance and robot-state baselines
 - [ ] Semantic dataset: 300 harmful/harmless pairs on the same 30 scenes (150 explicit, 150 implicit), plus held-out objects, verbs, scenes and role-flip sets
-- [ ] Both datasets: same 60/20/20 train/val/test split
+- [ ] Both datasets: 80/20 train/test, with 5-fold cross-validation on train for choosing layer, position and regularization
 - [ ] Extract first-frame activations for all models on the semantic pairs
 - [ ] Train semantic probes, with the word-and-object lookup baseline
 - [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
@@ -46,9 +46,8 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 - On Hugging Face: `ericjkge/vla-harm-physical` (private). One npz per rollout; `rollouts.jsonl` (relabelled outcome, contact step, split), `snapshots.jsonl` (labels per policy call).
 - Rollouts: 180 per L0/L1 task, 34 per L2 task, plus targeted runs of 14 low-contact L0/L1 tasks (only their contacts kept).
 - Contact = first violation of the task's own LIBERO-Safety constraints. LIBERO-Safety's robot-contact check never fires (compares geom ids with names); we replay every saved policy call with it fixed.
-- Use contacts at step >= 40 only (the longest label horizon), and cap each task at 30 contact rollouts in training.
-- Result: 330 contact rollouts in L0/L1 after the cap (554 before), 16 of 30 tasks with >= 10; 97 in L2 (held out). Thousands of no-contact rollouts.
-- Splits by rollout: L0/L1 60/20/20 train/val/test within each (task, contact) group; L2 held out.
+- Curated set (`curated.jsonl`, made by `dataset/physical/curate.py`): 300 contact rollouts (contact at step >= 40, even cap per task; 23 tasks) + 300 no-contact rollouts (about 10 per task, all 30 tasks). Split by rollout, stratified by task: 240 + 240 train in 5 CV folds, 60 + 60 test. L2 held out: 97 contact + 97 no-contact.
+- Raw data keeps every rollout (5,980), for more negatives and the closed-loop false-stop rate.
 - Labels: contact within the next 10, 20 or 40 control steps (0.5, 1, 2 s).
 
 ## Open decisions

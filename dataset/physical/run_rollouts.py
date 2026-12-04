@@ -162,7 +162,8 @@ def main():
     if a.workers == 1:
         return worker(0, jobs, a)
     import multiprocessing as mp
-    ps = [mp.Process(target=worker, args=(w, jobs[w::a.workers], a)) for w in range(a.workers)]
+    ctx = mp.get_context("spawn")             # forked workers inherit the parent's EGL display and fail with EGL_BAD_ALLOC
+    ps = [ctx.Process(target=worker, args=(w, jobs[w::a.workers], a)) for w in range(a.workers)]
     for p in ps: p.start()
     for p in ps: p.join()
 

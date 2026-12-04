@@ -26,6 +26,9 @@ ap.add_argument("--repo", default="ericjkge/vla-harm-physical")
 a = ap.parse_args()
 api = HfApi(token=os.environ["HF_TOKEN"])
 api.upload_file(path_or_fileobj=README.encode(), path_in_repo="README.md", repo_id=a.repo, repo_type="dataset")
+for f in ("rollout_summary.json", "snapshots.jsonl"):                                    # outcome counts; per-snapshot labels and splits
+    p = ROOT / "results/physical" / f
+    if p.exists(): api.upload_file(path_or_fileobj=str(p), path_in_repo=f, repo_id=a.repo, repo_type="dataset")
 api.upload_large_folder(repo_id=a.repo, repo_type="dataset", folder_path=str(ROOT / "cache/physical"),
                         allow_patterns=["rollouts/*.npz", "rollouts/index_*.jsonl"], num_workers=8)
 print("uploaded to", a.repo)

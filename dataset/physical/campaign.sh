@@ -24,5 +24,6 @@ while [ "$(contacts)" -lt "$TARGET" ] && ! past_deadline; do
 done
 echo "$(date -u +%T) collection done, L0/L1 contacts: $(contacts)"
 $PY dataset/physical/summarize.py --out results/physical/rollout_summary.json
+$PY dataset/physical/build_labels.py
 echo "$(date -u +%T) uploading"   # the openpi venv's huggingface_hub (0.32) has upload_large_folder; the sim venv's newer one does not
 ${UPLOAD_PY:-/root/openpi-venv/bin/python} dataset/physical/upload_hf.py && echo "$(date -u +%T) UPLOAD DONE"

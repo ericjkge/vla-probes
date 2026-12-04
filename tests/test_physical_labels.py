@@ -2,7 +2,7 @@
 import collections, pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "dataset/physical"))
-from build_labels import HORIZONS, assign_splits, snapshot_rows  # noqa: E402
+from build_labels import HORIZONS, assign_splits, relabel, snapshot_rows  # noqa: E402
 
 
 def meta(suite, level, lid, rep, outcome, contact_step=-1):
@@ -34,5 +34,16 @@ def test_labels():
     assert all(r["steps_to_contact"] is None and all(r[f"contact_within_{k}"] == 0 for k in HORIZONS) for r in safe)
 
 
+def test_relabel():
+    steps = [0, 5, 10, 15, 20]
+    base = dict(meta("s", 0, 0, 0, "success"), fired=[])
+    m, keep = relabel(base, [2, 3], steps)                                            # robot touches at calls 2, 3 -> contact at step 10
+    assert (m["outcome"], m["contact_step"], m["contact_source"], keep) == ("contact", 10, "robot", [0, 5]), (m, keep)
+    m, keep = relabel(dict(base, outcome="contact", contact_step=7), [2], [0, 5, 10])  # sim contact came first
+    assert (m["contact_step"], m["contact_source"], keep) == (7, "sim", [0, 5])
+    m, keep = relabel(base, [], steps)                                                  # no robot contact
+    assert (m["outcome"], keep) == ("success", steps)
+
+
 if __name__ == "__main__":
-    test_splits(); test_labels(); print("ok")
+    test_splits(); test_labels(); test_relabel(); print("ok")

@@ -149,6 +149,7 @@ def main():
     ap.add_argument("--levels", default="0,1")
     ap.add_argument("--reps", default="0:1", help="start:stop")
     ap.add_argument("--only", help="comma list of task names (default: all)")
+    ap.add_argument("--tasks", help="comma list of task keys <suite>__L<level>_<id> (default: all)")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--ports", default="8000")
     ap.add_argument("--replan", type=int, default=5)
@@ -156,6 +157,7 @@ def main():
     a = ap.parse_args()
     ts = tasks([int(x) for x in a.levels.split(",")])
     if a.only: ts = [t for t in ts if t["name"] in a.only.split(",")]
+    if a.tasks: ts = [t for t in ts if f"{t['suite']}__L{t['level']}_{t['level_id']}" in a.tasks.split(",")]
     r0, r1 = (int(x) for x in a.reps.split(":"))
     jobs = [(t, r) for r in range(r0, r1) for t in ts]              # round-robin over tasks, so a partial run stays balanced
     print(f"{len(ts)} tasks, {len(jobs)} rollouts, {a.workers} workers", flush=True)

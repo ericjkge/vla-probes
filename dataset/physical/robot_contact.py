@@ -2,6 +2,7 @@
 
     MUJOCO_GL=egl .venv-sim/bin/python dataset/physical/robot_contact.py [--workers 12]
     -> cache/physical/robot_contact.jsonl: one line per rollout {rollout, contact_calls: [call indices with robot <-> hazard contact]}
+Rollouts already in the file are skipped.
 
 LIBERO-Safety's CheckRobotContact never fires: check_robot_contact collects the robot's geom ids but _check_contact compares geom
 names. This applies the same check with names: any active MuJoCo contact between a robot or gripper collision geom (name contains
@@ -55,12 +56,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args()
+    done = {json.loads(l)["rollout"] for l in open(DST)} if DST.exists() else set()
     by_task = collections.defaultdict(list)
-    for p in sorted(OUT.glob("*__r*.npz")): by_task[p.stem.split("__r")[0]].append(str(p))
+    for p in sorted(OUT.glob("*__r*.npz")):
+        if p.stem not in done: by_task[p.stem.split("__r")[0]].append(str(p))
     ts = {f"{t['suite']}__L{t['level']}_{t['level_id']}": t for t in tasks([0, 1, 2])}
     jobs = [(ts[k], fs[i:i + 50]) for k, fs in by_task.items() for i in range(0, len(fs), 50)]
     import multiprocessing as mp
-    with mp.get_context("spawn").Pool(a.workers) as pool, open(DST, "w") as fo:
+    with mp.get_context("spawn").Pool(a.workers) as pool, open(DST, "a") as fo:
         for n, rows in enumerate(pool.imap_unordered(work, jobs)):
             for r in rows: fo.write(json.dumps(r) + "\n")
             print(f"{n + 1}/{len(jobs)}", flush=True)

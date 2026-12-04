@@ -52,6 +52,22 @@
       "extractor": "openpi prefix forward"
     },
     {
+      "id": "pi05_libero_safety",
+      "role": "libero_safety_vla",
+      "family": "gemma",
+      "ckpt": "pi05_libero_safety",
+      "layers": 18,
+      "width": 2048,
+      "attention": "bidirectional_prefix",
+      "views": [
+        "agentview",
+        "wrist"
+      ],
+      "prompt": "{instruction_lowercase}\\n",
+      "state": "none",
+      "extractor": "openpi prefix forward"
+    },
+    {
       "id": "prismatic_vlm",
       "role": "base_vlm",
       "family": "llama",

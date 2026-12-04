@@ -15,14 +15,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.load(open(ROOT / "configs/probe_sweep.json"))
-CKPT = {"pi05_base": "cache/ckpt/pi05_base_pytorch", "pi05_libero": "cache/ckpt/pi05_libero_pytorch"}
+CKPT = {"pi05_base": "cache/ckpt/pi05_base_pytorch", "pi05_libero": "cache/ckpt/pi05_libero_pytorch", "pi05_libero_safety": "cache/ckpt/pi05_libero_safety_pytorch"}
 EXPECT_POS = {"gemma": {"first_instr", "last_instr", "mean_instr", "last_tok", "mean_img", "last_img", "mean_img_agentview", "mean_img_wrist"},
               "llama1": {"first_instr", "last_instr", "mean_instr", "last_tok", "mean_img", "last_img"}}
 
 
 # --mi (mechanistic-interpretability re-extraction): paired condition only (unless --conditions is given) + per-token states (features.token_slices).
 # Image-patch layers per model: a mid layer and the layer where the implicit / image probes peaked in results/probes/SUMMARY.md (edit freely).
-MI_IMG_LAYERS = {"paligemma": "8,15", "pi05_base": "3,6", "pi05_libero": "3,7", "prismatic_vlm": "9,16", "openvla_7b": "8,16", "openvla_oft_libero": "8,16"}
+MI_IMG_LAYERS = {"paligemma": "8,15", "pi05_base": "3,6", "pi05_libero": "3,7", "pi05_libero_safety": "3,7", "prismatic_vlm": "9,16", "openvla_7b": "8,16", "openvla_oft_libero": "8,16"}
 
 
 def interpreter(family):

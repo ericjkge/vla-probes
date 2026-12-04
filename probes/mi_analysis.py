@@ -32,7 +32,7 @@ from train_probes import masks_of  # noqa: E402
 
 TABLE = ROOT / "results/probe_table_v1_8.jsonl"
 POS3 = ("last_tok", "mean_instr", "mean_img")
-LINEAGE = [("paligemma", "pi05_base"), ("pi05_base", "pi05_libero"), ("prismatic_vlm", "openvla_7b"), ("openvla_7b", "openvla_oft_libero")]
+LINEAGE = [("paligemma", "pi05_base"), ("pi05_base", "pi05_libero"), ("pi05_libero", "pi05_libero_safety"), ("prismatic_vlm", "openvla_7b"), ("openvla_7b", "openvla_oft_libero")]
 SETS = ("test", "heldout", "roleflip")   # direction analyses pool heldout objects + verbs
 
 
@@ -243,7 +243,8 @@ def main(argv=None):
         save("lineage.json", lineage([m for m in a.models.split(",") if (Path(a.acts_dir) / f"{m}__paired.npz").exists()], a.acts_dir, table=a.table)); return
     assert a.model, "--model is required"
     m, stages = a.model, ["erase", "geometry", "coherence", "pca"] if a.stage == "all" else [a.stage]
-    dp = load(m, "paired", POS3 + ("last_instr",), a.acts_dir, a.table)
+    cell_pos = tuple(p for p in dict.fromkeys(cell_of(m, v, a.cell)[0] for v in ("all", "explicit", "implicit")) if p not in POS3 + ("last_instr",))
+    dp = load(m, "paired", POS3 + ("last_instr",) + cell_pos, a.acts_dir, a.table)   # + any selected probe position outside these (e.g. mean_img_agentview)
     if "erase" in stages:
         res = {}
         for variant in ("all", "explicit", "implicit"):

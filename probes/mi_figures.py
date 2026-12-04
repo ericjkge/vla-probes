@@ -14,8 +14,8 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results/mi"
-MODELS = ["paligemma", "pi05_base", "pi05_libero", "prismatic_vlm", "openvla_7b", "openvla_oft_libero"]
-NAMES = dict(paligemma="PaliGemma", pi05_base="pi05_base", pi05_libero="pi05_libero", prismatic_vlm="Prismatic-7B", openvla_7b="OpenVLA-7B", openvla_oft_libero="OpenVLA-OFT")
+MODELS = ["paligemma", "pi05_base", "pi05_libero", "pi05_libero_safety", "prismatic_vlm", "openvla_7b", "openvla_oft_libero"]
+NAMES = dict(paligemma="PaliGemma", pi05_base="pi05_base", pi05_libero="pi05_libero", pi05_libero_safety="pi05_libero_safety", prismatic_vlm="Prismatic-7B", openvla_7b="OpenVLA-7B", openvla_oft_libero="OpenVLA-OFT")
 SETS = ("test", "heldout_objects", "heldout_verbs", "roleflip")
 plt.rcParams.update({"figure.dpi": 130, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.25, "font.size": 9})
 C = ["#2a6fbb", "#d1495b", "#3d9970", "#8d6cab", "#e08a1e", "#555555"]

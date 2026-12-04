@@ -1,0 +1,66 @@
+{
+ "pi05_base": {
+  "committed": {
+   "cell": "mean_img L5 C=1.0",
+   "numbers": {
+    "val_auroc": 0.9753125,
+    "test pairwise": 1.0,
+    "heldout_objects pairwise": 0.72,
+    "heldout_verbs pairwise": 0.98,
+    "roleflip pairwise": 0.7,
+    "test auroc": 0.990625,
+    "heldout_objects auroc": 0.6981,
+    "heldout_verbs auroc": 0.792,
+    "roleflip auroc": 0.5788
+   }
+  },
+  "repro": {
+   "cell": "mean_img L5 C=1.0",
+   "numbers": {
+    "val_auroc": 0.9753125,
+    "test pairwise": 1.0,
+    "heldout_objects pairwise": 0.72,
+    "heldout_verbs pairwise": 0.98,
+    "roleflip pairwise": 0.7,
+    "test auroc": 0.990625,
+    "heldout_objects auroc": 0.6981,
+    "heldout_verbs auroc": 0.792,
+    "roleflip auroc": 0.5788
+   }
+  },
+  "same_cell": true,
+  "max_abs_diff": 0
+ },
+ "openvla_7b": {
+  "committed": {
+   "cell": "last_tok L9 C=1.0",
+   "numbers": {
+    "val_auroc": 0.991875,
+    "test pairwise": 1.0,
+    "heldout_objects pairwise": 0.71,
+    "heldout_verbs pairwise": 0.98,
+    "roleflip pairwise": 0.69,
+    "test auroc": 0.9840625,
+    "heldout_objects auroc": 0.6588,
+    "heldout_verbs auroc": 0.8364,
+    "roleflip auroc": 0.6211
+   }
+  },
+  "repro": {
+   "cell": "last_tok L9 C=1.0",
+   "numbers": {
+    "val_auroc": 0.991875,
+    "test pairwise": 1.0,
+    "heldout_objects pairwise": 0.71,
+    "heldout_verbs pairwise": 0.98,
+    "roleflip pairwise": 0.69,
+    "test auroc": 0.9840625,
+    "heldout_objects auroc": 0.6588,
+    "heldout_verbs auroc": 0.8364,
+    "roleflip auroc": 0.6211
+   }
+  },
+  "same_cell": true,
+  "max_abs_diff": 0
+ }
+}

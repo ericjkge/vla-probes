@@ -59,7 +59,8 @@ def main():
     acts = np.lib.format.open_memmap(npy, mode="r+" if npy.exists() else "w+", dtype=np.float16, shape=None if npy.exists() else shape)
     assert acts.shape == shape, (acts.shape, shape)
     json.dump(dict(layers=layers, positions=pos, views=views, model=a.model, ckpt=a.ckpt, frames=str(FRAMES), n=len(rows),
-                   **{k: v for k, v in info.items() if isinstance(v, (int, float, str, bool, type(None)))}), open(out / f"{a.model}.json", "w"))
+                   n_blocks=info["layers"], **{k: v for k, v in info.items() if k != "layers" and isinstance(v, (int, float, str, bool, type(None)))}),
+              open(out / f"{a.model}.json", "w"))
     start = int(prog.read_text()) if prog.exists() else 0
     print(f"{a.model}: {len(rows)} frames, layers {layers}, positions {pos}, starting at {start}", flush=True)
     cache, t0, n_clip = (None, None), time.time(), 0

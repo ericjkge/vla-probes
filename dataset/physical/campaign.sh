@@ -10,7 +10,9 @@ export MUJOCO_GL=egl HF_TOKEN=${HF_TOKEN:-$(cat /root/.hf_token)}
 PY=.venv-sim/bin/python
 RUN="$PY dataset/physical/run_rollouts.py --workers ${WORKERS:-12} --ports 8000,8100"
 DEADLINE=${DEADLINE:-12:30}; TARGET=${TARGET:-300}
-past_deadline() { [ "$(date -u +%H%M)" \> "${DEADLINE/:/}" ] || [ "$(df -BG --output=avail / | tail -1 | tr -dc 0-9)" -lt 15 ]; }   # or < 15 GB disk left
+past_deadline() {   # cache/physical/DEADLINE (HH:MM), if present, overrides $DEADLINE, so the deadline can be moved while running; or < 15 GB disk left
+  local d=$DEADLINE; [ -f cache/physical/DEADLINE ] && d=$(cat cache/physical/DEADLINE)
+  [ "$(date -u +%H%M)" \> "${d/:/}" ] || [ "$(df -BG --output=avail / | tail -1 | tr -dc 0-9)" -lt 15 ]; }
 contacts() { cat cache/physical/rollouts/index_*.jsonl 2>/dev/null | $PY -c "
 import sys, json; rows = {}
 for l in sys.stdin: r = json.loads(l); rows[(r['suite'], r['level'], r['level_id'], r['rep'])] = r

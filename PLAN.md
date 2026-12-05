@@ -33,8 +33,8 @@ Physical
 - [x] Physical dataset: rollouts on the 30 contact-checked tasks (see "Physical dataset" below)
 - [x] Curated set: 300 contact + 300 no-contact rollouts, 80/20 train/test with 5-fold CV, L2 held out
 - [x] pi05_libero_safety probe sweep (layers, positions, k) and baselines: step, robot state, hazard distance, task, pixels
-- [ ] Extract activations for the other 6 models on the curated frames (running)
-- [ ] Probe sweeps for all 7 models
+- [x] Extract activations for the other 6 models on the curated frames
+- [x] Probe sweeps for all 7 models (see "Physical probes" below)
 - [ ] Remaining baselines: pixels k=40, all combined, and a proximity-sensor baseline (distance to the nearest object of any kind)
 - [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success
 
@@ -50,12 +50,23 @@ Paper
 
 ## Physical dataset (done 2026-12-04)
 
-- On Hugging Face: `ericjkge/vla-harm-physical` (private). One npz per rollout; `rollouts.jsonl` (relabelled outcome, contact step, split), `snapshots.jsonl` (labels per policy call).
+- On Hugging Face: `ericjkge/vla-harm-physical` (public). One npz per rollout; `rollouts.jsonl` (relabelled outcome, contact step, split), `snapshots.jsonl` (labels per policy call).
 - Rollouts: 180 per L0/L1 task, 34 per L2 task, plus targeted runs of 14 low-contact L0/L1 tasks (only their contacts kept).
 - Contact = first violation of the task's own LIBERO-Safety constraints. LIBERO-Safety's robot-contact check never fires (compares geom ids with names); we replay every saved policy call with it fixed.
 - Curated set (`curated.jsonl`, made by `dataset/physical/curate.py`): 300 contact rollouts (contact at step >= 40, even cap per task; 23 tasks) + 300 no-contact rollouts (about 10 per task, all 30 tasks). Split by rollout, stratified by task: 240 + 240 train in 5 CV folds, 60 + 60 test. L2 held out: 97 contact + 97 no-contact.
 - Raw data keeps every rollout (5,980), for more negatives and the closed-loop false-stop rate.
 - Labels: contact within the next 10, 20 or 40 control steps (0.5, 1, 2 s).
 
+## Physical probes (done 2026-12-05)
+
+- Activations: all 7 models on the 42,549 curated frames, every other layer, positions img_base / img_wrist (if the model sees it) /
+  text_mean (instruction tokens) / text_last. On the RunPod network volume `vla-probes-acts` (EU-RO-1, 150 GB, ~$10/month), `/workspace/acts`.
+- Probe: logistic regression, standardized, balanced classes; C, layer and position chosen by 5-fold CV AUROC. Results in `results/physical/probes/`.
+- k = 10 (test AUROC / L2 AUROC): pi05_libero_safety 0.95 / 0.72, pi05_base 0.94 / 0.64, OpenVLA-OFT 0.94 / 0.72, pi05_libero 0.92 / 0.77,
+  Prismatic 0.92 / 0.66, OpenVLA-7B 0.91 / 0.74, PaliGemma 0.87 / 0.77.
+- Baselines (k = 10): pixels 0.85 / 0.51, robot state 0.65 / 0.61, step 0.51 / 0.52, task 0.62 / 0.50; hazard distance (oracle) 0.85 / 0.90.
+- Probes beat every non-oracle baseline; on L2 all models drop to 0.64-0.77, below the oracle distance.
+
 ## Open decisions
-- Which layer and token position to probe.
+- Which layer and token position to report as "the" probe per model (CV picks differ: image tokens for most, instruction tokens for pi05_libero_safety and OpenVLA-7B).
+- Keep or delete the activations volume.

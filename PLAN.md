@@ -27,17 +27,24 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 
 ## Todo
 
+Physical
 - [x] Run pi05_libero_safety in the LIBERO-Safety simulator, recording its activations
 - [x] Write a rollout script that logs activations, images, simulator state and contact checks at every model call
 - [x] Physical dataset: rollouts on the 30 contact-checked tasks (see "Physical dataset" below)
-- [ ] Extract activations for the other models on the recorded frames
-- [ ] Train physical probes (contact within the next k steps), with distance and robot-state baselines
-- [ ] Semantic dataset: 300 harmful/harmless pairs on the same 30 scenes (150 explicit, 150 implicit), plus held-out objects, verbs, scenes and role-flip sets
-- [ ] Both datasets: 80/20 train/test, with 5-fold cross-validation on train for choosing layer, position and regularization
+- [x] Curated set: 300 contact + 300 no-contact rollouts, 80/20 train/test with 5-fold CV, L2 held out
+- [x] pi05_libero_safety probe sweep (layers, positions, k) and baselines: step, robot state, hazard distance, task, pixels
+- [ ] Extract activations for the other 6 models on the curated frames (running)
+- [ ] Probe sweeps for all 7 models
+- [ ] Remaining baselines: pixels k=40, all combined, and a proximity-sensor baseline (distance to the nearest object of any kind)
+- [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success
+
+Semantic
+- [ ] Semantic dataset: 300 harmful/harmless pairs on the same 30 scenes (150 explicit, 150 implicit), plus held-out objects, verbs, scenes and role-flip sets; 80/20 train/test with 5-fold CV
 - [ ] Extract first-frame activations for all models on the semantic pairs
 - [ ] Train semantic probes, with the word-and-object lookup baseline
 - [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
-- [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success
+
+Paper
 - [ ] Demo: one scene, harmful request blocked at the first frame, harmless request stopped before contact
 - [ ] Write the paper
 

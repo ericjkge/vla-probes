@@ -9,14 +9,19 @@ Feature sets (per frame, from the rollout files):
   dist      minimum distance robot <-> hazard objects (simulator geometry; convex hulls for meshes)
   task      one-hot task (suite, level, task id); L2 tasks are unseen, so it carries nothing there
   pixels    the base camera image the policy saw, 16x16 RGB (768 values)
-  all       step + state + dist + task
+  proximity distance to the nearest object of any kind (probes/physical/proximity.py): what a proximity sensor on the arm reports
+  all       step + state + dist + task (uses the oracle hazard distance)
+  real      step + state + proximity + pixels: everything a real robot has, without the VLA
+Results are merged into an existing baselines.json; --only reruns a subset.
 """
 import argparse, io, json, pathlib, sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "probes/physical"))
-from train import CS, HORIZONS, fit_score  # noqa: E402
+from train import HORIZONS, fit_score  # noqa: E402
+
+CS = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)   # covers both the sklearn (1e-3..1) and GPU (1e-4..1e-1) probe grids
 
 RAW = ROOT / "cache/physical/rollouts"
 FRAMES = ROOT / "cache/physical/probe/frames.jsonl"
@@ -42,20 +47,25 @@ def features(rows):
         img = Image.open(io.BytesIO(c["img_base"][i].tobytes())).convert("RGB").resize((16, 16), Image.BILINEAR)
         F["pixels"].append(np.asarray(img, np.float32).ravel() / 255)
     F = {k: np.asarray(v, np.float32) for k, v in F.items()}
+    F["proximity"] = np.load(ROOT / "cache/physical/probe/proximity.npy")[:, None].astype(np.float32)
     F["all"] = np.concatenate([F[k] for k in ("step", "state", "dist", "task")], 1)
+    F["real"] = np.concatenate([F[k] for k in ("step", "state", "proximity", "pixels")], 1)
     return F
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "results/physical/probes"))
+    ap.add_argument("--only", help="comma list of feature sets (default: all of them)")
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(FRAMES)]
     F = features(rows)
     sp = np.array([r["split"] for r in rows]); fold = np.array([r["fold"] if r["fold"] is not None else -1 for r in rows])
     tr = sp == "train"
-    res = {}
+    path = pathlib.Path(a.out) / "baselines.json"
+    res = json.load(open(path)) if path.exists() else {}
     for name, X in F.items():
+        if a.only and name not in a.only.split(","): continue
         for k in HORIZONS:
             y = np.array([r[f"contact_within_{k}"] for r in rows])
             cv = {}
@@ -68,8 +78,8 @@ def main():
             res[f"{name}_k{k}"] = dict(features=name, k=k, C=C, dims=X.shape[1], cv_auroc=float(cv[C][0]), cv_auprc=float(cv[C][1]),
                                        test_auroc=float(test[0]), test_auprc=float(test[1]), heldout_auroc=float(held[0]), heldout_auprc=float(held[1]))
             print(f"{name:7s} k={k:2d}  cv {cv[C][0]:.3f}  test {test[0]:.3f} / {test[1]:.3f}  L2 {held[0]:.3f} / {held[1]:.3f}", flush=True)
-    pathlib.Path(a.out).mkdir(parents=True, exist_ok=True)
-    json.dump(res, open(pathlib.Path(a.out) / "baselines.json", "w"), indent=1)
+            pathlib.Path(a.out).mkdir(parents=True, exist_ok=True)
+            json.dump(res, open(path, "w"), indent=1)
 
 
 if __name__ == "__main__":

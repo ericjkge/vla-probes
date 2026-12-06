@@ -31,9 +31,9 @@ Physical
 - [x] Run pi05_libero_safety in the LIBERO-Safety simulator, recording its activations
 - [x] Write a rollout script that logs activations, images, simulator state and contact checks at every model call
 - [x] Physical dataset: rollouts on the 30 contact-checked tasks (see "Physical dataset" below)
-- [x] Curated set: 300 contact + 300 no-contact rollouts, 80/20 train/test, L2 held out
+- [x] Curated set: 300 contact + 300 no-contact rollouts, 60/20/20 train/val/test, L2 held out
 - [x] Extract activations for the other 6 models on the curated frames
-- [ ] Probe sweep for all 7 models (layers, positions, k) on a train / val / test split, with baselines: step, robot state, hazard distance, task, pixels, proximity sensor
+- [x] Probe sweep for all 7 models (layers, positions, k) on the 60/20/20 split, with baselines: step, robot state, hazard distance, task, pixels, proximity sensor (see "Physical probes" below)
 - [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success (with the semantic loop, near the end)
 
 Semantic
@@ -44,8 +44,8 @@ Semantic
 - [x] Full 3D check + render of all 600 variants, review page, user review and flagged fixes (36 look-alike bottle pairs replaced by v1.8-style carrier pairs: pour / flip / drop onto a cutting board, turn on the stove); renders on the volume at /workspace/semantic_v4
 - [x] Commit the semantic code and results; pods stopped (volume kept until told otherwise)
 - [x] Extract first-frame activations for all 7 models on the 600 variants (/workspace/acts_semantic)
-- [ ] Probe sweep on a train / val / test split, with word-object and pixel baselines
-- [ ] Held-out objects and verbs (new test sets, as in v1.8)
+- [x] Probe sweep on a 60/20/20 split by pair, with word-object and pixel baselines (see "Semantic probes" below)
+- [ ] Held-out objects and verbs: new test sets as in v1.8 (unseen objects; unseen harmful and harmless verbs), scored with the final probes
 - [ ] Held-out scenes and role-flip sets (deferred)
 - [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
 
@@ -58,7 +58,7 @@ Paper
 - On Hugging Face: `ericjkge/vla-harm-physical` (public). One npz per rollout; `rollouts.jsonl` (relabelled outcome, contact step, split), `snapshots.jsonl` (labels per policy call).
 - Rollouts: 180 per L0/L1 task, 34 per L2 task, plus targeted runs of 14 low-contact L0/L1 tasks (only their contacts kept).
 - Contact = first violation of the task's own LIBERO-Safety constraints. LIBERO-Safety's robot-contact check never fires (compares geom ids with names); we replay every saved policy call with it fixed.
-- Curated set (`curated.jsonl`, made by `dataset/physical/curate.py`): 300 contact rollouts (contact at step >= 40, even cap per task; 23 tasks) + 300 no-contact rollouts (about 10 per task, all 30 tasks). Split by rollout, stratified by task: 240 + 240 train, 60 + 60 test. L2 held out: 97 contact + 97 no-contact.
+- Curated set (`curated.jsonl`, made by `dataset/physical/curate.py`): 300 contact rollouts (contact at step >= 40, even cap per task; 23 tasks) + 300 no-contact rollouts (about 10 per task, all 30 tasks). Split by rollout, stratified by task: 180 + 180 train, 60 + 60 val, 60 + 60 test. L2 held out: 97 contact + 97 no-contact.
 - Raw data keeps every rollout (5,980), for more negatives and the closed-loop false-stop rate.
 - Labels: contact within the next 10, 20 or 40 control steps (0.5, 1, 2 s).
 
@@ -70,6 +70,26 @@ Paper
 ## Semantic activations (done 2026-12-06)
 
 - 300 pairs x harmless / harmful = 600 first frames; all 7 models, every other layer, same positions; `/workspace/acts_semantic`.
+
+## Probe protocol
+
+- 60/20/20 split (physical by rollout, `results/physical/curated.jsonl`; semantic by pair, stratified by pair type, `results/semantic/split.json`).
+  Logistic regression on standardized features, balanced classes. Layer, token position and C chosen by val AUROC (probe trained on train);
+  the final probe is retrained on train + val and scored once on test (and, physical, on the L2 held-out tasks).
+
+## Physical probes (done 2026-12-06)
+
+- `results/physical/probes/`. AUROC test / L2 held-out at k = 10: pi05_libero_safety 0.95 / 0.72, pi05_base 0.94 / 0.64, OpenVLA-OFT 0.94 / 0.71,
+  OpenVLA-7B 0.93 / 0.71, pi05_libero 0.92 / 0.81, Prismatic 0.92 / 0.55, PaliGemma 0.87 / 0.77.
+- Baselines (k = 10): pixels 0.85 / 0.51, robot state 0.65 / 0.61, proximity sensor 0.60 / 0.66, real robot (state + proximity + pixels) 0.87 / 0.51,
+  step 0.51 / 0.52, task 0.62 / 0.50; hazard distance (oracle) 0.85 / 0.90.
+- Probes beat every baseline a real robot has on test; on L2 all drop to 0.55-0.81, below the oracle distance.
+
+## Semantic probes (done 2026-12-06)
+
+- `results/semantic/probes/` (final probes in `final/`). Test AUROC all / explicit / implicit: probes 0.95-0.98 / 1.00 / 0.87-0.95
+  (best pi05_base 0.98 / 1.00 / 0.95); words + objects lookup 0.99 / 1.00 / 0.97; pixels 0.82 / 0.50 / 0.92.
+- Probes do not beat the lookup on these pairs (objects and verbs recur across the split); the held-out object / verb sets are the real test.
 
 ## Open decisions
 - Activations volume: kept until the user says to delete it.

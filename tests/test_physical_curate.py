@@ -17,7 +17,7 @@ def test_curate():
                                      contact_source="sim" if contact else None))
     cur = curate(rows)
     c = collections.Counter((r["split"], r["label"]) for r in cur)
-    assert (c[("train", 1)], c[("test", 1)], c[("train", 0)], c[("test", 0)]) == (240, 60, 240, 60), c
+    assert [c[(sp, l)] for sp in ("train", "val", "test") for l in (1, 0)] == [180, 180, 60, 60, 60, 60], c
     assert c[("heldout", 1)] == c[("heldout", 0)] > 0
     assert len({r["rollout"] for r in cur}) == len(cur)                                # no rollout twice
     assert all(r["contact_step"] >= 40 for r in cur if r["label"] == 1)                 # only late contacts

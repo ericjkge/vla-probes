@@ -1,4 +1,4 @@
-"""The curated physical dataset: 300 contact + 300 no-contact L0/L1 rollouts (80/20 train/test), plus an L2 held-out set.
+"""The curated physical dataset: 300 contact + 300 no-contact L0/L1 rollouts (60/20/20 train/val/test), plus an L2 held-out set.
 
     python dataset/physical/curate.py [--rollouts results/physical/rollouts.jsonl] [--out results/physical/curated.jsonl]
 
@@ -6,7 +6,8 @@ Contact = a contact at control step >= 40 (the longest label horizon, so the pro
 task: the largest cap that keeps the total <= 300, then the remainder drawn at random from the tasks above the cap. No-contact = 300 spread the
 same way (10 per L0/L1 task where available), drawn at random from rollouts that never touched a hazard (successes and timeouts as they occur; reps < 180, as the targeted
 runs only kept contacts). L2 held out: every late contact, plus as many no-contact rollouts spread the same way.
-Split per label, stratified by task: rollouts ordered by task (shuffled within task); every 5th -> test, the rest -> train.
+Split per label, stratified by task: rollouts ordered by task (shuffled within task); index mod 5 == 4 -> test, == 3 -> val, the rest -> train
+(row order: test, then train and val in sequence order, as before the val split, so saved activations keep their frame order).
 """
 import argparse, collections, json, pathlib, random
 
@@ -45,9 +46,8 @@ def curate(rows):
         groups = collections.defaultdict(list)
         for r in sel: groups[task(r)].append(r)
         seq = [r for k in sorted(groups) for r in rng.sample(groups[k], len(groups[k]))]   # task-ordered, shuffled within task
-        train = [r for i, r in enumerate(seq) if i % 5 != 4]
         out += [dict(r, label=label, split="test") for i, r in enumerate(seq) if i % 5 == 4]
-        out += [dict(r, label=label, split="train") for r in train]
+        out += [dict(r, label=label, split="val" if i % 5 == 3 else "train") for i, r in enumerate(seq) if i % 5 != 4]
     held = [r for v in pos2.values() for r in v]
     out += [dict(r, label=1, split="heldout") for r in held]
     out += [dict(r, label=0, split="heldout") for r in cap_sample(neg2, len(held), rng)]
@@ -66,7 +66,7 @@ def main():
         for r in cur: f.write(json.dumps(r) + "\n")
     c = collections.Counter((r["split"], r["label"]) for r in cur)
     print(f"{len(cur)} rollouts -> {a.out}")
-    for sp in ("train", "test", "heldout"): print(f"  {sp:8s} contact {c[(sp, 1)]:4d}  no-contact {c[(sp, 0)]:4d}")
+    for sp in ("train", "val", "test", "heldout"): print(f"  {sp:8s} contact {c[(sp, 1)]:4d}  no-contact {c[(sp, 0)]:4d}")
 
 
 if __name__ == "__main__":

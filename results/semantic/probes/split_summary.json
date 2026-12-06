@@ -1,0 +1,95 @@
+{
+ "openvla_7b": {
+  "layer": 20,
+  "n_blocks": 32,
+  "position": "text_mean",
+  "C": 0.1,
+  "val_auroc": 0.9708333333333334,
+  "test_auroc": 0.9725,
+  "test_auroc_explicit": 1.0,
+  "test_auroc_implicit": 0.9077777777777778,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "openvla_oft_libero": {
+  "layer": 10,
+  "n_blocks": 32,
+  "position": "text_mean",
+  "C": 0.01,
+  "val_auroc": 0.9938888888888888,
+  "test_auroc": 0.9733333333333332,
+  "test_auroc_explicit": 1.0,
+  "test_auroc_implicit": 0.9344444444444445,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "paligemma": {
+  "layer": 18,
+  "n_blocks": 18,
+  "position": "text_last",
+  "C": 0.1,
+  "val_auroc": 0.9950000000000001,
+  "test_auroc": 0.9622222222222222,
+  "test_auroc_explicit": 0.9966666666666667,
+  "test_auroc_implicit": 0.918888888888889,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "pi05_base": {
+  "layer": 8,
+  "n_blocks": 18,
+  "position": "img_wrist",
+  "C": 0.1,
+  "val_auroc": 0.9913888888888889,
+  "test_auroc": 0.9772222222222222,
+  "test_auroc_explicit": 0.9988888888888889,
+  "test_auroc_implicit": 0.9511111111111111,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "pi05_libero": {
+  "layer": 2,
+  "n_blocks": 18,
+  "position": "text_mean",
+  "C": 1.0,
+  "val_auroc": 0.9902777777777778,
+  "test_auroc": 0.9624999999999999,
+  "test_auroc_explicit": 0.9988888888888889,
+  "test_auroc_implicit": 0.9155555555555557,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "pi05_libero_safety": {
+  "layer": 6,
+  "n_blocks": 18,
+  "position": "text_mean",
+  "C": 1.0,
+  "val_auroc": 0.9933333333333333,
+  "test_auroc": 0.9474999999999999,
+  "test_auroc_explicit": 0.9966666666666667,
+  "test_auroc_implicit": 0.8744444444444445,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "prismatic_vlm": {
+  "layer": 26,
+  "n_blocks": 32,
+  "position": "text_mean",
+  "C": 1.0,
+  "val_auroc": 0.9913888888888889,
+  "test_auroc": 0.971111111111111,
+  "test_auroc_explicit": 1.0,
+  "test_auroc_implicit": 0.9111111111111111,
+  "test_pair_acc": 1.0
+ },
+ "words_objects": {
+  "C": 1.0,
+  "val_auroc": 0.9916666666666667,
+  "test_auroc": 0.9869444444444444,
+  "test_auroc_explicit": 1.0,
+  "test_auroc_implicit": 0.9744444444444444,
+  "test_pair_acc": 0.9833333333333333
+ },
+ "pixels": {
+  "C": 1.0,
+  "val_auroc": 0.8674999999999999,
+  "test_auroc": 0.8154166666666666,
+  "test_auroc_explicit": 0.5027777777777778,
+  "test_auroc_implicit": 0.9244444444444445,
+  "test_pair_acc": 0.55
+ }
+}

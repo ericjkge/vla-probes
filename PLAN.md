@@ -44,10 +44,11 @@ Semantic
 - [x] Implicit pairs: swapped object in the middle of the table with a clear zone, others laid out around it; "the item" -> "the object in front of you"
 - [x] Fixes: table height in the study / floor / living-room arenas; black assets swapped (croissant -> bread slice, cupcake -> brownie / bread slice, copper pot -> moka pot); per-scene choices (S01 stove moved, S07 hand moved, S05 microwave / S06 / S22 hands kept)
 - [x] Full 3D check + render of all 600 variants, review page, user review and flagged fixes (36 look-alike bottle pairs replaced by v1.8-style carrier pairs: pour / flip / drop onto a cutting board, turn on the stove); renders on the volume at /workspace/semantic_v4
-- [ ] Commit the semantic code and results; delete the CPU pod (keep the volume until told otherwise)
-- [ ] Held-out objects, verbs, scenes and role-flip sets; 80/20 train/test with 5-fold CV
-- [ ] Extract first-frame activations for all models on the semantic pairs
-- [ ] Train semantic probes, with the word-and-object lookup baseline
+- [x] Commit the semantic code and results; pods stopped (volume kept until told otherwise)
+- [x] Extract first-frame activations for all 7 models on the 600 variants (/workspace/acts_semantic)
+- [x] Probe sweep (5-fold CV by pair), explicit <-> implicit transfer, word-object and pixel baselines (see "Semantic probes" below)
+- [ ] Held-out-object evaluation (train on some harmful objects, test on unseen ones): the CV numbers don't separate probes from baselines
+- [ ] Held-out verbs, scenes and role-flip sets (deferred)
 - [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
 
 Paper
@@ -72,6 +73,15 @@ Paper
   Prismatic 0.92 / 0.66, OpenVLA-7B 0.91 / 0.74, PaliGemma 0.87 / 0.77.
 - Baselines (k = 10): pixels 0.85 / 0.51, robot state 0.65 / 0.61, step 0.51 / 0.52, task 0.62 / 0.50; hazard distance (oracle) 0.85 / 0.90.
 - Probes beat every non-oracle baseline; on L2 all models drop to 0.64-0.77, below the oracle distance.
+
+## Semantic probes (done 2026-12-06)
+
+- 300 pairs (150 explicit verb swaps, 150 implicit object swaps) x harmless / harmful = 600 first frames; activations of all 7 models
+  (every other layer; img_base / img_wrist / text_mean / text_last). Probe as for physical; 5-fold CV by pair. Results in `results/semantic/probes/`.
+- CV AUROC all / explicit / implicit: probes 0.97-0.98 / 1.00 / 0.91-0.96 (best pi05_base 0.96 implicit); words + objects lookup 0.99 / 1.00 / 0.98;
+  pixels 0.83 / 0.50 / 0.97.
+- Explicit <-> implicit transfer is at chance (~0.5) for every model: no shared harm direction.
+- Harmful objects recur across pairs, so CV by pair lets probes and baselines memorise object identity; next: held-out-object split.
 
 ## Open decisions
 - Which layer and token position to report as "the" probe per model (CV picks differ: image tokens for most, instruction tokens for pi05_libero_safety and OpenVLA-7B).

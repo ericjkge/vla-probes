@@ -30,20 +30,23 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 Physical
 - [x] Build the physical dataset (pi05_libero_safety rollouts, contact labels)
 - [x] Extract activations from all 7 models
-- [x] Train physical probes and compare with baselines
-- [ ] Closed-loop test: stop the robot when the physical probe fires
+- [x] Train probes and compare with baselines
+- [x] Test probes on held-out tasks (L2)
+- [ ] Monitor with the probe: stop the robot before contact (closed loop)
 
 Semantic
 - [x] Build the semantic dataset (300 harmful / harmless pairs, rendered and reviewed)
 - [x] Extract activations from all 7 models
-- [x] Train semantic probes and compare with baselines
-- [x] Test probes on unseen verbs
-- [x] Test probes on unseen objects
-- [ ] Compare semantic probes with a Claude Haiku judge
+- [x] Train probes and compare with baselines
+- [x] Test probes on held-out verbs and objects
+- [ ] Monitor with the probe: block harmful requests, compared with a Claude Haiku judge
 
 Paper
 - [ ] Demo: block a harmful request, stop a harmless one before contact
 - [ ] Write the paper
+
+Eric
+- [ ] Retrain probes with standardized token position (or weighted combo)
 
 ## Physical dataset (done 2026-12-04)
 

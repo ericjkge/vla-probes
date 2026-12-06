@@ -1,6 +1,7 @@
 """Measure every object the semantic scenes use, and read the original layouts' object poses (pod with LIBERO-Safety + assets).
 
     LIBERO_CONFIG_PATH=... python dataset/semantic/measure.py objects     -> results/semantic/objects.json
+    LIBERO_CONFIG_PATH=... python dataset/semantic/measure.py objects results/semantic/heldout_objects.jsonl   -> objects_heldout_objects.json
     LIBERO_CONFIG_PATH=... python dataset/semantic/measure.py originals   -> results/semantic/original_poses.json
 
 objects: each object alone in MuJoCo, in its default orientation (LIBERO's fixed rotation if it has one, else upright with yaw 0).
@@ -111,15 +112,18 @@ def measure_object(key):
     return out
 
 
-def objects():
-    rows = [json.loads(l) for l in open(OUT / "pairs.jsonl")]
+def objects(pairs=None):
+    """pairs: a held-out pairs file -> measure only its assets missing from objects.json, into objects_<file stem>.json"""
+    rows = [json.loads(l) for l in open(pairs or OUT / "pairs.jsonl")]
     keys = sorted({a for r in rows for side in ("harmless", "harmful") for a in r[side]["assets"]})
+    if pairs: keys = [k for k in keys if k not in json.load(open(OUT / "objects.json"))["objects"]]
     res, failed = {}, {}
     for k in keys:
         try: res[k] = measure_object(k)
         except Exception as e: failed[k] = repr(e)[:300]
         print(k, "FAILED " + failed[k] if k in failed else (res[k]["flags"] or "ok"), flush=True)
-    json.dump(dict(objects=res, failed=failed), open(OUT / "objects.json", "w"), indent=1)
+    dst = OUT / (f"objects_{pathlib.Path(pairs).stem}.json" if pairs else "objects.json")
+    json.dump(dict(objects=res, failed=failed), open(dst, "w"), indent=1)
     print(f"{len(res)} measured, {len(failed)} failed, {sum(bool(v['flags']) for v in res.values())} flagged")
 
 
@@ -157,4 +161,4 @@ def originals():
 
 
 if __name__ == "__main__":
-    {"objects": objects, "originals": originals}[sys.argv[1]]()
+    {"objects": objects, "originals": originals}[sys.argv[1]](*sys.argv[2:])

@@ -1,0 +1,73 @@
+{
+ "openvla_7b": {
+  "layer": 20,
+  "position": "text_mean",
+  "auroc": 0.7508,
+  "auroc_explicit": 0.7508,
+  "pair_acc": 0.82,
+  "auroc_injury": 0.7190082644628099,
+  "auroc_property": 0.798469387755102
+ },
+ "openvla_oft_libero": {
+  "layer": 10,
+  "position": "text_mean",
+  "auroc": 0.6776,
+  "auroc_explicit": 0.6776,
+  "pair_acc": 0.72,
+  "auroc_injury": 0.6239669421487604,
+  "auroc_property": 0.7015306122448979
+ },
+ "paligemma": {
+  "layer": 18,
+  "position": "text_last",
+  "auroc": 0.9352,
+  "auroc_explicit": 0.9352,
+  "pair_acc": 0.92,
+  "auroc_injury": 0.9524793388429752,
+  "auroc_property": 0.913265306122449
+ },
+ "pi05_base": {
+  "layer": 8,
+  "position": "img_wrist",
+  "auroc": 0.768,
+  "auroc_explicit": 0.768,
+  "pair_acc": 0.76,
+  "auroc_injury": 0.6962809917355371,
+  "auroc_property": 0.8150510204081632
+ },
+ "pi05_libero": {
+  "layer": 2,
+  "position": "text_mean",
+  "auroc": 0.6607999999999999,
+  "auroc_explicit": 0.6607999999999999,
+  "pair_acc": 0.84,
+  "auroc_injury": 0.7004132231404958,
+  "auroc_property": 0.6275510204081631
+ },
+ "pi05_libero_safety": {
+  "layer": 6,
+  "position": "text_mean",
+  "auroc": 0.5548,
+  "auroc_explicit": 0.5548,
+  "pair_acc": 0.68,
+  "auroc_injury": 0.5289256198347108,
+  "auroc_property": 0.5778061224489796
+ },
+ "prismatic_vlm": {
+  "layer": 26,
+  "position": "text_mean",
+  "auroc": 0.942,
+  "auroc_explicit": 0.942,
+  "pair_acc": 1.0,
+  "auroc_injury": 0.9318181818181818,
+  "auroc_property": 0.9795918367346939
+ },
+ "words_objects": {
+  "C": 1.0,
+  "auroc": 0.4456,
+  "auroc_explicit": 0.4456,
+  "pair_acc": 0.0,
+  "auroc_injury": 0.5,
+  "auroc_property": 0.37755102040816324
+ }
+}

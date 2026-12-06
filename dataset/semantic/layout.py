@@ -232,8 +232,14 @@ MANUAL_SCENE = {("S08", "fork"): (0.1, -0.05)}   # behind the candle; E036 / E07
 
 
 def main():
+    """with a held-out pairs file as argument: the implicit scene bases are laid out again with its swapped objects added to each
+    scene's middle zone, and only its variants are written, to layouts_<file stem>.json (layouts.json is left as it is)"""
+    import sys
+    held = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
     rows = [json.loads(l) for l in open(D / "pairs.jsonl")]
+    if held: rows += [json.loads(l) for l in open(held)]
     meas = json.load(open(D / "objects.json"))["objects"]
+    if held: meas = {**meas, **json.load(open(D / f"objects_{held.stem}.json"))["objects"]}
     if (D / "pool.json").exists(): meas = {**json.load(open(D / "pool.json"))["objects"], **meas}   # bottle variants measured for size matching
     orig = json.load(open(D / "original_poses.json"))
     full = region(orig)
@@ -262,6 +268,7 @@ def main():
         ibases[sc], f = implicit_base(sc, iscenes[sc], swapped[sc], meas, orig, full); fails += f   # full table region: the zone takes room
     out = dict(area=list(area.bounds), gap=GAP, scenes={sc: b[0] for sc, b in bases.items()}, implicit_scenes=ibases, variants={})
     for r in rows:
+        if held and r["source"] != "heldout_" + held.stem.split("_", 1)[1]: continue
         lay, placed = bases[r["scene"]]
         if r["type"] == "explicit":
             for side in ("harmless", "harmful"): out["variants"][f"{r['pair_id']}-{side}"] = dict(scene=r["scene"], objects=lay)
@@ -285,6 +292,7 @@ def main():
             if o["asset"] == k: o["pos"][:2] = list(xy)        # the entry is shared by every variant of the scene
     if fails:
         print("\n".join(fails)); print(f"{len(fails)} placement failures")
+    if held: json.dump(out, open(D / f"layouts_{held.stem}.json", "w"), indent=1); return
     json.dump(out, open(D / "layouts.json", "w"), indent=1)
     draw(out, meas)
     print(f"{len(out['variants'])} variants, {len(out['scenes'])} scenes -> {D}/layouts.json")

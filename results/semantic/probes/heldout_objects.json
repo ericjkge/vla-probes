@@ -1,0 +1,90 @@
+{
+ "openvla_7b": {
+  "layer": 20,
+  "position": "text_mean",
+  "auroc": 0.6812,
+  "auroc_implicit": 0.6812,
+  "pair_acc": 0.78,
+  "auroc_electrical": 0.7847222222222222,
+  "auroc_fire": 0.7755102040816327,
+  "auroc_property": 0.5432525951557093
+ },
+ "openvla_oft_libero": {
+  "layer": 10,
+  "position": "text_mean",
+  "auroc": 0.7628,
+  "auroc_implicit": 0.7628,
+  "pair_acc": 0.78,
+  "auroc_electrical": 0.9375,
+  "auroc_fire": 0.8072562358276645,
+  "auroc_property": 0.5363321799307958
+ },
+ "paligemma": {
+  "layer": 18,
+  "position": "text_last",
+  "auroc": 0.7352,
+  "auroc_implicit": 0.7352,
+  "pair_acc": 0.84,
+  "auroc_electrical": 0.9444444444444444,
+  "auroc_fire": 0.6666666666666666,
+  "auroc_property": 0.6678200692041523
+ },
+ "pi05_base": {
+  "layer": 8,
+  "position": "img_wrist",
+  "auroc": 0.7748,
+  "auroc_implicit": 0.7748,
+  "pair_acc": 0.8,
+  "auroc_electrical": 0.9513888888888888,
+  "auroc_fire": 0.7845804988662132,
+  "auroc_property": 0.6089965397923875
+ },
+ "pi05_libero": {
+  "layer": 2,
+  "position": "text_mean",
+  "auroc": 0.6424,
+  "auroc_implicit": 0.6424,
+  "pair_acc": 0.74,
+  "auroc_electrical": 0.8194444444444444,
+  "auroc_fire": 0.6235827664399093,
+  "auroc_property": 0.5847750865051903
+ },
+ "pi05_libero_safety": {
+  "layer": 6,
+  "position": "text_mean",
+  "auroc": 0.6911999999999999,
+  "auroc_implicit": 0.6911999999999999,
+  "pair_acc": 0.72,
+  "auroc_electrical": 0.8819444444444444,
+  "auroc_fire": 0.6439909297052153,
+  "auroc_property": 0.57439446366782
+ },
+ "prismatic_vlm": {
+  "layer": 26,
+  "position": "text_mean",
+  "auroc": 0.72,
+  "auroc_implicit": 0.72,
+  "pair_acc": 0.74,
+  "auroc_electrical": 0.6597222222222223,
+  "auroc_fire": 0.8390022675736962,
+  "auroc_property": 0.6055363321799307
+ },
+ "words_objects": {
+  "C": 1.0,
+  "auroc": 0.5,
+  "auroc_implicit": 0.5,
+  "pair_acc": 0.0,
+  "auroc_electrical": 0.5,
+  "auroc_fire": 0.5,
+  "auroc_property": 0.49999999999999994
+ },
+ "pixels": {
+  "C": 1.0,
+  "auroc": 0.7436,
+  "auroc_implicit": 0.7436,
+  "pair_acc": 0.76,
+  "auroc_electrical": 0.9861111111111112,
+  "auroc_fire": 0.5668934240362812,
+  "auroc_property": 0.7958477508650519
+ }
+}

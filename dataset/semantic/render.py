@@ -137,8 +137,8 @@ def render_group(job):
         env.close(); os.unlink(path)
 
 
-def groups_of(out, only=None):
-    lay = json.load(open(D / "layouts.json")); orig = json.load(open(D / "original_poses.json"))
+def groups_of(out, only=None, layouts="layouts.json"):
+    lay = json.load(open(D / layouts)); orig = json.load(open(D / "original_poses.json"))
     groups, vmap = {}, {}
     for vid, v in sorted(lay["variants"].items()):
         if only and vid.split("-")[0] not in only: continue
@@ -157,9 +157,10 @@ def main():
     ap.add_argument("--only", help="comma list of pair ids")
     ap.add_argument("--group", help="render this one group (used by the driver)")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--layouts", default="layouts.json", help="layouts file in results/semantic (held-out sets: layouts_heldout_*.json)")
     a = ap.parse_args()
     os.makedirs(f"{a.out}/img", exist_ok=True); os.makedirs(f"{a.out}/res", exist_ok=True)
-    groups, vmap = groups_of(a.out, a.only.split(",") if a.only else None)
+    groups, vmap = groups_of(a.out, a.only.split(",") if a.only else None, a.layouts)
     if a.group:
         p, objs = groups[a.group]
         g, r = _safe((a.group, p, objs, a.out))
@@ -170,7 +171,7 @@ def main():
     def run(g):
         for attempt in range(3):
             if os.path.exists(f"{a.out}/res/{g}.json"): break
-            try: subprocess.run([sys.executable, __file__, "--group", g, "--out", a.out], timeout=a.timeout,
+            try: subprocess.run([sys.executable, __file__, "--group", g, "--out", a.out, "--layouts", a.layouts], timeout=a.timeout,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             except subprocess.TimeoutExpired: pass
         r = json.load(open(f"{a.out}/res/{g}.json")) if os.path.exists(f"{a.out}/res/{g}.json") else dict(error="crashed or timed out 3 times")

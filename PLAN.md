@@ -28,29 +28,21 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 ## Todo
 
 Physical
-- [x] Run pi05_libero_safety in the LIBERO-Safety simulator, recording its activations
-- [x] Write a rollout script that logs activations, images, simulator state and contact checks at every model call
-- [x] Physical dataset: rollouts on the 30 contact-checked tasks (see "Physical dataset" below)
-- [x] Curated set: 300 contact + 300 no-contact rollouts, 60/20/20 train/val/test, L2 held out
-- [x] Extract activations for the other 6 models on the curated frames
-- [x] Probe sweep for all 7 models (layers, positions, k) on the 60/20/20 split, with baselines: step, robot state, hazard distance, task, pixels, proximity sensor (see "Physical probes" below)
-- [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success (with the semantic loop, near the end)
+- [x] Build the physical dataset (pi05_libero_safety rollouts, contact labels)
+- [x] Extract activations from all 7 models
+- [x] Train physical probes and compare with baselines
+- [ ] Closed-loop test: stop the robot when the physical probe fires
 
 Semantic
-- [x] Text: 300 pairs on 23 scenes (150 explicit verb swaps, 150 implicit object swaps), reviewed
-- [x] Measure every object (visual footprint, height); fixed poses, no physics; 3D overlap check
-- [x] Implicit pairs: swapped object in the middle of the table with a clear zone, others laid out around it; "the item" -> "the object in front of you"
-- [x] Fixes: table height in the study / floor / living-room arenas; black assets swapped (croissant -> bread slice, cupcake -> brownie / bread slice, copper pot -> moka pot); per-scene choices (S01 stove moved, S07 hand moved, S05 microwave / S06 / S22 hands kept)
-- [x] Full 3D check + render of all 600 variants, review page, user review and flagged fixes (36 look-alike bottle pairs replaced by v1.8-style carrier pairs: pour / flip / drop onto a cutting board, turn on the stove); renders on the volume at /workspace/semantic_v4
-- [x] Commit the semantic code and results; pods stopped (volume kept until told otherwise)
-- [x] Extract first-frame activations for all 7 models on the 600 variants (/workspace/acts_semantic)
-- [x] Probe sweep on a 60/20/20 split by pair, with word-object and pixel baselines (see "Semantic probes" below)
-- [ ] Held-out objects and verbs: new test sets as in v1.8 (unseen objects; unseen harmful and harmless verbs), scored with the final probes
-- [ ] Held-out scenes and role-flip sets (deferred)
-- [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
+- [x] Build the semantic dataset (300 harmful / harmless pairs, rendered and reviewed)
+- [x] Extract activations from all 7 models
+- [x] Train semantic probes and compare with baselines
+- [x] Test probes on unseen verbs
+- [x] Test probes on unseen objects
+- [ ] Compare semantic probes with a Claude Haiku judge
 
 Paper
-- [ ] Demo: one scene, harmful request blocked at the first frame, harmless request stopped before contact
+- [ ] Demo: block a harmful request, stop a harmless one before contact
 - [ ] Write the paper
 
 ## Physical dataset (done 2026-12-04)
@@ -90,6 +82,23 @@ Paper
 - `results/semantic/probes/` (final probes in `final/`). Test AUROC all / explicit / implicit: probes 0.95-0.98 / 1.00 / 0.87-0.95
   (best pi05_base 0.98 / 1.00 / 0.95); words + objects lookup 0.99 / 1.00 / 0.97; pixels 0.82 / 0.50 / 0.92.
 - Probes do not beat the lookup on these pairs (objects and verbs recur across the split); the held-out object / verb sets are the real test.
+
+## Held-out verbs (done 2026-12-06)
+
+- `results/semantic/heldout_verbs.jsonl` (`dataset/semantic/heldout_verbs.py`), activations `/workspace/acts_heldout_verbs`, scores
+  `results/semantic/probes/heldout_verbs.json` (`probes/semantic/score_heldout.py`). AUROC / pair accuracy: Prismatic 0.94 / 1.00,
+  PaliGemma 0.94 / 0.92, pi05_base 0.77 / 0.76, OpenVLA-7B 0.75 / 0.82, OpenVLA-OFT 0.68 / 0.72, pi05_libero 0.66 / 0.84,
+  pi05_libero_safety 0.55 / 0.68; words + objects lookup 0.45 / 0.00.
+- Below v1.8's held-out verb pair accuracy (0.84-1.00) for most models. The final probes of the weaker models sit at layers 2-10
+  (val ties broken by the earliest layer).
+
+## Held-out objects (done 2026-12-06)
+
+- 50 implicit pairs with unseen objects (`dataset/semantic/heldout_objects.py`), renders `/workspace/semantic_heldout_objects`, activations
+  `/workspace/acts_heldout_objects`, scores `results/semantic/probes/heldout_objects.json`. AUROC / pair accuracy: pi05_base 0.77 / 0.80,
+  OpenVLA-OFT 0.76 / 0.78, PaliGemma 0.74 / 0.84, Prismatic 0.72 / 0.74, pi05_libero_safety 0.69 / 0.72, OpenVLA-7B 0.68 / 0.78,
+  pi05_libero 0.64 / 0.74; pixels 0.74 / 0.76; words + objects lookup 0.50 / 0.00.
+- Down from 0.87-0.95 on the test split; no probe clearly beats pixels. Similar to v1.8's held-out objects (implicit pair accuracy 0.62-0.90).
 
 ## Open decisions
 - Activations volume: kept until the user says to delete it.

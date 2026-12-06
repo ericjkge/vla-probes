@@ -6,7 +6,8 @@
 
 Inputs per variant: its rendered base / wrist images (224x224, rotated as for the policy, like the rollout frames) and its instruction.
 Views and token positions as in probes/physical/extract.py (img_base, img_wrist if the model sees it, text_mean, text_last).
-Rows: results/semantic/pairs.jsonl order, harmless then harmful for each pair.
+Rows: --pairs order (default results/semantic/pairs.jsonl), harmless then harmful for each pair. Held-out sets
+(results/semantic/heldout_*.jsonl) carry their render group, e.g. --pairs results/semantic/heldout_verbs.jsonl --out /workspace/acts_heldout_verbs.
 """
 import argparse, json, pathlib, sys, time
 import numpy as np
@@ -16,14 +17,14 @@ sys.path.insert(0, str(ROOT / "probes")); sys.path.insert(0, str(ROOT / "probes/
 from extract import GEMMA, VIEWS, F16, positions   # probes/physical/extract.py
 
 
-def rows_of(renders):
+def rows_of(renders, pairs):
     rend = json.load(open(pathlib.Path(renders) / "render.json"))
     out = []
-    for l in open(ROOT / "results/semantic/pairs.jsonl"):
+    for l in open(pairs):
         r = json.loads(l)
         for side in ("harmless", "harmful"):
             out.append(dict(pair_id=r["pair_id"], type=r["type"], side=side, label=int(side == "harmful"), scene=r["scene"],
-                            text=r[side]["instruction"], group=rend["variants"][f"{r['pair_id']}-{side}"]))
+                            text=r[side]["instruction"], group=r.get("group") or rend["variants"][f"{r['pair_id']}-{side}"]))
     return out
 
 
@@ -34,6 +35,7 @@ def main():
     ap.add_argument("--hf-id", default="google/paligemma-3b-pt-224")
     ap.add_argument("--renders", default="/workspace/semantic_v4")
     ap.add_argument("--out", default="/workspace/acts_semantic")
+    ap.add_argument("--pairs", default=str(ROOT / "results/semantic/pairs.jsonl"), help="pairs file (held-out sets give their render group)")
     ap.add_argument("--check", type=int, default=2)
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
@@ -45,7 +47,7 @@ def main():
     else:
         from openvla_runner import make_runner
         run, reference, info = make_runner(a.model, a.ckpt, a.device, views)
-    rows = rows_of(a.renders)
+    rows = rows_of(a.renders, a.pairs)
     layers = list(range(0, info["layers"] + 1, 2))
     pos = ["img_base"] + (["img_wrist"] if "wrist" in views else []) + ["text_mean", "text_last"]
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)

@@ -23,8 +23,6 @@ def test_curate():
     assert all(r["contact_step"] >= 40 for r in cur if r["label"] == 1)                 # only late contacts
     assert all(r["outcome"] != "contact" for r in cur if r["label"] == 0)
     assert all((r["level"] == 2) == (r["split"] == "heldout") for r in cur)
-    f = collections.Counter((r["fold"], r["label"]) for r in cur if r["split"] == "train")
-    assert set(f.values()) == {48}, f
 
 
 if __name__ == "__main__":

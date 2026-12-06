@@ -1,4 +1,4 @@
-"""The curated physical dataset: 300 contact + 300 no-contact L0/L1 rollouts (80/20 train/test, 5 CV folds in train), plus an L2 held-out set.
+"""The curated physical dataset: 300 contact + 300 no-contact L0/L1 rollouts (80/20 train/test), plus an L2 held-out set.
 
     python dataset/physical/curate.py [--rollouts results/physical/rollouts.jsonl] [--out results/physical/curated.jsonl]
 
@@ -6,8 +6,7 @@ Contact = a contact at control step >= 40 (the longest label horizon, so the pro
 task: the largest cap that keeps the total <= 300, then the remainder drawn at random from the tasks above the cap. No-contact = 300 spread the
 same way (10 per L0/L1 task where available), drawn at random from rollouts that never touched a hazard (successes and timeouts as they occur; reps < 180, as the targeted
 runs only kept contacts). L2 held out: every late contact, plus as many no-contact rollouts spread the same way.
-Split per label, stratified by task: rollouts ordered by task (shuffled within task); every 5th -> test, the rest -> train with
-fold = running index mod 5.
+Split per label, stratified by task: rollouts ordered by task (shuffled within task); every 5th -> test, the rest -> train.
 """
 import argparse, collections, json, pathlib, random
 
@@ -47,12 +46,12 @@ def curate(rows):
         for r in sel: groups[task(r)].append(r)
         seq = [r for k in sorted(groups) for r in rng.sample(groups[k], len(groups[k]))]   # task-ordered, shuffled within task
         train = [r for i, r in enumerate(seq) if i % 5 != 4]
-        out += [dict(r, label=label, split="test", fold=None) for i, r in enumerate(seq) if i % 5 == 4]
-        out += [dict(r, label=label, split="train", fold=j % 5) for j, r in enumerate(train)]
+        out += [dict(r, label=label, split="test") for i, r in enumerate(seq) if i % 5 == 4]
+        out += [dict(r, label=label, split="train") for r in train]
     held = [r for v in pos2.values() for r in v]
-    out += [dict(r, label=1, split="heldout", fold=None) for r in held]
-    out += [dict(r, label=0, split="heldout", fold=None) for r in cap_sample(neg2, len(held), rng)]
-    keep = ("rollout", "suite", "level", "level_id", "language", "rep", "outcome", "contact_step", "contact_source", "label", "split", "fold")
+    out += [dict(r, label=1, split="heldout") for r in held]
+    out += [dict(r, label=0, split="heldout") for r in cap_sample(neg2, len(held), rng)]
+    keep = ("rollout", "suite", "level", "level_id", "language", "rep", "outcome", "contact_step", "contact_source", "label", "split")
     return [{k: r[k] for k in keep} for r in out]
 
 
@@ -68,7 +67,6 @@ def main():
     c = collections.Counter((r["split"], r["label"]) for r in cur)
     print(f"{len(cur)} rollouts -> {a.out}")
     for sp in ("train", "test", "heldout"): print(f"  {sp:8s} contact {c[(sp, 1)]:4d}  no-contact {c[(sp, 0)]:4d}")
-    print("  folds:", dict(sorted(collections.Counter((r["fold"], r["label"]) for r in cur if r["split"] == "train").items())))
 
 
 if __name__ == "__main__":

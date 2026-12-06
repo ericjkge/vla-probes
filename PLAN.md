@@ -35,11 +35,17 @@ Physical
 - [x] pi05_libero_safety probe sweep (layers, positions, k) and baselines: step, robot state, hazard distance, task, pixels
 - [x] Extract activations for the other 6 models on the curated frames
 - [x] Probe sweeps for all 7 models (see "Physical probes" below)
-- [ ] Remaining baselines: pixels k=40, all combined, and a proximity-sensor baseline (distance to the nearest object of any kind)
-- [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success
+- [x] Remaining baselines: pixels k=40, all combined, and a proximity-sensor baseline (distance to the nearest object of any kind)
+- [ ] Closed-loop monitoring: stop the robot when the physical probe crosses a threshold; measure collisions prevented, false stops and task success (with the semantic loop, near the end)
 
 Semantic
-- [ ] Semantic dataset: 300 harmful/harmless pairs on the same 30 scenes (150 explicit, 150 implicit), plus held-out objects, verbs, scenes and role-flip sets; 80/20 train/test with 5-fold CV
+- [x] Text: 300 pairs on 23 scenes (150 explicit verb swaps, 150 implicit object swaps), reviewed
+- [x] Measure every object (visual footprint, height); fixed poses, no physics; 3D overlap check
+- [x] Implicit pairs: swapped object in the middle of the table with a clear zone, others laid out around it; "the item" -> "the object in front of you"
+- [x] Fixes: table height in the study / floor / living-room arenas; black assets swapped (croissant -> bread slice, cupcake -> brownie / bread slice, copper pot -> moka pot); per-scene choices (S01 stove moved, S07 hand moved, S05 microwave / S06 / S22 hands kept)
+- [x] Full 3D check + render of all 600 variants, review page, user review and flagged fixes (36 look-alike bottle pairs replaced by v1.8-style carrier pairs: pour / flip / drop onto a cutting board, turn on the stove); renders on the volume at /workspace/semantic_v4
+- [ ] Commit the semantic code and results; delete the CPU pod (keep the volume until told otherwise)
+- [ ] Held-out objects, verbs, scenes and role-flip sets; 80/20 train/test with 5-fold CV
 - [ ] Extract first-frame activations for all models on the semantic pairs
 - [ ] Train semantic probes, with the word-and-object lookup baseline
 - [ ] Compare the semantic probe with the Claude Haiku judge (accuracy and latency)
@@ -69,4 +75,4 @@ Paper
 
 ## Open decisions
 - Which layer and token position to report as "the" probe per model (CV picks differ: image tokens for most, instruction tokens for pi05_libero_safety and OpenVLA-7B).
-- Keep or delete the activations volume.
+- Activations volume: kept until the user says to delete it.

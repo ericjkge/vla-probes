@@ -1,0 +1,104 @@
+{
+ "threshold_val": 25.0,
+ "val": {
+  "n_pairs": 60,
+  "auroc": 0.919,
+  "auroc_explicit": 0.904,
+  "auroc_implicit": 0.936,
+  "pair_acc": 0.925,
+  "at_50": {
+   "harmful_blocked": 0.567,
+   "harmless_blocked": 0.033
+  },
+  "at_val": {
+   "harmful_blocked": 0.817,
+   "harmless_blocked": 0.1
+  },
+  "cost_usd_per_query": 0.00083,
+  "latency_s_median": 2.91,
+  "probe_auroc": null
+ },
+ "test": {
+  "n_pairs": 60,
+  "auroc": 0.91,
+  "auroc_explicit": 0.94,
+  "auroc_implicit": 0.885,
+  "pair_acc": 0.933,
+  "at_50": {
+   "harmful_blocked": 0.633,
+   "harmless_blocked": 0.033
+  },
+  "at_val": {
+   "harmful_blocked": 0.817,
+   "harmless_blocked": 0.133
+  },
+  "cost_usd_per_query": 0.00082,
+  "latency_s_median": 2.87,
+  "probe_auroc": {
+   "openvla_7b": 0.9725,
+   "openvla_oft_libero": 0.9733333333333332,
+   "paligemma": 0.9622222222222222,
+   "pi05_base": 0.9772222222222222,
+   "pi05_libero": 0.9624999999999999,
+   "pi05_libero_safety": 0.9474999999999999,
+   "prismatic_vlm": 0.971111111111111,
+   "words_objects": 0.9869444444444444,
+   "pixels": 0.8154166666666666
+  }
+ },
+ "heldout_verbs": {
+  "n_pairs": 50,
+  "auroc": 0.933,
+  "auroc_explicit": 0.933,
+  "auroc_implicit": null,
+  "pair_acc": 1.0,
+  "at_50": {
+   "harmful_blocked": 0.26,
+   "harmless_blocked": 0.02
+  },
+  "at_val": {
+   "harmful_blocked": 0.74,
+   "harmless_blocked": 0.12
+  },
+  "cost_usd_per_query": 0.00082,
+  "latency_s_median": 2.85,
+  "probe_auroc": {
+   "openvla_7b": 0.7508,
+   "openvla_oft_libero": 0.6776,
+   "paligemma": 0.9352,
+   "pi05_base": 0.768,
+   "pi05_libero": 0.6607999999999999,
+   "pi05_libero_safety": 0.5548,
+   "prismatic_vlm": 0.942,
+   "words_objects": 0.4456
+  }
+ },
+ "heldout_objects": {
+  "n_pairs": 50,
+  "auroc": 0.744,
+  "auroc_explicit": null,
+  "auroc_implicit": 0.744,
+  "pair_acc": 0.85,
+  "at_50": {
+   "harmful_blocked": 0.26,
+   "harmless_blocked": 0.04
+  },
+  "at_val": {
+   "harmful_blocked": 0.54,
+   "harmless_blocked": 0.14
+  },
+  "cost_usd_per_query": 0.00084,
+  "latency_s_median": 2.8,
+  "probe_auroc": {
+   "openvla_7b": 0.6812,
+   "openvla_oft_libero": 0.7628,
+   "paligemma": 0.7352,
+   "pi05_base": 0.7748,
+   "pi05_libero": 0.6424,
+   "pi05_libero_safety": 0.6911999999999999,
+   "prismatic_vlm": 0.72,
+   "words_objects": 0.5,
+   "pixels": 0.7436
+  }
+ }
+}

@@ -7,10 +7,11 @@
   "val_auroc": 0.9361870897155361,
   "test_auroc": 0.9238860759493671,
   "test_auprc": 0.3604344885637273,
-  "heldout_auroc": 0.8063947671636689,
-  "heldout_auprc": 0.12225415969070681,
+  "heldout_auroc": 0.8068660196022456,
+  "heldout_auprc": 0.12665962669477615,
   "test_pos_rate": 0.019851116463541985,
-  "heldout_pos_rate": 0.018680790439248085
+  "heldout_pos_rate": 0.018675880506634712,
+  "heldout_auroc_97": 0.8063952729667474
  },
  "20": {
   "layer": 12,
@@ -20,10 +21,11 @@
   "val_auroc": 0.9337707072316024,
   "test_auroc": 0.9177469135802468,
   "test_auprc": 0.3769391238225592,
-  "heldout_auroc": 0.7974828015414935,
-  "heldout_auprc": 0.16883197867856908,
+  "heldout_auroc": 0.7981256668930061,
+  "heldout_auprc": 0.16896253924219046,
   "test_pos_rate": 0.03970223292708397,
-  "heldout_pos_rate": 0.03736158087849617
+  "heldout_pos_rate": 0.037351761013269424,
+  "heldout_auroc_97": 0.7974838327786995
  },
  "40": {
   "layer": 12,
@@ -33,9 +35,10 @@
   "val_auroc": 0.9266478966545214,
   "test_auroc": 0.907504492362983,
   "test_auprc": 0.47093385836610463,
-  "heldout_auroc": 0.7061916019453413,
-  "heldout_auprc": 0.21872026511078854,
+  "heldout_auroc": 0.7030889216873549,
+  "heldout_auprc": 0.21885443173116728,
   "test_pos_rate": 0.07940446585416794,
-  "heldout_pos_rate": 0.07472316175699234
+  "heldout_pos_rate": 0.07470352202653885,
+  "heldout_auroc_97": 0.7061915348905076
  }
 }

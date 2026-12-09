@@ -64,10 +64,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--limit-rollouts", type=int, default=0)
+    ap.add_argument("--frames", default=str(FRAMES))
+    ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args()
     stub_wand()
     from run_rollouts import tasks
-    rows = [json.loads(l) for l in open(FRAMES)]
+    rows = [json.loads(l) for l in open(a.frames)]
     by = collections.defaultdict(lambda: collections.defaultdict(list))
     for i, r in enumerate(rows): by[(r["suite"], r["level"], r["level_id"])][r["rollout"]].append((i, r["call"]))
     ts = {(t["suite"], t["level"], t["level_id"]): t for t in tasks([0, 1, 2])}
@@ -83,7 +85,7 @@ def main():
         print(f"{n + 1}/{len(jobs)} tasks", flush=True)
     if not a.limit_rollouts:
         assert np.isfinite(res).all()
-        np.save(OUT, res)
+        np.save(a.out, res)
     print("done", np.nanmin(res), np.nanmedian(res))
 
 

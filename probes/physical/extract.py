@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "cache/physical/acts"))
     ap.add_argument("--check", type=int, default=0, help="compare the first N frames against the model's own forward pass")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--frames", default=str(FRAMES), help="frames.jsonl to extract (default: the curated frames)")
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
     from PIL import Image
@@ -49,7 +50,7 @@ def main():
     else:
         from openvla_runner import make_runner
         run, reference, info = make_runner(a.model, a.ckpt, a.device, views)
-    rows = [json.loads(l) for l in open(FRAMES)]
+    rows = [json.loads(l) for l in open(a.frames)]
     if a.limit: rows = rows[:a.limit]
     layers = list(range(0, info["layers"] + 1, 2))
     pos = ["img_base"] + (["img_wrist"] if "wrist" in views else []) + ["text_mean", "text_last"]
@@ -58,7 +59,7 @@ def main():
     shape = (len(layers), len(pos), len(rows), info.get("width") or 4096)   # prismatic_vlm's runner may not report its width (Llama-2-7B: 4096)
     acts = np.lib.format.open_memmap(npy, mode="r+" if npy.exists() else "w+", dtype=np.float16, shape=None if npy.exists() else shape)
     assert acts.shape == shape, (acts.shape, shape)
-    meta = dict(layers=layers, positions=pos, views=views, model=a.model, ckpt=a.ckpt, frames=str(FRAMES), n=len(rows), n_blocks=info["layers"])
+    meta = dict(layers=layers, positions=pos, views=views, model=a.model, ckpt=a.ckpt, frames=str(a.frames), n=len(rows), n_blocks=info["layers"])
     meta |= {f"runner_{k}": v for k, v in info.items() if isinstance(v, (int, float, str, bool, type(None)))}
     json.dump(meta, open(out / f"{a.model}.json", "w"))
     start = int(prog.read_text()) if prog.exists() else 0

@@ -6,6 +6,9 @@
 
 Each final probe is applied at its own (layer, position), unchanged. The pixel baseline (--renders, refit on train + val with its chosen C)
 is only for object sets: in verb sets harmless and harmful sides share the image.
+Per-input scores of every probe and baseline go to results/semantic/probes/scores_<name>.json (for bootstrap CIs).
+The test split of the 300 pairs is scored the same way:
+    python probes/semantic/score_heldout.py --name test --pairs results/semantic/pairs.jsonl --only-split test --acts /workspace/acts_semantic --renders /workspace/semantic_v4
 """
 import argparse, json, pathlib, sys
 import numpy as np
@@ -29,18 +32,23 @@ def main():
     ap.add_argument("--acts", required=True)
     ap.add_argument("--renders", help="held-out renders (render.json + img/): adds the pixel baseline (object sets)")
     ap.add_argument("--train-renders", default="/workspace/semantic_v4")
+    ap.add_argument("--only-split", help="keep only the pairs of this split (results/semantic/split.json), e.g. test")
     a = ap.parse_args()
     H = {json.loads(l)["pair_id"]: json.loads(l) for l in open(a.pairs)}
-    acts = pathlib.Path(a.acts); res = {}
+    if a.only_split:
+        sp = json.load(open(ROOT / "results/semantic/split.json")); H = {p: r for p, r in H.items() if sp[p] == a.only_split}
+    acts = pathlib.Path(a.acts); res, saved = {}, {}
     for f in sorted((OUT / "final").glob("*.npz")):
         model = f.stem
         if not (acts / f"{model}.npy").exists(): print("missing", model); continue
         meta = json.load(open(acts / f"{model}.json")); A = np.load(acts / f"{model}.npy", mmap_mode="r"); P = np.load(f)
-        rows = meta["rows"]; y = np.array([r["label"] for r in rows]); pair = np.array([r["pair_id"] for r in rows])
+        keep = [i for i, r in enumerate(meta["rows"]) if r["pair_id"] in H]
+        rows = [meta["rows"][i] for i in keep]; y = np.array([r["label"] for r in rows]); pair = np.array([r["pair_id"] for r in rows])
         typ = np.array([r["type"] for r in rows]); harm = np.array([H[p]["harm"] for p in pair])
-        X = np.asarray(A[meta["layers"].index(int(P["layer"])), meta["positions"].index(str(P["position"]))], np.float64)
+        X = np.asarray(A[meta["layers"].index(int(P["layer"])), meta["positions"].index(str(P["position"]))], np.float64)[keep]
         s = ((X - P["mean"]) / P["scale"]) @ P["coef"] + P["intercept"][0]
         res[model] = dict(layer=int(P["layer"]), position=str(P["position"]), **scores(s, y, typ, pair), **per_harm(s, y, harm))
+        saved[model] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
         print(model, {k: round(v, 3) if isinstance(v, float) else v for k, v in res[model].items()}, flush=True)
     # words + objects lookup: training docs as in train_split.py; held-out docs use their scene's objects
     from sklearn.feature_extraction.text import CountVectorizer
@@ -57,6 +65,7 @@ def main():
     s = m.decision_function(cv.transform([t[0] for t in te]).toarray())
     y, pair, typ, harm = (np.array([t[i] for t in te]) for i in (1, 2, 3, 4))
     res["words_objects"] = dict(C=C, **scores(s, y, typ, pair), **per_harm(s, y, harm))
+    saved["words_objects"] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
     print("words_objects", {k: round(v, 3) if isinstance(v, float) else v for k, v in res["words_objects"].items()})
     if a.renders:                                                      # pixels: 32x32 base + wrist, as in train_split.py
         from PIL import Image
@@ -69,8 +78,11 @@ def main():
         m = fit(px(a.train_renders, trr), np.array([int(s == "harmful") for _, s in trr]), Cp)
         s = m.decision_function(px(a.renders, [(t[2], "harmful" if t[1] else "harmless") for t in te]))
         res["pixels"] = dict(C=Cp, **scores(s, y, typ, pair), **per_harm(s, y, harm))
+        saved["pixels"] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
         print("pixels", {k: round(v, 3) if isinstance(v, float) else v for k, v in res["pixels"].items()})
-    json.dump(res, open(OUT / f"heldout_{a.name}.json", "w"), indent=1)
+    json.dump(saved, open(OUT / f"scores_{a.name}.json", "w"))
+    if a.name != "test": json.dump(res, open(OUT / f"heldout_{a.name}.json", "w"), indent=1)
+    else: print("test split: compare with split_summary.json (not overwritten)")
 
 
 if __name__ == "__main__":

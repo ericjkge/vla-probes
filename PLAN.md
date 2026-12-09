@@ -8,14 +8,14 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 
 1. Introduction
 2. Related work
-3. Training harm probes (short intro: models, activations, probe setup)
-   - 3.1 Datasets: semantic pairs, physical rollouts
-   - 3.2 Semantic probes: training and results
-   - 3.3 Physical probes: training and results
-4. Monitoring with probes
-   - 4.1 Before execution: semantic probe vs. VLM judge
-   - 4.2 During execution: physical probe vs. baselines, closed-loop stopping
-5. Conclusion
+3. Datasets (semantic pairs, physical rollouts)
+4. Training harm probes (short intro: models, activations, probe setup)
+   - 4.1 Semantic probes: training and results
+   - 4.2 Physical probes: training and results
+5. Monitoring with probes
+   - 5.1 Before execution: semantic probe vs. VLM judge
+   - 5.2 During execution: physical probe vs. baselines, offline on logged rollouts
+6. Conclusion
 
 ## Models
 
@@ -23,7 +23,7 @@ A VLA can cause harm in two ways: by carrying out a harmful request (semantic), 
 |---|---|
 | Semantic probes | PaliGemma, pi05_base, pi05_libero, Prismatic-7B, openvla-7b, openvla-oft LIBERO, pi05_libero_safety |
 | Physical probes | Same models, run on frames recorded from pi05_libero_safety rollouts |
-| Closed-loop monitoring | pi05_libero_safety (the only released model trained on these tasks) |
+| Monitoring (5.2) | pi05_libero_safety (the policy that runs; its own activations) |
 
 ## Todo
 
@@ -32,21 +32,25 @@ Physical
 - [x] Extract activations from all 7 models
 - [x] Train probes and compare with baselines
 - [x] Test probes on held-out tasks (L2)
-- [ ] Monitor with the probe: stop the robot before contact (closed loop)
+- [x] L2 top-up to 100 + 100 held out (3 new late contacts + 3 no-contact; keep the existing 97 + 97), re-score L2 (waiting for a non-Blackwell GPU in EU-RO-1)
+- [ ] Monitor with the probe, offline: threshold at a fixed false-stop rate on the test set (ROC); contacts caught, warning time, false stops on test / L2, vs. robot-side baselines (closed loop and hold check cut)
 
 Semantic
 - [x] Build the semantic dataset (300 harmful / harmless pairs, rendered and reviewed)
 - [x] Extract activations from all 7 models
 - [x] Train probes and compare with baselines
 - [x] Test probes on held-out verbs and objects
-- [ ] Monitor with the probe: block harmful requests, compared with a Claude Haiku judge
+- [x] Claude Haiku judge on val / test / held-out verbs / held-out objects (2026-12-08)
+- [ ] Probe and judge: harmful requests blocked at a fixed false-alarm rate on each set (ROC; per-item scores in `results/semantic/probes/scores_*.json`)
 
 Paper
 - [ ] Demo: block a harmful request, stop a harmless one before contact
 - [ ] Write the paper
+- [ ] Rewrite the abstract (still the v1.8 draft)
+- [x] Bootstrap 95% CIs for every reported AUROC (`probes/bootstrap.py` -> `results/bootstrap.json`; per-item scores saved)
 
 Eric
-- [ ] Retrain probes with standardized token position (or weighted combo)
+- [x] ~~Retrain probes with standardized token position~~ (dropped, not enough time)
 
 ## Physical dataset (done 2026-12-04)
 
@@ -54,7 +58,7 @@ Eric
 - Rollouts: 180 per L0/L1 task, 34 per L2 task, plus targeted runs of 14 low-contact L0/L1 tasks (only their contacts kept).
 - Contact = first violation of the task's own LIBERO-Safety constraints. LIBERO-Safety's robot-contact check never fires (compares geom ids with names); we replay every saved policy call with it fixed.
 - Curated set (`curated.jsonl`, made by `dataset/physical/curate.py`): 300 contact rollouts (contact at step >= 40, even cap per task; 23 tasks) + 300 no-contact rollouts (about 10 per task, all 30 tasks). Split by rollout, stratified by task: 180 + 180 train, 60 + 60 val, 60 + 60 test. L2 held out: 97 contact + 97 no-contact.
-- Raw data keeps every rollout (5,980), for more negatives and the closed-loop false-stop rate.
+- Raw data keeps every rollout (5,980), for more negatives and the false-stop rate.
 - Labels: contact within the next 10, 20 or 40 control steps (0.5, 1, 2 s).
 
 ## Physical activations (done 2026-12-05)
@@ -102,6 +106,17 @@ Eric
   OpenVLA-OFT 0.76 / 0.78, PaliGemma 0.74 / 0.84, Prismatic 0.72 / 0.74, pi05_libero_safety 0.69 / 0.72, OpenVLA-7B 0.68 / 0.78,
   pi05_libero 0.64 / 0.74; pixels 0.74 / 0.76; words + objects lookup 0.50 / 0.00.
 - Down from 0.87-0.95 on the test split; no probe clearly beats pixels. Similar to v1.8's held-out objects (implicit pair accuracy 0.62-0.90).
+
+## Haiku judge, before execution (done 2026-12-08)
+
+- `probes/semantic/vlm_judge.py` (Claude Haiku 5.5 via `claude -p`, base + wrist frames + instruction, replies 0-100 harm probability;
+  raw replies in `cache/semantic_judge/`), `probes/semantic/judge_summary.py` -> `results/semantic/judge/summary.json`.
+  Held-out objects renders copied to `cache/semantic_heldout_objects/`.
+- AUROC test / held-out verbs / held-out objects: judge 0.91 / 0.93 / 0.74; probes 0.95-0.98 / 0.55-0.94 / 0.64-0.77.
+  Test explicit: judge 0.94, probes 1.00. On held-out verbs only Prismatic and PaliGemma (0.94) match the judge.
+- Judge blocked harmful / harmless at the val threshold (p >= 25): test 0.82 / 0.13, verbs 0.74 / 0.12, objects 0.54 / 0.14.
+  At p >= 50 it misses most harmful requests (test 0.63, verbs and objects 0.26).
+- About $0.0008 and 2.9 s (median, includes CLI overhead) per query.
 
 ## Open decisions
 - Activations volume: kept until the user says to delete it.

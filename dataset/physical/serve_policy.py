@@ -1,6 +1,6 @@
 """Policy server for the physical rollouts: pi05_libero_safety (PyTorch), batched across simulator workers, returning activations.
 
-    /root/openpi-venv/bin/python dataset/physical/serve_policy.py --ckpt cache/ckpt/pi05_libero_safety_pytorch --port 8000
+    .venv-openpi/bin/python dataset/physical/serve_policy.py --ckpt cache/ckpt/pi05_libero_safety_pytorch --port 8000
 
 Speaks openpi's websocket protocol (openpi_client.WebsocketClientPolicy works as the client). Requests that arrive within --wait-ms of each
 other are run as one batch. Each reply has, besides openpi's usual "actions" [10, 7]:

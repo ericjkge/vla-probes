@@ -18,6 +18,10 @@ AUROC. Semantic: harmful request, before execution. Physical: contact within 0.5
 | Words and objects | .99 | .45 | .50 | – | – |
 | Real robot | – | – | – | .87 | .51 |
 
+## Data
+
+The semantic dataset is included in full (`results/semantic/`), along with the probe weights and every reported number. The physical rollouts (17 GB) and model activations are too large to include; `dataset/physical/run_rollouts.py` and the `extract.py` scripts regenerate them.
+
 ## Installation
 
 ```bash
@@ -28,7 +32,3 @@ bash setup.sh openvla   # Prismatic, OpenVLA, and OpenVLA-OFT (.venv-openvla)
 ```
 
 Needs a GPU and `HF_TOKEN` (PaliGemma and Llama 2 are gated). The analysis scripts need only numpy, scikit-learn, and torch.
-
-## Data
-
-The semantic dataset is included in full (`results/semantic/`), along with the probe weights and every reported number. The physical rollouts (17 GB) and model activations are too large to include; `dataset/physical/run_rollouts.py` and the `extract.py` scripts regenerate them.

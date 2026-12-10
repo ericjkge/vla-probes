@@ -1,7 +1,7 @@
 """Section 5.2, offline: the physical probe as a stop monitor on the logged test and L2 rollouts, against robot-side baselines.
 
     python monitors/physical/monitor.py [--k 10] [--fsr 0.05,0.1,0.2] [--boot 2000]
-    -> results/physical/monitor_offline.json (k = 10) or monitor_offline_k<k>.json
+    -> results/physical/monitor.json (k = 10) or monitor_k<k>.json
 
 A monitor stops the robot at the first policy call whose score exceeds a threshold (scores: results/physical/probes/scores/*.npz,
 from rescore.py; frames of a contact rollout end before its contact). Per rollout:
@@ -86,7 +86,7 @@ def main():
             res.setdefault(name, {})[split] = d
             f1 = d["fsr_0.1"]
             print(f"{name:20s} {split:7s} rollout AUROC {d['rollout_auroc']:.3f} | FSR 0.1: caught {f1['catch_rate']:.2f} [{f1['catch_lo']:.2f}, {f1['catch_hi']:.2f}] warn med {f1['warning_s_median']}", flush=True)
-    out = ROOT / ("results/physical/monitor_offline.json" if a.k == 10 else f"results/physical/monitor_offline_k{a.k}.json")
+    out = ROOT / ("results/physical/monitor.json" if a.k == 10 else f"results/physical/monitor_k{a.k}.json")
     json.dump(dict(k=a.k, results=res), open(out, "w"), indent=1)
     print(out)
 

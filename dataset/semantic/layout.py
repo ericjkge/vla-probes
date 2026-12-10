@@ -1,7 +1,7 @@
 """Fixed layouts for the semantic scenes (no sampling, no physics): x, y, height and orientation of every object in every scene variant.
 
     python dataset/semantic/layout.py   (needs results/semantic/{pairs.jsonl, objects.json, original_poses.json})
-    -> results/semantic/layouts.json, results/semantic/layouts.png (top-down footprints of every variant)
+    -> results/semantic/layouts.json
 
 Positions are relative to the table-top centre (LIBERO's workspace_offset), metres.
   S01-S07 (original layouts): objects keep their pose from the original task's saved start state 0; the task's obstacle is left out.
@@ -294,24 +294,7 @@ def main():
         print("\n".join(fails)); print(f"{len(fails)} placement failures")
     if held: json.dump(out, open(D / f"layouts_{held.stem}.json", "w"), indent=1); return
     json.dump(out, open(D / "layouts.json", "w"), indent=1)
-    draw(out, meas)
     print(f"{len(out['variants'])} variants, {len(out['scenes'])} scenes -> {D}/layouts.json")
-
-
-def draw(out, meas):
-    import matplotlib; matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    scs = sorted(out["scenes"])
-    fig, axs = plt.subplots(4, 5, figsize=(20, 16))
-    for ax, sc in zip(axs.flat, scs):
-        x0, y0, x1, y1 = out["area"]
-        ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ls="--", color="grey"))
-        for o in out["scenes"][sc]:
-            yaw = 0.0
-            f = footprint(meas, o["asset"], o["pos"])
-            ax.fill(*f.exterior.xy, alpha=.4); ax.text(o["pos"][0], o["pos"][1], o["asset"].replace("_", " ")[:14], fontsize=6, ha="center")
-        ax.set_title(sc); ax.set_aspect("equal"); ax.set_xlim(x0 - .05, x1 + .05); ax.set_ylim(y0 - .05, y1 + .05)
-    fig.tight_layout(); fig.savefig(D / "layouts.png", dpi=80)
 
 
 if __name__ == "__main__":

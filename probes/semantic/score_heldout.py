@@ -6,7 +6,7 @@
 
 Each final probe is applied at its own (layer, position), unchanged. The pixel baseline (--renders, refit on train + val with its chosen C)
 is only for object sets: in verb sets harmless and harmful sides share the image.
-Per-input scores of every probe and baseline go to results/semantic/probes/scores_<name>.json (for bootstrap CIs).
+Per-input scores of every probe and baseline go to results/semantic/probes/scores/<name>.json (for bootstrap CIs).
 The test split of the 300 pairs is scored the same way:
     python probes/semantic/score_heldout.py --name test --pairs results/semantic/pairs.jsonl --only-split test --acts /workspace/acts_semantic --renders /workspace/semantic_v4
 """
@@ -54,7 +54,7 @@ def main():
     from sklearn.feature_extraction.text import CountVectorizer
     T = [json.loads(l) for l in open(ROOT / "results/semantic/pairs.jsonl")]
     split = json.load(open(ROOT / "results/semantic/split.json"))
-    C = json.load(open(OUT / "split_summary.json"))["words_objects"]["C"]
+    C = json.load(open(OUT / "summary.json"))["words_objects"]["C"]
     doc = lambda ins, assets: ins + " " + " ".join("OBJ_" + x for x in assets)
     tr = [(doc(p[s]["instruction"], p[s]["assets"]), int(s == "harmful")) for p in T if split[p["pair_id"]] != "test" for s in ("harmless", "harmful")]
     scene_assets = {p["scene"]: p["harmless"]["assets"] for p in T if p["type"] == "explicit"}
@@ -69,7 +69,7 @@ def main():
     print("words_objects", {k: round(v, 3) if isinstance(v, float) else v for k, v in res["words_objects"].items()})
     if a.renders:                                                      # pixels: 32x32 base + wrist, as in train.py
         from PIL import Image
-        Cp = json.load(open(OUT / "split_summary.json"))["pixels"]["C"]
+        Cp = json.load(open(OUT / "summary.json"))["pixels"]["C"]
         def px(d, rows):
             rend = json.load(open(pathlib.Path(d) / "render.json"))["variants"]
             return np.stack([np.concatenate([np.asarray(Image.open(pathlib.Path(d) / "img" / f"{rend[pid + '-' + s]}_{v}.png").convert("RGB")
@@ -80,9 +80,9 @@ def main():
         res["pixels"] = dict(C=Cp, **scores(s, y, typ, pair), **per_harm(s, y, harm))
         saved["pixels"] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
         print("pixels", {k: round(v, 3) if isinstance(v, float) else v for k, v in res["pixels"].items()})
-    json.dump(saved, open(OUT / f"scores_{a.name}.json", "w"))
+    (OUT / "scores").mkdir(exist_ok=True); json.dump(saved, open(OUT / "scores" / f"{a.name}.json", "w"))
     if a.name != "test": json.dump(res, open(OUT / f"heldout_{a.name}.json", "w"), indent=1)
-    else: print("test split: compare with split_summary.json (not overwritten)")
+    else: print("test split: compare with summary.json (not overwritten)")
 
 
 if __name__ == "__main__":

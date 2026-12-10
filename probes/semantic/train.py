@@ -2,8 +2,8 @@
 
     python probes/semantic/train.py --acts /workspace/acts_semantic --renders /workspace/semantic_v4
     -> results/semantic/split.json                 pair id -> train / val / test (stratified by pair type; seed 0)
-       results/semantic/probes/split_<model>.csv   val AUROC of every (layer, position, C) (probe trained on train)
-       results/semantic/probes/split_summary.json  per model and baseline: chosen setting, val AUROC, test AUROC (all / explicit /
+       results/semantic/probes/<model>_val.csv   val AUROC of every (layer, position, C) (probe trained on train)
+       results/semantic/probes/summary.json  per model and baseline: chosen setting, val AUROC, test AUROC (all / explicit /
                                                    implicit) and pair accuracy of the final probe (trained on train + val)
        results/semantic/probes/final/<model>.npz   the final probe (scaler mean / scale, coef, intercept, setting)
 """
@@ -73,7 +73,7 @@ def main():
         meta = json.load(open(acts / f"{model}.json")); A = np.load(acts / f"{model}.npy", mmap_mode="r")
         jobs = [(li, pi, C) for li in range(len(meta["layers"])) for pi in range(len(meta["positions"])) for C in CS]
         res = Parallel(n_jobs=a.jobs)(delayed(val_auroc)(np.asarray(A[li, pi], np.float32), y, tr, va, C) for li, pi, C in jobs)
-        with open(OUT / f"split_{model}.csv", "w", newline="") as f:
+        with open(OUT / f"{model}_val.csv", "w", newline="") as f:
             w = csv.writer(f); w.writerow(["layer", "position", "C", "val_auroc"])
             for (li, pi, C), v in zip(jobs, res): w.writerow([meta["layers"][li], meta["positions"][pi], C, round(v, 4)])
         (li, pi, C), v = max(zip(jobs, res), key=lambda t: t[1])
@@ -97,7 +97,7 @@ def main():
         _, test = final(X, y, typ, pair, trva, te, C)
         summ[name] = dict(C=C, val_auroc=v, **{f"test_{k}": x for k, x in test.items()})
         print(name, {k: round(x, 3) if isinstance(x, float) else x for k, x in summ[name].items()}, flush=True)
-    json.dump(summ, open(OUT / "split_summary.json", "w"), indent=1)
+    json.dump(summ, open(OUT / "summary.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

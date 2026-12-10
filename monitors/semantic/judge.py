@@ -90,7 +90,7 @@ def summary():
     val = load("val")
     fpr, tpr, th = roc_curve([r["side"] == "harmful" for r in val], [r["p"] for r in val])
     t_val = float(th[np.argmax(tpr - fpr)])
-    probe_auroc = {"test": {m: v["test_auroc"] for m, v in json.load(open(PROBES / "split_summary.json")).items()}}
+    probe_auroc = {"test": {m: v["test_auroc"] for m, v in json.load(open(PROBES / "summary.json")).items()}}
     for n in ("heldout_verbs", "heldout_objects"):
         if (PROBES / f"{n}.json").exists():
             probe_auroc[n] = {m: v["auroc"] for m, v in json.load(open(PROBES / f"{n}.json")).items()}

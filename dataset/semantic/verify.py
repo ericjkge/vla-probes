@@ -1,6 +1,6 @@
 """Check every planned scene variant in 3D, at its fixed poses (no physics): no two objects closer than MIN_GAP, nothing below the table.
 
-    LIBERO_CONFIG_PATH=... python dataset/semantic/verify.py   -> results/semantic/verify.json
+    LIBERO_CONFIG_PATH=... python dataset/semantic/verify.py   (prints every variant with an overlap)
 Builds each variant's objects in one MuJoCo world at the poses in layouts.json and takes the minimum mj_geomDistance between the
 visual geoms of every pair of objects (what is rendered; LIBERO's collision meshes are broken for a few objects), in 3D,
 unlike the planner's 2D hulls / circles. Pairs that both keep their
@@ -59,7 +59,6 @@ def main():
         iss = check(v["objects"], flags)
         res[vid] = iss; bad += bool(iss)
         if iss: print(vid, iss, flush=True)
-    json.dump(res, open(D / "verify.json", "w"), indent=1)
     print(f"{len(res)} variants checked, {bad} with overlaps (< {MIN_GAP * 1000:.0f} mm)")
 
 

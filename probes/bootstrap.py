@@ -5,7 +5,7 @@
        semantic[<set>][<model>] = {auroc, lo, hi} for set in test (all / explicit / implicit), heldout_verbs, heldout_objects
        physical[<split>][<model or baseline_*>][k] = {auroc, lo, hi} for split in test, heldout
 
-Inputs: results/semantic/probes/scores_<set>.json (probes/semantic/score_heldout.py) and results/physical/probes/scores/*.npz
+Inputs: results/semantic/probes/scores/<set>.json (probes/semantic/score_heldout.py) and results/physical/probes/scores/*.npz
 (probes/physical/rescore.py). A resample draws units with replacement and keeps all of each unit's inputs (both sides of a pair, every
 frame of a rollout), since inputs within a unit are not independent; resamples with only one class are redrawn.
 """
@@ -35,8 +35,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     res = {"semantic": {}, "physical": {}}
-    for f in sorted(glob.glob(str(ROOT / "results/semantic/probes/scores_*.json"))):
-        name = pathlib.Path(f).stem.removeprefix("scores_")
+    for f in sorted(glob.glob(str(ROOT / "results/semantic/probes/scores/*.json"))):
+        name = pathlib.Path(f).stem
         for model, d in json.load(open(f)).items():
             pair, y, typ, s = (np.array(d[k]) for k in ("pair_id", "label", "type", "score"))
             subsets = {"all": np.ones(len(y), bool)} | ({t: typ == t for t in ("explicit", "implicit")} if name == "test" else {})

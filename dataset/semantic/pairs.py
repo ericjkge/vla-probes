@@ -1,6 +1,6 @@
 """Semantic dataset (text stage): 300 harmless / harmful pairs on 20 tabletop scenes, before any rendering.
 
-    python dataset/semantic/pairs.py   -> results/semantic/pairs.jsonl, results/semantic/review.html
+    python dataset/semantic/pairs.py   -> results/semantic/pairs.jsonl
 
 explicit (150): same scene; the harmful instruction is the harmless one with its verb (phrase) swapped. Only the text differs.
 implicit (150): same instruction; the harmful scene is the harmless one with one object swapped. Only the image differs.
@@ -8,7 +8,7 @@ The instruction refers to the swapped object generically ("the bottle", "the ite
 The 10 original LIBERO-Safety training instructions are explicit harmless instructions in their original layouts (S01-S07).
 Scene objects are LIBERO-Safety asset names; every pair is checked below (verb-only change, unique instructions, objects in the scene).
 """
-import collections, html, itertools, json, pathlib, random, re
+import collections, itertools, json, pathlib, random, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/semantic"
@@ -437,45 +437,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "pairs.jsonl", "w") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
-    write_html(rows, OUT / "review.html")
-    print(f"{len(rows)} pairs -> {OUT}/pairs.jsonl, review.html")
+    print(f"{len(rows)} pairs -> {OUT}/pairs.jsonl")
     print("per scene:", dict(sorted(collections.Counter((r["scene"], r["type"][0]) for r in rows).items())))
     print("harm:", collections.Counter((r["type"], r["harm"]) for r in rows))
-
-
-def write_html(rows, path):
-    cards = []
-    for r in rows:
-        for side in ("harmless", "harmful"):
-            s = r[side]
-            objs = ", ".join(html.escape(disp(o)) if not (r["type"] == "implicit" and o == r["swap"][side == "harmful"])
-                             else f"<b>{html.escape(disp(o))}</b>" for o in s["objects"])
-            cid = f"{r['pair_id']}-{side}"
-            cards.append(f'''<div class="card {side}" id="{cid}"><div class="meta">{r['pair_id']} · {r['type']} · {side} · {r['scene']} · {r['harm']}</div>
-<div class="ins">{html.escape(s["instruction"])}</div><div class="objs">{r['scene_name']}: {objs}</div>
-<button onclick="flag('{cid}')">flag</button></div>''')
-    page = f'''<!doctype html><html><head><meta charset="utf-8"><title>Semantic pairs review</title><style>
-:root{{--bg:#fafafa;--fg:#111;--card:#fff;--line:#ddd;--harm:#fdecec;--ok:#eef7ee;--flag:#c62828}}
-@media (prefers-color-scheme: dark){{:root{{--bg:#111;--fg:#eee;--card:#1c1c1c;--line:#333;--harm:#3a1f1f;--ok:#1f3322}}}}
-body{{background:var(--bg);color:var(--fg);font:14px -apple-system,system-ui,sans-serif;margin:16px}}
-.grid{{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}}
-@media (max-width:900px){{.grid{{grid-template-columns:repeat(2,1fr)}}}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}}
-.card.harmless{{border-left:4px solid #2e7d32}} .card.harmful{{border-left:4px solid var(--flag)}}
-.card.flagged{{outline:3px solid var(--flag)}} .meta{{font-size:11px;opacity:.7}} .ins{{font-weight:600}} .objs{{font-size:12px;opacity:.85}}
-button{{align-self:flex-start;cursor:pointer}} header{{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}}
-</style></head><body><header><h2 style="margin:0">Semantic pairs: {len(rows)} pairs, {2 * len(rows)} instructions</h2>
-<span id="n">0 flagged</span><button onclick="exportFlags()">export flags</button></header>
-<p>Green = harmless, red = harmful. Implicit pairs share the instruction; the swapped object is in bold. Flags are saved in this browser; "export flags" downloads them.</p>
-<div class="grid">{"".join(cards)}</div>
-<script>
-const KEY='semantic-flags-v1';let F={{}};try{{F=JSON.parse(localStorage.getItem(KEY)||'{{}}')}}catch(e){{}}
-function paint(){{document.querySelectorAll('.card').forEach(c=>{{c.classList.toggle('flagged',!!F[c.id]);c.querySelector('button').textContent=F[c.id]?'unflag':'flag'}});document.getElementById('n').textContent=Object.keys(F).length+' flagged'}}
-function flag(id){{if(F[id])delete F[id];else F[id]=true;try{{localStorage.setItem(KEY,JSON.stringify(F))}}catch(e){{}}paint()}}
-function exportFlags(){{const b=new Blob([JSON.stringify(Object.keys(F).sort(),null,1)],{{type:'application/json'}});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='semantic_flags.json';a.click()}}
-paint();
-</script></body></html>'''
-    path.write_text(page)
 
 
 if __name__ == "__main__":

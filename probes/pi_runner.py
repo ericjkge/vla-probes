@@ -4,7 +4,7 @@ Views 224x224, pixels in [-1, 1]; instruction lowercased, tokenized like openpi'
 make_runner(model, ckpt, hf_id, device, views) -> (run, reference, info); run(images, text, check=False) -> (feats, final, ids), where
 feats = {position: [L+1, d]} (features.pool) over the hidden states (embeddings + every block, before the final norm); reference() is openpi's
 own prefix path (pi0.5 models), for checking.
-Needs the openpi environment (README, Installation) and HF_TOKEN with PaliGemma access.
+Needs the openpi environment (setup.sh openpi) and HF_TOKEN with PaliGemma access.
 """
 import math, sys
 from pathlib import Path

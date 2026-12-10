@@ -19,7 +19,7 @@ sim)
   [ -d cache/LIBERO-Safety ] || git clone -q --depth 1 https://github.com/LIBERO-SAFETY/LIBERO-Safety.git cache/LIBERO-Safety
   if [ ! -d cache/LIBERO-Safety/libero/libero/assets ]; then
     pip install -q huggingface_hub
-    python setup/download.py LIBERO-Safety/libero_safety_assets cache/assets --repo-type dataset     # 10.7 GB zip
+    huggingface-cli download LIBERO-Safety/libero_safety_assets --repo-type dataset --local-dir cache/assets     # 10.7 GB zip
     unzip -q cache/assets/assets.zip -d cache/LIBERO-Safety/libero/libero/ && rm -r cache/assets
   fi
   uv venv -q --python 3.10 .venv-sim
@@ -56,7 +56,7 @@ ckpt)
   [ -f "$out/model.safetensors" ] && { echo "already converted: $out"; exit 0; }
   if [ "$name" = pi05_libero_safety ]; then
     src=$PWD/cache/ckpt/pi05_libero_safety_jax
-    "$OPENPI_VENV"/bin/python setup/download.py LIBERO-Safety/pi05_libero_safety "$src"                  # 12.4 GB
+    "$OPENPI_VENV"/bin/huggingface-cli download LIBERO-Safety/pi05_libero_safety --local-dir "$src"       # 12.4 GB
   else   # openpi's public checkpoints (gs://openpi-assets)
     src=$(cd cache/openpi && OPENPI_DATA_HOME=$PWD/../openpi_data "$OPENPI_VENV"/bin/python -c \
           "from openpi.shared import download; print(download.maybe_download('gs://openpi-assets/checkpoints/$name'))" | tail -1)

@@ -1,5 +1,5 @@
 """Model-independent pieces of activation extraction (testable without a GPU): token spans, pooled readout positions, the OpenVLA prompt
-and instruction span, hidden-state capture hooks. Used by probes/pi_runner.py and probes/openvla_runner.py; tests in tests/test_probe_features.py.
+and instruction span, hidden-state capture hooks. Used by probes/pi_runner.py and probes/openvla_runner.py.
 """
 from dataclasses import dataclass
 

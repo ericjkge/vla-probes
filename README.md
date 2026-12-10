@@ -11,7 +11,6 @@ Linear probes on VLA activations detect semantic harm (a harmful request, checke
 - `monitors/`: probes as monitors before and during execution, the VLM judge, and the demo (Section 5)
 - `results/`: datasets, probe weights, per-example scores, and every reported number
 - `setup/`: pod setup and downloads
-- `tests/`: tests that need no GPU
 
 ## Data
 

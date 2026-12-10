@@ -2,11 +2,11 @@
 # Unattended physical-dataset run on the pod (policy servers already up on ports 8000 and 8100). Run from the repo root:
 #   DEADLINE=12:30 TARGET=300 nohup bash dataset/physical/campaign.sh > /root/campaign.log 2>&1 &
 # 1. L0/L1, reps 0..99 (3,000 rollouts)   2. L2, reps 0..33 (510 rollouts, held out)
-# 3. more L0/L1 in blocks of 20 reps until TARGET contact rollouts in L0/L1 or the UTC DEADLINE (HH:MM)   4. upload to Hugging Face
+# 3. more L0/L1 in blocks of 20 reps until TARGET contact rollouts in L0/L1 or the UTC DEADLINE (HH:MM)
 # Finished rollouts are skipped, so the script can be restarted at any point.
 set -u
 cd "$(dirname "$0")/../.."
-export MUJOCO_GL=egl HF_TOKEN=${HF_TOKEN:-$(cat /root/.hf_token)}
+export MUJOCO_GL=egl
 PY=.venv-sim/bin/python
 RUN="$PY dataset/physical/run_rollouts.py --workers ${WORKERS:-12} --ports 8000,8100"
 DEADLINE=${DEADLINE:-12:30}; TARGET=${TARGET:-300}
@@ -25,7 +25,4 @@ while [ "$(contacts)" -lt "$TARGET" ] && ! past_deadline; do
   echo "$(date -u +%T) stage 3: L0/L1 reps $r:$((r + 20)), contacts so far $(contacts)"; $RUN --levels 0,1 --reps $r:$((r + 20)); r=$((r + 20))
 done
 echo "$(date -u +%T) collection done, L0/L1 contacts: $(contacts)"
-$PY dataset/physical/summarize.py --out results/physical/rollout_summary.json
 $PY dataset/physical/build_labels.py
-echo "$(date -u +%T) uploading"   # the openpi venv's huggingface_hub (0.32) has upload_large_folder; the sim venv's newer one does not
-${UPLOAD_PY:-/root/openpi-venv/bin/python} dataset/physical/upload_hf.py && echo "$(date -u +%T) UPLOAD DONE"

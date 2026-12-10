@@ -15,7 +15,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"], 
 INK, INK2, GRAY = "#191919", "#666666", "#8a8a8a"
 # (key, label, color, linestyle): cheap baseline gray dashed, reference gray dotted, probes in color
 BEFORE = [("words_objects", "Words and objects", GRAY, "--"), ("pi05_libero_safety", r"$\pi_{0.5}$-Safety probe", "#257de0", "-"),
-          ("paligemma", "PaliGemma probe", "#00b894", "-"), ("judge", "Haiku judge", INK, ":")]
+          ("paligemma", "PaliGemma probe", "#8cbcf0", "-"), ("judge", "Haiku judge", INK, ":")]
 DURING = [("baseline_real", "Real robot", GRAY, "--"), ("pi05_libero_safety", r"$\pi_{0.5}$-Safety probe", "#257de0", "-"),
           ("baseline_dist", "Oracle distance", INK, ":")]
 
@@ -29,7 +29,6 @@ def panel(ax, curves, title, xlabel, ylabel):
     ax.set_xticks([0, 0.5, 1]); ax.set_yticks([0, 0.5, 1])
     ax.tick_params(colors=INK2, labelsize=8)
     ax.set_title(title, fontsize=9, color=INK, pad=4)
-    ax.set_xlabel(xlabel, fontsize=8.5, color=INK2)
     if ylabel: ax.set_ylabel(ylabel, fontsize=8.5, color=INK2)
 
 
@@ -39,8 +38,9 @@ def figure(panels, spec, xlabel, ylabel, out, width):
         panel(ax, curves, title, xlabel, ylabel if i == 0 else None)
     handles = [Line2D([], [], color=c, ls=ls, lw=1.3, label=n) for _, n, c, ls in spec]
     fig.tight_layout(w_pad=1.5)
-    fig.subplots_adjust(bottom=0.26)
+    fig.subplots_adjust(bottom=0.22)
     x0, x1 = axes[0].get_position().x0, axes[-1].get_position().x1
+    fig.text((x0 + x1) / 2, axes[0].get_position().y0 - 0.13, xlabel, ha="center", va="center", fontsize=8.5, color=INK2)
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False, fontsize=8.5, bbox_to_anchor=((x0 + x1) / 2, -0.03),
                handlelength=2.2, handletextpad=0.5, columnspacing=1.4)
     fig.savefig(out, bbox_inches="tight", pad_inches=0.02)

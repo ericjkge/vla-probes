@@ -2,7 +2,7 @@
 the train split minus the rollouts being scored (so a train rollout can be shown unseen); the stop threshold is chosen on val. Scores
 the rollouts given, using the activations saved in each rollout.
 
-    python probes/physical/demo_scores.py obstacle_avoidance__L1_2__r0149 [...]
+    python probes/physical/demo_scores.py human_safety__L1_2__r0116 [...]
     -> results/physical/demo/<rollout>.json   per policy call: step, score; threshold, stop_step (first call above it), contact_step
 
 Threshold 2.0 (val): 13% of no-contact rollouts stopped at some point, 68% of contact rollouts stopped before contact.

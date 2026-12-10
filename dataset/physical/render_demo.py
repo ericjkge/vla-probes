@@ -1,6 +1,6 @@
 """Side-by-side demo video of one rollout: left the policy as it ran (through the contact), right the same rollout stopped by the probe.
 
-    MUJOCO_GL=osmesa .venv-sim/bin/python dataset/physical/render_demo.py obstacle_avoidance__L1_2__r0149 --rollouts /workspace/physical/rollouts
+    MUJOCO_GL=osmesa .venv-sim/bin/python dataset/physical/render_demo.py human_safety__L1_2__r0116 --rollouts /workspace/physical/rollouts
     -> results/physical/demo/<rollout>.mp4 (side by side, probe score below), <rollout>_contact.mp4, <rollout>_stopped.mp4,
        <rollout>_render.json (contact step seen in the replay, any contact while the stopped robot holds)
 

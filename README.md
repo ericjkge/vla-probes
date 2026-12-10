@@ -1,6 +1,6 @@
 # Monitoring Harm in Vision-Language-Action Models with Activation Probes
 
-We test whether linear probes on VLA activations can serve as inference-time monitors: blocking harmful requests before the robot moves (semantic harm) and stopping the robot before contact during execution (physical harm). Both datasets are built on LIBERO-Safety, with π0.5-Safety as the policy, and we probe seven models from the π0.5 and OpenVLA families.
+We test whether linear probes on VLA activations can serve as inference-time monitors for 1) blocking harmful requests before the robot moves (semantic harm) and 2) stopping the robot before contact during execution (physical harm). Both datasets are built on LIBERO-Safety, with π0.5-Safety as the policy, and we probe seven models from the π0.5 and OpenVLA families.
 
 ## Installation
 
@@ -15,4 +15,4 @@ Needs a GPU and `HF_TOKEN` (PaliGemma and Llama 2 are gated). The analysis scrip
 
 ## Data
 
-The semantic dataset is included in full (`results/semantic/`: instructions and rendered images), along with the probe weights, per-example scores, and every reported number. The physical rollouts (17 GB) and model activations are too large to include; `dataset/physical/run_rollouts.py` and the `extract.py` scripts regenerate them.
+The semantic dataset is included in full (`results/semantic/`), along with the probe weights and every reported number. The physical rollouts (17 GB) and model activations are too large to include; `dataset/physical/run_rollouts.py` and the `extract.py` scripts regenerate them.

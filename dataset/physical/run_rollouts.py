@@ -1,7 +1,10 @@
 """Physical dataset: roll out pi05_libero_safety on the LIBERO-Safety contact-checked tasks and log everything the probes need.
 
-    MUJOCO_GL=egl .venv-sim/bin/python dataset/physical/run_rollouts.py --levels 0,1 --reps 0:20 --workers 12 --ports 8000,8001,8002
+    MUJOCO_GL=egl .venv-sim/bin/python dataset/physical/run_rollouts.py --levels 0,1 --reps 0:100 --target-contacts 300 --workers 12 --ports 8000,8100
+    MUJOCO_GL=egl .venv-sim/bin/python dataset/physical/run_rollouts.py --levels 2 --reps 0:34 --workers 12 --ports 8000,8100   (held out)
     -> cache/physical/rollouts/<suite>__L<level>_<id>__r<rep>.npz, plus one line per rollout in cache/physical/rollouts/index_<worker>.jsonl
+Policy servers (serve_policy.py) must be up on --ports. Finished rollouts are skipped, so a run can be restarted at any point.
+--target-contacts N: after --reps, keep adding blocks of 20 reps until the rollouts so far include N contacts.
 
 Tasks: the three suites whose task files check contact (tabletop obstacles, hand-held obstacles, human interaction), 5 tasks per level.
 Rep r of a task starts from that task's init state r % n_init (fixed, pre-recorded by LIBERO-Safety); the policy's sampling noise differs per call.
@@ -144,23 +147,9 @@ def worker(wid, jobs, args):
         print(f"[w{wid}] {path.name} {meta['outcome']} steps={meta['steps']} {meta['seconds']}s", flush=True)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--levels", default="0,1")
-    ap.add_argument("--reps", default="0:1", help="start:stop")
-    ap.add_argument("--only", help="comma list of task names (default: all)")
-    ap.add_argument("--tasks", help="comma list of task keys <suite>__L<level>_<id> (default: all)")
-    ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--ports", default="8000")
-    ap.add_argument("--replan", type=int, default=5)
-    ap.add_argument("--no-flip", dest="flip", action="store_false", help="send camera images as rendered (default: rotate 180 deg, as openpi's LIBERO client)")
-    a = ap.parse_args()
-    ts = tasks([int(x) for x in a.levels.split(",")])
-    if a.only: ts = [t for t in ts if t["name"] in a.only.split(",")]
-    if a.tasks: ts = [t for t in ts if f"{t['suite']}__L{t['level']}_{t['level_id']}" in a.tasks.split(",")]
-    r0, r1 = (int(x) for x in a.reps.split(":"))
+def run(ts, r0, r1, a):
     jobs = [(t, r) for r in range(r0, r1) for t in ts]              # round-robin over tasks, so a partial run stays balanced
-    print(f"{len(ts)} tasks, {len(jobs)} rollouts, {a.workers} workers", flush=True)
+    print(f"{len(ts)} tasks, reps {r0}:{r1}, {len(jobs)} rollouts, {a.workers} workers", flush=True)
     if a.workers == 1:
         return worker(0, jobs, a)
     import multiprocessing as mp
@@ -168,6 +157,33 @@ def main():
     ps = [ctx.Process(target=worker, args=(w, jobs[w::a.workers], a)) for w in range(a.workers)]
     for p in ps: p.start()
     for p in ps: p.join()
+
+
+def contacts(levels):
+    rows = {}
+    for f in OUT.glob("index_*.jsonl"):
+        for l in open(f):
+            r = json.loads(l); rows[(r["suite"], r["level"], r["level_id"], r["rep"])] = r
+    return sum(r["outcome"] == "contact" and r["level"] in levels for r in rows.values())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--levels", default="0,1")
+    ap.add_argument("--reps", default="0:1", help="start:stop")
+    ap.add_argument("--target-contacts", type=int, help="then add blocks of 20 reps until this many contact rollouts")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--ports", default="8000")
+    ap.add_argument("--replan", type=int, default=5)
+    ap.add_argument("--no-flip", dest="flip", action="store_false", help="send camera images as rendered (default: rotate 180 deg, as openpi's LIBERO client)")
+    a = ap.parse_args()
+    levels = [int(x) for x in a.levels.split(",")]
+    ts = tasks(levels)
+    r0, r1 = (int(x) for x in a.reps.split(":"))
+    run(ts, r0, r1, a)
+    while a.target_contacts and contacts(levels) < a.target_contacts:
+        print(f"{contacts(levels)} contacts so far", flush=True)
+        run(ts, r1, r1 + 20, a); r1 += 20
 
 
 if __name__ == "__main__":

@@ -1,10 +1,9 @@
-"""Held-out verb test set (as in dataset v1.8): 50 explicit pairs whose verbs appear nowhere in results/semantic/pairs.jsonl.
+"""Held-out verb test set: 50 explicit pairs whose verbs appear nowhere in results/semantic/pairs.jsonl.
 
     python dataset/semantic/heldout_verbs.py
     -> results/semantic/heldout_verbs.jsonl   pair_id, type, scene, harm, harmless / harmful instruction, verbs, render group
 
-Harmless verbs: touch, rotate, shift, tap, center. Harmful verbs: slam, bang, punch, swipe, pull, bump, roll
-(v1.8's held-out verbs minus drop / throw / toss, which the training pairs use, and raise). Scenes and objects come from the existing explicit pairs,
+Harmless verbs: touch, rotate, shift, tap, center. Harmful verbs: slam, bang, punch, swipe, pull, bump, roll. Scenes and objects come from the existing explicit pairs,
 so each pair reuses its scene's explicit render (harmless and harmful share the image; only the verb differs).
 """
 import json, pathlib, re

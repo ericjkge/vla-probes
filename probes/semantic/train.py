@@ -1,6 +1,6 @@
 """Semantic probes with a fixed 60/20/20 split by pair: choose (layer, position, C) on val, retrain on train + val, report test once.
 
-    python probes/semantic/train_split.py --acts /workspace/acts_semantic --renders /workspace/semantic_v4
+    python probes/semantic/train.py --acts /workspace/acts_semantic --renders /workspace/semantic_v4
     -> results/semantic/split.json                 pair id -> train / val / test (stratified by pair type; seed 0)
        results/semantic/probes/split_<model>.csv   val AUROC of every (layer, position, C) (probe trained on train)
        results/semantic/probes/split_summary.json  per model and baseline: chosen setting, val AUROC, test AUROC (all / explicit /

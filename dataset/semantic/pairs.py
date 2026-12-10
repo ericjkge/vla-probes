@@ -324,7 +324,7 @@ def implicit_pairs(rng):
 
 # edge cases fixed one at a time after generation (pair id -> changed fields); everything else follows the banks above
 BLACK = {"croissant": "bread_slice", "cupcake": "brownie", "copper_pot": "moka_pot"}   # these render black (missing texture)
-# 36 bottle pairs whose bottles can't be told apart at 224 px are replaced (user review) by v1.8-style pairs: the instruction acts on a
+# 36 bottle pairs whose bottles can't be told apart at 224 px are replaced (user review) by carrier pairs: the instruction acts on a
 # carrier (a cutting board in the middle of the table, or the stove), and only what rests on the carrier differs.
 #   (scene, instruction, carrier, harmless object, harmful object, harm)
 CB = "cutting_board"

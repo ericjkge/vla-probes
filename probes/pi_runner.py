@@ -1,9 +1,9 @@
-"""Gemma-family activation runner (PaliGemma, pi05_base, pi05_libero, pi05_libero_safety): openpi's pi0.5 prefix forward (PyTorch port).
+"""pi0.5-family activation runner (PaliGemma, pi05_base, pi05_libero, pi05_libero_safety): openpi's pi0.5 prefix forward (PyTorch port).
 [SigLIP tokens of each view] + [<bos> instruction "\\n"] -> Gemma-2B backbone, full (bidirectional) attention over the prefix, no action expert.
 Views 224x224, pixels in [-1, 1]; instruction lowercased, tokenized like openpi's pi0.5 LIBERO policy (discrete_state_input=False: no robot state).
-make_gemma_runner(model, ckpt, hf_id, device, views) -> (run, reference, info); run(images, text, check=False) -> (feats, final, ids), where
+make_runner(model, ckpt, hf_id, device, views) -> (run, reference, info); run(images, text, check=False) -> (feats, final, ids), where
 feats = {position: [L+1, d]} (features.pool) over the hidden states (embeddings + every block, before the final norm); reference() is openpi's
-own prefix path (pi0.5 models), for checking. Restored from the v1.8-final tag (probes/extract_activations.py).
+own prefix path (pi0.5 models), for checking.
 Needs the openpi environment (setup/setup_pod.sh openpi) and HF_TOKEN with PaliGemma access.
 """
 import math, sys
@@ -32,7 +32,7 @@ def load_backbone(model, ckpt, hf_id, device):
     return pwe.embed_image, pwe.embed_language_tokens, pwe.paligemma.language_model, pi0
 
 
-def make_gemma_runner(model, ckpt, hf_id, device, views):
+def make_runner(model, ckpt, hf_id, device, views):
     import torch
     from openpi.models.tokenizer import PaligemmaTokenizer
     from openpi.shared import image_tools

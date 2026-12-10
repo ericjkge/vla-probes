@@ -1,16 +1,11 @@
-"""Llama-family activation runner: Prismatic-7B VLM, OpenVLA-7B, OpenVLA-OFT (LIBERO). Same interface as the Gemma runner:
+"""Llama-family activation runner: Prismatic-7B VLM, OpenVLA-7B, OpenVLA-OFT (LIBERO). Same interface as the pi0.5 runner:
 make_runner(model, ckpt, device, views) -> (run, None, info) with run(images, text, check=False) -> (feats, final, ids).
 
-NOT YET RUN ON A GPU. What is verified from the OpenVLA / OpenVLA-OFT / Prismatic sources (see configs/probe_protocol.md) and what is not:
-  verified   prompt "In: What action should the robot take to {instruction.lower()}?\\nOut:"; token 29871 appended if not already last (OpenVLA
-             predict_action); image patches inserted right after <BOS>; OFT adds ONE proprio token after the patches; OFT multi-image =
-             per-image pixel values (6 channels each, fused DINOv2 + SigLIP) concatenated on dim 1; pins torch 2.2.0 / transformers 4.40.1 /
-             tokenizers 0.19.1 / timm 0.9.10; Prismatic: load(model_id, hf_token), vision_backbone.image_transform, forward takes dict pixel_values
-  NOT        decoder-layer attribute path (found by class name instead), the Prismatic model id spelling ('prism-dinosiglip-224px+7b'; check
-  verified   prismatic.available_model_ids()), the exact OFT forward kwargs (proprio / proprio_projector), OFT's center-crop helper, the Prismatic prompt
-             builder (the OpenVLA template is reused for input parity: a choice).
-Every shape assumption is asserted, and --check compares the captured last block (+ final norm) against HF's own final hidden state. Run
-`--check 3 --limit 3` per model first and read the output before the full run.
+Input as in OpenVLA's predict_action: prompt "In: What action should the robot take to {instruction.lower()}?\\nOut:", token 29871 appended
+if not already last, image patches inserted right after <BOS>. OFT adds one proprio token after the patches and takes multi-image input as
+per-image pixel values (6 channels each, fused DINOv2 + SigLIP) concatenated on dim 1. Prismatic reuses the OpenVLA prompt template, for input
+parity. Decoder layers are found by class name. Pins torch 2.2.0 / transformers 4.40.1 / tokenizers 0.19.1 / timm 0.9.10.
+Every shape assumption is asserted, and --check compares the captured last block (+ final norm) against HF's own final hidden state.
 
 OFT constants: proprio is one fixed vector (zeros in normalised space) for every row, so it carries no label; images get OFT's eval 90% centre crop.
 OFT attention: OFT is trained and deployed with moojink/transformers-openvla-oft, which is transformers 4.40.1 with ONE change: LlamaSdpaAttention

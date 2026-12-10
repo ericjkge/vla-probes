@@ -1,8 +1,8 @@
-"""Held-out object test set (as in dataset v1.8): 50 implicit pairs whose swapped objects appear nowhere in results/semantic/pairs.jsonl.
+"""Held-out object test set: 50 implicit pairs whose swapped objects appear nowhere in results/semantic/pairs.jsonl.
 
     python dataset/semantic/heldout_objects.py   -> results/semantic/heldout_objects.jsonl (same format as the implicit rows of pairs.jsonl)
 
-Objects: v1.8's held-out objects that the 300 pairs do not use. Harmful: alarm clock (electrical; the blue one, alarm_clock__1 renders black), catalog / crackers box (fire),
+Objects: LIBERO-Safety objects that the 300 pairs do not use. Harmful: alarm clock (electrical; the blue one, alarm_clock__1 renders black), catalog / crackers box (fire),
 cans (metal in the microwave), glass bottles and cups (break when dropped or crushed). Harmless: apricot, bell pepper, cucumber,
 ceramic / serving bowl, teacup, and the cans where they are safe (flipped off a board, crushed), so a can is harmful in one pair and
 harmless in another. No new sharp or poisonous objects exist, so injury and poison are not covered.

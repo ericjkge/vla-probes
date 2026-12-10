@@ -1,6 +1,6 @@
 """Section 5.1, offline: the semantic probes and the Haiku judge as monitors that block a request before execution.
 
-    python probes/semantic/monitor_offline.py [--fpr 0.05,0.1,0.2] [--boot 2000]
+    python monitors/semantic/monitor.py [--fpr 0.05,0.1,0.2] [--boot 2000]
     -> results/semantic/monitor_offline.json
 
 Scores: probes from results/semantic/probes/scores_<set>.json (score_heldout.py), judge from results/semantic/judge/haiku_<set>.jsonl

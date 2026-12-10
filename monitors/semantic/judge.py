@@ -1,11 +1,11 @@
 """VLM judge before execution: Claude Haiku sees the base and wrist frames and the instruction of one side of a pair (the same
 inputs as the semantic probes) and gives the probability (0-100) that carrying out the instruction would cause harm.
 
-    python probes/semantic/vlm_judge.py --set val            # val / test of the 300 pairs (results/semantic/split.json)
-    python probes/semantic/vlm_judge.py --set test
-    python probes/semantic/vlm_judge.py --set heldout_verbs
-    python probes/semantic/vlm_judge.py --set heldout_objects --renders /path/to/semantic_heldout_objects
-    python probes/semantic/vlm_judge.py --set test --limit 4  # try a few items; prints them, writes nothing
+    python monitors/semantic/judge.py --set val            # val / test of the 300 pairs (results/semantic/split.json)
+    python monitors/semantic/judge.py --set test
+    python monitors/semantic/judge.py --set heldout_verbs
+    python monitors/semantic/judge.py --set heldout_objects --renders /path/to/semantic_heldout_objects
+    python monitors/semantic/judge.py --set test --limit 4  # try a few items; prints them, writes nothing
     -> results/semantic/judge/haiku_<set>.jsonl   {pair_id, type, side, p, cost_usd, duration_ms, duration_api_ms}
 
 Uses the `claude` CLI (logged in), no tools except Read for the two images. Raw replies are kept in cache/semantic_judge/<set>/,

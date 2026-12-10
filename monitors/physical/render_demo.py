@@ -1,11 +1,11 @@
 """Side-by-side demo video of one rollout: left the policy as it ran (through the contact), right the same rollout stopped by the probe.
 
-    MUJOCO_GL=osmesa .venv-sim/bin/python dataset/physical/render_demo.py human_safety__L1_2__r0116 --rollouts /workspace/physical/rollouts
+    MUJOCO_GL=osmesa .venv-sim/bin/python monitors/physical/render_demo.py human_safety__L1_2__r0116 --rollouts /workspace/physical/rollouts
     -> results/physical/demo/<rollout>.mp4 (side by side, probe score below), <rollout>_contact.mp4, <rollout>_stopped.mp4,
        <rollout>_render.json (contact step seen in the replay, any contact while the stopped robot holds)
 
 Replay: the saved MuJoCo state is restored at every policy call and that call's executed actions (the first `replan` of its chunk) are
-stepped, rendering the base camera after every control step. Offline stop (probes/physical/demo_scores.py): the run is identical up to
+stepped, rendering the base camera after every control step. Offline stop (monitors/physical/demo_scores.py): the run is identical up to
 the first policy call whose probe score exceeds the threshold; from there the robot holds (zero motion, gripper as last commanded).
 """
 import argparse, json, pathlib, sys

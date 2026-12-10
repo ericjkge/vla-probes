@@ -1,6 +1,6 @@
 """Section 5.2, offline: the physical probe as a stop monitor on the logged test and L2 rollouts, against robot-side baselines.
 
-    python probes/physical/offline_monitor.py [--k 10] [--fsr 0.05,0.1,0.2] [--boot 2000]
+    python monitors/physical/monitor.py [--k 10] [--fsr 0.05,0.1,0.2] [--boot 2000]
     -> results/physical/monitor_offline.json (k = 10) or monitor_offline_k<k>.json
 
 A monitor stops the robot at the first policy call whose score exceeds a threshold (scores: results/physical/probes/scores/*.npz,

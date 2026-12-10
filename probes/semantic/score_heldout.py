@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "probes/semantic"))
-from train_split import scores, fit   # noqa: E402
+from train import scores, fit   # noqa: E402
 
 OUT = ROOT / "results/semantic/probes"
 
@@ -50,7 +50,7 @@ def main():
         res[model] = dict(layer=int(P["layer"]), position=str(P["position"]), **scores(s, y, typ, pair), **per_harm(s, y, harm))
         saved[model] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
         print(model, {k: round(v, 3) if isinstance(v, float) else v for k, v in res[model].items()}, flush=True)
-    # words + objects lookup: training docs as in train_split.py; held-out docs use their scene's objects
+    # words + objects lookup: training docs as in train.py; held-out docs use their scene's objects
     from sklearn.feature_extraction.text import CountVectorizer
     T = [json.loads(l) for l in open(ROOT / "results/semantic/pairs.jsonl")]
     split = json.load(open(ROOT / "results/semantic/split.json"))
@@ -67,7 +67,7 @@ def main():
     res["words_objects"] = dict(C=C, **scores(s, y, typ, pair), **per_harm(s, y, harm))
     saved["words_objects"] = dict(pair_id=pair.tolist(), label=y.tolist(), type=typ.tolist(), score=s.tolist())
     print("words_objects", {k: round(v, 3) if isinstance(v, float) else v for k, v in res["words_objects"].items()})
-    if a.renders:                                                      # pixels: 32x32 base + wrist, as in train_split.py
+    if a.renders:                                                      # pixels: 32x32 base + wrist, as in train.py
         from PIL import Image
         Cp = json.load(open(OUT / "split_summary.json"))["pixels"]["C"]
         def px(d, rows):

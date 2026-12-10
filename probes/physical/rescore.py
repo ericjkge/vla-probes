@@ -1,4 +1,4 @@
-"""Per-frame scores of the final physical probes and baselines on test and L2 held out, with the L2 top-up (for bootstrap CIs).
+"""Final physical probes and baselines: fit on train + val, then write per-frame scores on test and L2 held out (for the bootstrap CIs).
 
     python probes/physical/rescore.py --acts /workspace/acts --acts-topup /workspace/l2topup/acts \
         --frames /workspace/probe/frames.jsonl --frames-topup cache/physical/probe/frames_topup.jsonl \
@@ -6,11 +6,11 @@
     -> results/physical/probes/final/<model>_k<k>.npz        final probe: score = ((x - mean) / scale) @ coef + intercept on the activation
                                                               at (layer, position); fitted on train + val
        results/physical/probes/scores/<model or baseline>.npz   rollout, call, split, labels [frames, 3], scores [frames, 3] (test + held-out frames)
-       results/physical/probes/<model>.json, baselines.json      held-out AUROC / AUPRC updated to the topped-up L2 set (test unchanged)
+       results/physical/probes/<model>.json, baselines.json      held-out AUROC / AUPRC on the full L2 set
 
 Each final probe (results/physical/probes/<model>.json: layer, position, C per horizon) and each baseline (baselines.json: C) is refitted on
-train + val exactly as in train.py / baselines.py and scored on test and on L2 held out (original frames followed by the top-up frames,
-the order frames.py would give). Check: on the original frames the refitted probes reproduce the saved test and held-out AUROC.
+train + val exactly as in train.py / baselines.py and scored on test and on L2 held out. The L2 held-out set was
+collected in two batches (194 + 6 rollouts), whose activations and frames are read from separate files (--*-topup) and concatenated.
 """
 import argparse, json, pathlib, sys
 import numpy as np

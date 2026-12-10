@@ -1,6 +1,5 @@
 """Model-independent pieces of activation extraction (testable without a GPU): token spans, pooled readout positions, the OpenVLA prompt
-and instruction span, hidden-state capture hooks. Used by probes/gemma_runner.py and probes/openvla_runner.py; tests in tests/test_probe_features.py.
-Restored from the v1.8-final tag (probes/features.py) without the old pair-table input conditions and per-token extraction.
+and instruction span, hidden-state capture hooks. Used by probes/pi_runner.py and probes/openvla_runner.py; tests in tests/test_probe_features.py.
 """
 from dataclasses import dataclass
 

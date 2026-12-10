@@ -45,8 +45,8 @@ def main():
     from PIL import Image
     views = VIEWS[a.model]
     if a.model in GEMMA:
-        from gemma_runner import make_gemma_runner
-        run, reference, info = make_gemma_runner(a.model, a.ckpt, a.hf_id, a.device, views)
+        from pi_runner import make_runner
+        run, reference, info = make_runner(a.model, a.ckpt, a.hf_id, a.device, views)
     else:
         from openvla_runner import make_runner
         run, reference, info = make_runner(a.model, a.ckpt, a.device, views)

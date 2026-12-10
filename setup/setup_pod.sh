@@ -67,7 +67,6 @@ ckpt)
   ;;
 openvla)
   # pins from openvla's pyproject (torch 2.2.0, transformers 4.40.1, tokenizers 0.19.1, timm 0.9.10) clash with openpi's patched transformers.
-  # Restored from the v1.8-final tag (probes/setup_pod.sh openvla), where it ran all three models.
   [ -d cache/openvla-oft ] || git clone -q --depth 1 https://github.com/moojink/openvla-oft.git cache/openvla-oft
   uv venv -q --python 3.10 "$OPENVLA_VENV"
   VIRTUAL_ENV=$OPENVLA_VENV uv pip install -q torch==2.2.0 torchvision==0.17.0 transformers==4.40.1 tokenizers==0.19.1 timm==0.9.10 \

@@ -1,6 +1,6 @@
-"""Summarize the Haiku judge (probes/semantic/vlm_judge.py) on each set, next to the probes' AUROCs.
+"""Summarize the Haiku judge (monitors/semantic/judge.py) on each set, next to the probes' AUROCs.
 
-    python probes/semantic/judge_summary.py
+    python monitors/semantic/judge_summary.py
     -> results/semantic/judge/summary.json   per set: AUROC (all / explicit / implicit), pair accuracy, harmful and harmless requests
                                              blocked at p >= 50 and at the threshold chosen on val (max TPR - FPR), cost and latency per query
 

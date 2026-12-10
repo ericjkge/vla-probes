@@ -17,7 +17,7 @@ Needs a GPU and `HF_TOKEN` (PaliGemma and Llama 2 are gated). The analysis scrip
 
 AUROC. Semantic: harmful request, before execution. Physical: contact within 0.5 s, during execution.
 
-| | Semantic test | New verbs | New objects | Physical test | Held-out tasks (L2) |
+| | Semantic test | Held-out verbs | Held-out objects | Physical test | Held-out tasks (L2) |
 |---|---|---|---|---|---|
 | PaliGemma | .96 | .94 | .74 | .87 | .77 |
 | π0.5-base | .98 | .77 | .78 | .94 | .64 |
@@ -27,7 +27,6 @@ AUROC. Semantic: harmful request, before execution. Physical: contact within 0.5
 | OpenVLA | .97 | .75 | .68 | .93 | .71 |
 | OpenVLA-OFT | .97 | .68 | .76 | .94 | .71 |
 | Words and objects | .99 | .45 | .50 | – | – |
-| Haiku judge | .91 | .93 | .74 | – | – |
 | Real robot | – | – | – | .87 | .51 |
 
 ## Data

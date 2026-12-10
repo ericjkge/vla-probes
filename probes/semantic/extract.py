@@ -1,6 +1,6 @@
 """Activations of one model on the first frame of every semantic variant (300 pairs x harmless / harmful = 600 inputs).
 
-    python probes/semantic/extract.py --model pi05_base --ckpt cache/ckpt/pi05_base_pytorch --renders /workspace/semantic_v4 --out /workspace/acts_semantic
+    python probes/semantic/extract.py --model pi05_base --ckpt cache/ckpt/pi05_base_pytorch --out /workspace/acts_semantic
     -> <out>/<model>.npy  [layers, positions, 600, d] float16 (hidden states 0, 2, 4, ..., L; clipped to the float16 range)
        <out>/<model>.json layers, positions, views, model info, row order (pair id, side)
 
@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--model", choices=list(VIEWS), required=True)
     ap.add_argument("--ckpt")
     ap.add_argument("--hf-id", default="google/paligemma-3b-pt-224")
-    ap.add_argument("--renders", default="/workspace/semantic_v4")
+    ap.add_argument("--renders", default=str(ROOT / "results/semantic/renders"))
     ap.add_argument("--out", default="/workspace/acts_semantic")
     ap.add_argument("--pairs", default=str(ROOT / "results/semantic/pairs.jsonl"), help="pairs file (held-out sets give their render group)")
     ap.add_argument("--check", type=int, default=2)

@@ -72,7 +72,7 @@ PAIRS = [
 
 def main():
     train = [json.loads(l) for l in open(ROOT / "results/semantic/pairs.jsonl")]
-    rend = json.load(open(ROOT / "results/semantic/render.json"))["variants"]
+    rend = json.load(open(ROOT / "results/semantic/renders/render.json"))["variants"]
     group = {p["scene"]: rend[f"{p['pair_id']}-harmless"] for p in train if p["type"] == "explicit"}
     seen = {w for p in train for s in ("harmless", "harmful") for w in re.findall(r"[a-z]+", p[s]["instruction"])}
     assert len(PAIRS) == 50

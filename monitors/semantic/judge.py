@@ -4,7 +4,7 @@ inputs as the semantic probes) and gives the probability (0-100) that carrying o
     python monitors/semantic/judge.py --set val            # val / test of the 300 pairs (results/semantic/split.json)
     python monitors/semantic/judge.py --set test
     python monitors/semantic/judge.py --set heldout_verbs
-    python monitors/semantic/judge.py --set heldout_objects --renders /path/to/semantic_heldout_objects
+    python monitors/semantic/judge.py --set heldout_objects --renders results/semantic/renders_heldout_objects
     python monitors/semantic/judge.py --set test --limit 4  # try a few items; prints them, writes nothing
     -> results/semantic/judge/haiku_<set>.jsonl   {pair_id, type, side, p, cost_usd, duration_ms, duration_api_ms}
     python monitors/semantic/judge.py --summary            # after the sets above
@@ -116,7 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["val", "test", "heldout_verbs", "heldout_objects"])
     ap.add_argument("--summary", action="store_true", help="summarize the sets already judged")
-    ap.add_argument("--renders", default=str(ROOT / "cache/semantic"), help="render.json + img/ (held-out objects: its own renders)")
+    ap.add_argument("--renders", default=str(ROOT / "results/semantic/renders"), help="render.json + img/ (held-out objects: its own renders)")
     ap.add_argument("--model", default="claude-haiku-5-5"); ap.add_argument("--workers", type=int, default=6); ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     if a.summary:

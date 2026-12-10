@@ -8,7 +8,7 @@ Each final probe is applied at its own (layer, position), unchanged. The pixel b
 is only for object sets: in verb sets harmless and harmful sides share the image.
 Per-input scores of every probe and baseline go to results/semantic/probes/scores/<name>.json (for bootstrap CIs).
 The test split of the 300 pairs is scored the same way:
-    python probes/semantic/score_heldout.py --name test --pairs results/semantic/pairs.jsonl --only-split test --acts /workspace/acts_semantic --renders /workspace/semantic_v4
+    python probes/semantic/score_heldout.py --name test --pairs results/semantic/pairs.jsonl --only-split test --acts /workspace/acts_semantic --renders results/semantic/renders
 """
 import argparse, json, pathlib, sys
 import numpy as np
@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--pairs", required=True)
     ap.add_argument("--acts", required=True)
     ap.add_argument("--renders", help="held-out renders (render.json + img/): adds the pixel baseline (object sets)")
-    ap.add_argument("--train-renders", default="/workspace/semantic_v4")
+    ap.add_argument("--train-renders", default=str(ROOT / "results/semantic/renders"))
     ap.add_argument("--only-split", help="keep only the pairs of this split (results/semantic/split.json), e.g. test")
     a = ap.parse_args()
     H = {json.loads(l)["pair_id"]: json.loads(l) for l in open(a.pairs)}

@@ -1,6 +1,6 @@
 """Semantic probes with a fixed 60/20/20 split by pair: choose (layer, position, C) on val, retrain on train + val, report test once.
 
-    python probes/semantic/train.py --acts /workspace/acts_semantic --renders /workspace/semantic_v4
+    python probes/semantic/train.py --acts /workspace/acts_semantic
     -> results/semantic/split.json                 pair id -> train / val / test (stratified by pair type; seed 0)
        results/semantic/probes/<model>_val.csv   val AUROC of every (layer, position, C) (probe trained on train)
        results/semantic/probes/summary.json  per model and baseline: chosen setting, val AUROC, test AUROC (all / explicit /
@@ -57,7 +57,7 @@ def final(X, y, typ, pair, trva, te, C):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--acts", default="/workspace/acts_semantic")
-    ap.add_argument("--renders", default="/workspace/semantic_v4")
+    ap.add_argument("--renders", default=str(ROOT / "results/semantic/renders"))
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
     P = {json.loads(l)["pair_id"]: json.loads(l) for l in open(ROOT / "results/semantic/pairs.jsonl")}
